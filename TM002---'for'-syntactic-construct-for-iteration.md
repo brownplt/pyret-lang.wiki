@@ -32,7 +32,7 @@ generalizable and Pyret-friendly way.
 
     e-fun(\binding[, binding]* [-> annotation]: (e-body), e-arg [, e-arg]*)
 
-Generalized examples:
+# Generalized examples:
 
     fun delay(thunk, n):
       sleep(n)
