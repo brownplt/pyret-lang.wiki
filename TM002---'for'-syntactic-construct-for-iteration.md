@@ -20,7 +20,7 @@ generalizable and Pyret-friendly way.
     end
     # ==> given a list of numbers, returns those bigger than 10
 
-Desugaring Specification:
+# Desugaring Specification
 
 (note: all e-foo are expressions, distinguished only to make more readable)
 
