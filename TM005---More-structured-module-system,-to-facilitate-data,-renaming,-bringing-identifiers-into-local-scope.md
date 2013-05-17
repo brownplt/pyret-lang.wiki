@@ -14,8 +14,8 @@ exporting and importing should be similar.
 
 Example:
 
-foo.arr
----------
+    foo.arr
+    ---------
     provide:
       data(Foo)
       foo
