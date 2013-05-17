@@ -3,6 +3,7 @@ Welcome to the pyret-lang wiki!
 ## Treasure Maps
 
 Treasure Maps are design documents for (potential) Pyret features.
+[TM005 - More structured module system, to facilitate data, renaming, bringing identifiers into local scope](wiki/TM005---More-structured-module-system,-to-facilitate-data,-renaming,-bringing-identifiers-into-local-scope)
 
 [TM004 - data mixins](wiki/TM004---data-mixins)
 
