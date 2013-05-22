@@ -4,6 +4,7 @@ Welcome to the pyret-lang wiki!
 
 Treasure Maps are design documents for (potential) Pyret features.
 
+[TM006 - Binary Operators](wiki/TM006---Binary-Operators)
 
 [TM005 - More structured module system, to facilitate data, renaming, bringing identifiers into local scope](wiki/TM005---More-structured-module-system,-to-facilitate-data,-renaming,-bringing-identifiers-into-local-scope)
 
