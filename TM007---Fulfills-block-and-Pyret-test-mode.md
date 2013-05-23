@@ -17,7 +17,7 @@ Examples:
 
     fun add2(n :: Number):
       n.plus(2)
-    fulfills
+    fulfills:
       test.expect(add2(2), 4)
       test.expect(add2(0), 2)
       add2oracle(add2)
@@ -26,13 +26,13 @@ Examples:
     fun square-add3(n :: Number):
       fun square(x :: Number):
         x.times(x)
-      fulfills
+      fulfills:
         test.expect(square(-1), 1)
         test.expect(square(25), 625)
       end
     
       square(n).plus(3)
-    fullfills
+    fullfills:
       test.expect(square-add3(10), 103)
       test.expect(square-add3(0), 3)
     end
@@ -42,7 +42,7 @@ Examples:
         length(self): 0 end,
       | link(first, rest :: List) with
         length(self): 1.plus(self.rest.length()) end
-    fulfills
+    fulfills:
       test.expect(empty.length(), 0)
       test.expect(link(0, link(1, empty)).length() 2)
     end
@@ -65,21 +65,21 @@ A block of the following form:
     ...
     fun f():
       ...
-    fulfills
+    fulfills:
       f-foo()
     end
     
     ...
     fun g()
       ...
-    fulfills
+    fulfills:
       g-foo()
     end
     ...
     
     data Foo:
       ...
-    fulfills
+    fulfills:
       Foo-tests
     end
 
@@ -100,7 +100,7 @@ Desugars to:
       ...
       end
     
-    %ff = [fun f-foo() end, fun g-foo() end, fun Foo-tests end]
+    %ff = [fun: f-foo() end, fun: g-foo() end, fun: Foo-tests end]
     for list.each(ff from %ff):
       ff()
     end
