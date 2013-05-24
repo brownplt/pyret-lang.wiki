@@ -4,6 +4,8 @@ Welcome to the pyret-lang wiki!
 
 Treasure Maps are design documents for (potential) Pyret features.
 
+[TM008 - do and ret for statement separators](wiki/TM008---do-and-ret-for-statement-separators)
+
 [TM007 - Fulfills block and Pyret test mode](wiki/TM007---Fulfills-block-and-Pyret-test-mode)
 
 [TM006 - Binary Operators](wiki/TM006---Binary-Operators)
