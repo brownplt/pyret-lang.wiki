@@ -1,6 +1,6 @@
 Motivation:
 
-Once we add binary operators (TM007), we run into ambiguousness in our grammar.
+Once we add binary operators (TM008), we run into ambiguousness in our grammar.
 Consider, as a motivating example, the following piece of code:
 
     obj.foo(1+2) + 3
