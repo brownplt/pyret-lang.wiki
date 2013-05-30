@@ -59,4 +59,4 @@ generalizable and Pyret-friendly way.
 
 # Resolution
 
-Implemented at of 67c1a477b5a3525e99af2cca1418009527bcd12e
+Implemented at of @67c1a477b5a3525e99af2cca1418009527bcd12e
