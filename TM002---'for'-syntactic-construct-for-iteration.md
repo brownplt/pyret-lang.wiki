@@ -56,3 +56,7 @@ generalizable and Pyret-friendly way.
     # ==> every ten seconds prints Hello
 
     # ... anything else you can think of
+
+# Resolution
+
+Implemented at of 67c1a477b5a3525e99af2cca1418009527bcd12e
