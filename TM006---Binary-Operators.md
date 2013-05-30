@@ -63,3 +63,7 @@ We will support the following operators in this way:
 This proposal does not cover boolean operators (`and` and `or`),
 because they require laziness, and we are still thinking about
 a general mechanism that (power) users could utilize. 
+
+Resolution:
+
+This TM implemented almost as described as of [524d5382ed7f880156c8bb18d4e7b7c1e851265e](https://github.com/brownplt/pyret-lang/commit/524d5382ed7f880156c8bb18d4e7b7c1e851265e), with a few parsing bugs related to parenthesis worked out a few commits later. the only significant change was to use `<>` as not.equals. 
