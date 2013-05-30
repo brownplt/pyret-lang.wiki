@@ -148,3 +148,7 @@ Semantics:
 "do expr" is desugared into "expr" and then "nothing". "ret expr" is equivalent
 to "expr"; its presence is enforced only at parse time. And the main problem that
 spawned this is just how to parse unambiguously, which this allows us to do.
+
+Resolution:
+
+We realized that if we added a few minor restrictions to our grammar, ie that function applications must have the opening parenthesis immediately following the function expression, and the opening paren of a binary operator parenthesis must have either a space, another opening paren, or an operator immediately preceding it, we could retain the language as is. We still like `ret`, but since this TM was about NEEDING to add these things, we consider it rejected.
