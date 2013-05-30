@@ -4,17 +4,17 @@ Welcome to the pyret-lang wiki!
 
 Treasure Maps are design documents for (potential) Pyret features.
 
-[TM008 - do and ret for statement separators](wiki/TM008----the-"do"-and-"ret"-statement-separators)
+✗ [TM008 - do and ret for statement separators](wiki/TM008----the-"do"-and-"ret"-statement-separators)
 
 [TM007 - Fulfills block and Pyret test mode](wiki/TM007---Fulfills-block-and-Pyret-test-mode)
 
-[TM006 - Binary Operators](wiki/TM006---Binary-Operators)
+✓ [TM006 - Binary Operators](wiki/TM006---Binary-Operators)
 
 [TM005 - More structured module system, to facilitate data, renaming, bringing identifiers into local scope](wiki/TM005---More-structured-module-system,-to-facilitate-data,-renaming,-bringing-identifiers-into-local-scope)
 
 [TM004 - data mixins](wiki/TM004---data-mixins)
 
-[TM003 - Prefer words over symbols in syntax, and change lambda syntax](wiki/TM003---Prefer-words-over-symbols-in-syntax,-and-change-lambda-syntax)
+✓ [TM003 - Prefer words over symbols in syntax, and change lambda syntax](wiki/TM003---Prefer-words-over-symbols-in-syntax,-and-change-lambda-syntax)
 
 ✓ [TM002 - 'for' syntactic construct for iteration](wiki/TM002---'for'-syntactic-construct-for-iteration)
 
