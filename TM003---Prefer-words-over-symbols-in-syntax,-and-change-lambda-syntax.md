@@ -37,3 +37,7 @@ Instead of:
 Lambdas will be written as:
 
     fun(arg[, arg]): e end
+
+Resolution:
+
+Lambda syntax changed as of [58f92e1ce4531379e7c11cd8fef05b12c3a057e3](https://github.com/brownplt/pyret-lang/commit/58f92e1ce4531379e7c11cd8fef05b12c3a057e3), general consensus in favor of keywords.
