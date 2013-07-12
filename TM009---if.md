@@ -1,8 +1,8 @@
-== Motivation
+## Motivation
 
 Our current `case` construct that mirrors `cond` in Racket is unfamiliar and verbose.  We should switch to a semantically similar, but more immediately understandable, `if` construct.
 
-== Proposal
+## Proposal
 
 The proposed grammar is:
 
