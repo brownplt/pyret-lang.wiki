@@ -17,7 +17,7 @@ The proposed grammar is:
 
 That is, an initial `if` clause, followed by any number of optional `else if` clauses, followed by an *optional* `else` clause.
 
-It evaluates each branch if the condition evaluates to `true`.  Non-`true` values don't cause the branch to be taken; this matches the existing semantics of `case`, but could be changed to scheme-style where the complement of `false` is truthy, or it could actually check boolean values.
+It evaluates each branch if the condition evaluates to `true`.  Non-`true` values don't cause the branch to be taken; this matches the existing semantics of `case`.
 
 If an `if` expression doesn't match one of its cases, it ends in an *error*, just like `case` currently does.  The message will say `"if: no cases matched".
 
