@@ -14,14 +14,14 @@ The grammar will be:
 
 The semantics is entirely defined through desugaring; there is no core component to `cases`.  A cases expression desugars as, by example:
 
-    cases(list.List) [1,2,3:
+    cases(list.List) [1,2,3]:
       | link(x, y) => x + y.length()
       | empty => 0
     end
 
 Desugars to
 
-    type.case_matcher(val, [
+    type.case_matcher([1,2,3], [
         { key: "link", action: fun(x, y): x + y.length() end },
         { key: "empty", action: fun: 0 end }
       ],
