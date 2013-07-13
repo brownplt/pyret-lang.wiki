@@ -48,7 +48,7 @@ Each `data` declaration now has a `case_matcher` compiled for it that finds the 
       helpers = { "link": fun(f): f(val.first, val.rest) end, "empty": fun(f): f() end }
       matched = for filter(case in cases):
         if not builtins.hasfield(preds, case.key):
-           raise(invalid-case("Case " + case.key + " does not exist.", <source location>)
+           raise(invalid-case("Case " + case.key + " does not exist.", <source location>))
         else:
            preds.[case.key](val)
         end
