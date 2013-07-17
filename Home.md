@@ -4,6 +4,8 @@ Welcome to the pyret-lang wiki!
 
 Treasure Maps are design documents for (potential) Pyret features.
 
+✓ [TM010 - Cases](https://github.com/brownplt/pyret-lang/wiki/TM010-----case-matching)
+
 ✓ [TM009 - If](https://github.com/brownplt/pyret-lang/wiki/TM009---if)
 
 ✗ [TM008 - do and ret for statement separators](wiki/TM008----the-"do"-and-"ret"-statement-separators)
