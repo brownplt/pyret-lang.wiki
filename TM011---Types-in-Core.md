@@ -67,9 +67,9 @@ a straightforward way:
 
 Can be compiled to:
 
-    typecase(List<Number>) l:
-      | Empty+Link => l._match({Empty: fun(): 0 end, Link: fun(f, rest): f end})
-      | else => -1
+    typecase(Any) l:
+      | List<Number> => l._match({Empty: fun(): 0 end, Link: fun(f, rest): f end, else: fun(): -1 end})
+      | else => error
     end
 
 Which will type check, because l has type `List<Number>` ie `Link<Number> + Empty<Number>`, and `Link<Number>` was created from the structural type:
