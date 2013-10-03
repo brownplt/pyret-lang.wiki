@@ -73,15 +73,20 @@ Can be compiled to:
     end
 
 Which will type check, because l has type `List<Number>` ie `Link<Number> + Empty<Number>`, and `Link<Number>` was created from the structural type:
-`{first :: A, rest :: List<A>, _match :: (self, {Link :: (A, List<A>) -> B}) -> B}`
+`{first :: A, rest :: List<A>, _match :: (self, {Link :: (A, List<A>) -> B, else: () -> B}) -> B}`
 and Empty was created from the structural type:
-`{first :: A, rest :: List<A>, _match :: (self, {Empty :: (A) -> B}) -> B}`
+`{first :: A, rest :: List<A>, _match :: (self, {Empty :: () -> B, else: () -> B}) -> B}`
 Which means that the value passed to _match above (which has Empty, Link, and else fields) will be a proper subtype of
 `_match` for `Link` and `_match` for `Empty`.
 
 Then the body of the _match methods are straightforward - here is Link:
 
-    _match: fun(self, dispatch): dispatch.Link(self.first, self.rest) end
+    _match: fun(self, dispatch):
+      typecase({Link: (A,List<A>) -> B} + {else: () -> B}) dispatch:
+        | {Link :: (A,List<A>) -> B} => dispatch.Link(self.first, self.rest)
+        | {else :: () -> B) => dispatch.else()
+      end
+    end
 
 Finally, we have have one more addition to the language: `wrap(T,
 expr)`. This expression has type `T` and will probably fail at runtime
