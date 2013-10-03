@@ -73,9 +73,9 @@ Can be compiled to:
     end
 
 Which will type check, because l has type `List<Number>` ie `Link<Number> + Empty<Number>`, and `Link<Number>` was created from the structural type:
-`{first :: A, rest :: List<A>, _match :: (self, {Link :: (A, List<A>) -> B, else: () -> B}) -> B}`
+`{first :: A, rest :: List<A>, _match :: (self, {Link :: (A, List<A>) -> B} + {else: () -> B}) -> B}`
 and Empty was created from the structural type:
-`{first :: A, rest :: List<A>, _match :: (self, {Empty :: () -> B, else: () -> B}) -> B}`
+`{first :: A, rest :: List<A>, _match :: (self, {Empty :: () -> B} + {else: () -> B}) -> B}`
 Which means that the value passed to _match above (which has Empty, Link, and else fields) will be a proper subtype of
 `_match` for `Link` and `_match` for `Empty`.
 
