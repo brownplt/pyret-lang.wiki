@@ -9,8 +9,11 @@ Additions for types:
 ### newtype: a way of constructing new types.
 
 syntax:
+
 newtype TypeName with Constructor [of Type]
+
 semantics:
+
 creates a type with name TypeName (this is a tag), and a constructor that has type:
 Type -> TypeName (ie, it adds the tag TypeName, assuming that the value has type Type).
 If [of Type] is missing, the constructor has type Any -> TypeName
