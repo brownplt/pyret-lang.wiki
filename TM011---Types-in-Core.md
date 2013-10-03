@@ -69,13 +69,13 @@ Can be compiled to:
       | else => -1
     end
 
-Which will type check, because l has type List<Number> ie Link<Number>
-+ Empty<Number>, and Link<Number> was created from the structural type:
-{first :: A, rest :: List<A>, _match :: (self, {Link :: (A, List<A>) -> B}) -> B}
+Which will type check, because l has type `List<Number>` ie `Link<Number>
++ Empty<Number>`, and Link<Number>` was created from the structural type:
+`{first :: A, rest :: List<A>, _match :: (self, {Link :: (A, List<A>) -> B}) -> B}`
 and Empty was created from the structural type:
-{first :: A, rest :: List<A>, _match :: (self, {Empty :: (A) -> B}) -> B}
+`{first :: A, rest :: List<A>, _match :: (self, {Empty :: (A) -> B}) -> B}`
 Which means that the value passed to _match above (which has Empty, Link, and else fields) will be a proper subtype of
-_match for Link and _match for Empty.
+`_match` for `Link and `_match` for `Empty`.
 
 Then the body of the _match methods are straightforward - here is Link:
     _match: fun(self, dispatch): dispatch.Link(self.first, self.rest) end
