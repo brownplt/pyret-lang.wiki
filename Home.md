@@ -4,7 +4,7 @@ Welcome to the pyret-lang wiki!
 
 Treasure Maps are design documents for (potential) Pyret features.
 
-[TM011 - Types in Core](https://github.com/brownplt/pyret-lang/wiki/TM011-----types-in-core)
+[TM011 - Types in Core](https://github.com/brownplt/pyret-lang/wiki/TM011---Types-in-Core)
 
 ✓ [TM010 - Cases](https://github.com/brownplt/pyret-lang/wiki/TM010-----case-matching)
 
