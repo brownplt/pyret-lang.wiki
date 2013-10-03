@@ -13,10 +13,10 @@ newtype TypeName with Constructor [of Type]
 semantics:
 creates a type with name TypeName (this is a tag), and a constructor that has type:
 Type -> TypeName (ie, it adds the tag TypeName, assuming that the value has type Type).
-If [from Type] is missing, the constructor has type Any -> TypeName
+If [of Type] is missing, the constructor has type Any -> TypeName
 example: (note that this reflects the semantics of how we build lists currently)
 
-    newtype List<A> with mkList
+    newtype List<A> with mkList of Empty<A> + Link<A>
     newtype Empty<A> with mkEmpty
     newtype Link<A> with mkLink of {first :: A, rest :: List<A>}
     fun<A> empty() -> Empty<A>:
@@ -69,8 +69,7 @@ Can be compiled to:
       | else => -1
     end
 
-Which will type check, because l has type `List<Number>` ie `Link<Number>
-+ Empty<Number>`, and Link<Number>` was created from the structural type:
+Which will type check, because l has type `List<Number>` ie `Link<Number> + Empty<Number>`, and `Link<Number>` was created from the structural type:
 `{first :: A, rest :: List<A>, _match :: (self, {Link :: (A, List<A>) -> B}) -> B}`
 and Empty was created from the structural type:
 `{first :: A, rest :: List<A>, _match :: (self, {Empty :: (A) -> B}) -> B}`
@@ -78,6 +77,7 @@ Which means that the value passed to _match above (which has Empty, Link, and el
 `_match` for `Link` and `_match` for `Empty`.
 
 Then the body of the _match methods are straightforward - here is Link:
+
     _match: fun(self, dispatch): dispatch.Link(self.first, self.rest) end
 
 Finally, we have have one more addition to the language: `wrap(T,
