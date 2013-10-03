@@ -10,7 +10,7 @@ Additions for types:
 
 syntax:
 
-newtype TypeName with Constructor [of Type]
+    newtype TypeName with Constructor [of Type]
 
 semantics:
 
