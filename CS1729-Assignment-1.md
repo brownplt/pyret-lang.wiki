@@ -2,7 +2,7 @@
 
 Your first assignment has three parts:
 
-1. Compile a portion of core Pyret to JavaScript,
+1. Compile a core Pyret to JavaScript,
 2. Implement a portion of the Pyret runtime in JavaScript,
 3. Enable pausing and breaking for the compiled code.
 
