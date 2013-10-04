@@ -1,4 +1,3 @@
-
 # Compiling (with Pauses)
 
 Your first assignment has three parts:
@@ -35,7 +34,7 @@ The Pyret repository has a directory called `js/` that contains the files and su
 
 * `test-runner/test.html` --- You shouldn't need to edit this file, it contains the test runner that uses `tests.js` and `test-support.js` to run your unit tests.
 
-## The Portion of Pyret You Must Support
+## Core Pyret Expressions
 
 Pyret goes through a desugaring phase before reaching *core Pyret*, which is the language you must compile to JavaScript.  As a result, the set of forms you need to handle is much smaller than the entire data definition in `ast.arr`.  You must compile these forms:
 
@@ -49,7 +48,6 @@ Pyret goes through a desugaring phase before reaching *core Pyret*, which is the
 * `s_lam(l :: Loc, params :: List<String>, args :: List<Bind>, ann :: Ann, doc :: String, body :: Expr, check :: Expr)` --- You don't need to worry about anything to do with types/annotations or check blocks.  These are completely handled by desugaring and annotation checking before arriving at core Pyret.
 * `s_method(l :: Loc, args :: List<Bind>, ann :: Ann, doc :: String, body :: Expr, check :: Expr)`
 * `s_extend(l :: Loc, super :: Expr, fields :: List<Member>)` --- This is the expression form for `obj.{field1: val1, ...}`
-* `s_update(l :: Loc, super :: Expr, fields :: List<Member>)` --- This is the expression form for `obj!{field1: val1, ...}`
 * `s_obj(l :: Loc, fields :: List<Member>)`
 * `s_app(l :: Loc, _fun :: Expr, args :: List<Expr>)`
 * `s_id(l :: Loc, id :: String)` --- You should think carefully about your representation of identifiers that come from your JavaScript implemented runtime.
@@ -59,4 +57,27 @@ Pyret goes through a desugaring phase before reaching *core Pyret*, which is the
 * `s_bracket(l :: Loc, obj :: Expr, field :: Expr)` --- *Important:* You can assume for now that `field` is always an `s_str`.  We'll get to hash tables and computed-string lookup later on.
 * `s_colon_bracket(l :: Loc, obj :: Expr, field :: Expr)` --- *Important:* You can assume for now that `field` is always an `s_str`.  We'll get to hash tables and computed-string lookup later on.
 * `s_get_bang(l :: Loc, obj :: Expr, field :: String)` --- Corresponds to `obj!x` expressions
+* `s_update(l :: Loc, super :: Expr, fields :: List<Member>)` --- This is the expression form for `obj!{field1: val1, ...}`
 
+## Pyret Values (for this Assignment)
+
+The file `src/lang/runtime.rkt` defines a number of Pyret's built-in helpers and data structures.  The runtime, in particular, defines the following structs:
+
+    ;; p-base: (SetOf Symbol) StringMap (Value ... -> Value) -> p-base
+    (struct p-base (brands dict app method) #:transparent)
+    (struct p-nothing p-base () #:transparent)
+    (struct p-object p-base () #:transparent)
+    ;; p-num : p-base Number -> p-num
+    (struct p-num p-base (n) #:transparent)
+    ;; p-bool : p-base Boolean -> p-bool
+    (struct p-bool p-base (b) #:transparent)
+    ;; p-str : p-base String -> p-str
+    (struct p-str p-base (s) #:transparent)
+    ;; p-fun : p-base (Loc -> Proc) -> p-fun
+    (struct p-fun p-base () #:transparent)
+    ;; p-method: p-base Proc -> p-method
+    (struct p-method p-base () #:transparent)
+    ;; p-mutable p-base Box (Listof (Value -> Value)) (Listof (Value -> Value))
+    (struct p-mutable p-base (b read-wrappers write-wrappers))
+    ;; p-placeholder p-base Box (Listof (Value -> Value))
+    (struct p-placeholder p-base (b wrappers) #:mutable)
