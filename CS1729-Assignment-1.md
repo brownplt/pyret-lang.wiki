@@ -1,4 +1,4 @@
-# Compiling (with Pauses)
+# Compiling to JavaScript (with Pauses)
 
 Your first assignment has three parts:
 
