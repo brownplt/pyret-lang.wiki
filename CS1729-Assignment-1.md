@@ -58,7 +58,7 @@ Pyret goes through a desugaring phase before reaching *core Pyret*, which is the
 * `s_get_bang(l :: Loc, obj :: Expr, field :: String)` --- Corresponds to `obj!x` expressions
 * `s_update(l :: Loc, super :: Expr, fields :: List<Member>)` --- This is the expression form for `obj!{field1: val1, ...}`
 
-Documentation for these forms is at http://cs.brown.edu/~joe/public/lang/Language_Constructs.html; it is not perfect, and you should ask questions about anything you don't understand.  The implementation in `compile.rkt` is definitionally correct (since it is the current and only implementation of Pyret), but it's only one implementation and it certainly requires additional explanation.
+Documentation for these forms is at http://cs.brown.edu/~joe/public/lang/Language_Constructs.html; it is not perfect, and you should ask questions about anything you don't understand.  It's the documentation's job to be complete and clear, and we should strive to improve it and make it clear enough to all work from.  For ground-truth reference, the implementation of `compile.rkt` is definitionally correct (since it is the current and only implementation of Pyret), but it's only one implementation and it certainly requires additional explanation.
 
 Exceptions:  You may avoid things that are noted as "deprecated" or "planned to be deprecated" in the documentation.  This includes the `o.[x]` expression where `x` is a non-string, and object literals like `{[expr]: val}` where `expr` is a computed string.
 
