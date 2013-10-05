@@ -18,6 +18,12 @@ You can work in pairs or solo for CS1729, tell me by the end of the day Wednesda
 
 You should *fork* the `pyret-lang` repo on Github and do all your work on your own fork.  If we have contributions from one another that we want to share, we'll incorporate them into the main Pyret repo and then distribute them from there.
 
+*Important:*  We are going to do our work on the `nwo` branch (the "New World Order" for Pyret).  So when you fork and clone Pyret, you should run:
+
+    git checkout nwo
+
+Before doing any work.  In order to allow us the freedom to add features that would interfere with the version of Pyret that's being used in courses, we're segregating our work to this branch.  Joe will be responsible for merging into `nwo` any updates from the master branch, and updating the test suite accordingly.  You'll be responsible for keeping your implementation up to date with these changes, which we'll try to keep to a minimum.
+
 ### Source Layout
 
 The Pyret repository has a directory called `js/` that contains the files and support code you'll need for this assignment (and CS1729 in general):
