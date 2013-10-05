@@ -1,15 +1,20 @@
 # Compiling to JavaScript
 
-Your first assignment has three parts:
+Due date:  11:59 PM, October 16
+To hand in:  Email me (joe@cs.brown.edu) a link to the latest commit you want to be considered part of your submission.  For example:  https://github.com/brownplt/pyret-lang/commit/64e50914bd246f39b1cb8f32e026e5ab4dd41a15
+
+Your first assignment has two parts:
 
 1. Compile a core Pyret to JavaScript,
 2. Implement a portion of the Pyret runtime in JavaScript.
+
+Your grade will be based on the proportion of a selected test suite that you pass (as of October 5, it's not complete, but the test suite you need to pass for this assignment will be finalized by 11:59 pm October 7).  Part of your grade for the whole semester will be based on keeping up-to-date with a growing set of test cases for the language, so it's in your best interest (and the best interest of a solid implementation) to be testing early and often beyond the suite that we pick for grading any particular assignment.
 
 ## Overview
 
 ### Administrative Details
 
-You can work in pairs or solo for CS1729, tell me by the end of the day Monday if you're planning on working alone or with a partner.
+You can work in pairs or solo for CS1729, tell me by the end of the day Wednesday, October 16 if you're planning on working alone or with a partner.
 
 You should *fork* the `pyret-lang` repo on Github and do all your work on your own fork.  If we have contributions from one another that we want to share, we'll incorporate them into the main Pyret repo and then distribute them from there.
 
@@ -23,11 +28,15 @@ The Pyret repository has a directory called `js/` that contains the files and su
 
     You will need to refer to the definition of the Pyret AST in `src/lang/racket-ffi/ast.arr`.  This is the complete Pyret surface grammar.  For now, you only need to support a smaller subset of this (the post-desugaring subset of the language), which is documented below.
 
-* `create-tests.arr` --- A script that generates test files to run unit tests on your compiler.  It outputs the tests into `test-runner/tests.js` as a JavaScript program that creates a `TESTS` datastructure.  See the end of the file for example tests.  You can run this to re-generate your tests using
+* `create-tests.arr` --- A script that generates test files to run unit tests on your compiler.  It outputs the tests into `test-runner/tests.js` as a JavaScript program that creates a `TESTS` datastructure.  You can run this to re-generate your tests using
 
         raco pyret --no-checks create-tests.arr
 
-    This is probably the most convenient place to add your own tests, but you're free to come up with other ways and extend this framework; it is functional but minimal.
+    The `js/tests/` directory contains Pyret files.  The way test creation works is by taking these files, running them and capturing their output, and saving that output.  Then, the `TESTS` datastructure on the client gets the JavaScript-compiled versions of the program, runs them in your runtime, and compares the output.  This ensures that your implementation has *exactly* the same observable behavior as current Pyret.
+
+    There is a special identifier bound in both your runtime and the evaluation of these tests, called `test-print`, which is simply a print statement that stores its output in a string that we can read off later.  This lets us test values in the middle of computations as well as the final result.  In addition to checking the output of `test-print`, we also call the built-in `torepr` (short for to-representation) on the final value of the program and compare that output.  The provided `runtime.js` has a simple `torepr` implementation that is a fragment of the real implementation.  This means that for programs that evaluated to simple values like `true` or `5`, we don't need a verbose `test-print` statement added.
+
+   The test suite will grow over the course of the semester, from both your contributions and programs that we add as we go along (say, interpreters from CS173).  This will ensure that all the implementations are able to handle the same Pyret that everyone is using for their assignments. 
 
 * `test-runner/test-support.js` --- This contains JavaScript support for running tests.  This is where you can write JavaScript functions to use as predicates on the result of running compiled Pyret programs.  Two are defined --- `pyretEquals` and `isNumber` --- you will probably want to write more predicates.
 
@@ -88,5 +97,4 @@ The file `src/lang/runtime.rkt` defines a number of Pyret's built-in helpers and
 You need to define a JavaScript representation of each of these structures, and JavaScript equivalents of the functions that operate over them from `runtime.rkt`.  Some examples of more or less one-to-one translations are in the provided `runtime.js` file.  You *do not* have to replicate the same kind of representation as we have in the Racket implementation.  Feel free to experiment, as we will be building up a large enough test suite over the time in the course to check correspondence of all our implementations.
 
 Mutables and Placeholders are especially Pyret-specific; they have special documentation at http://cs.brown.edu/~joe/public/lang/s_mutables.html and http://cs.brown.edu/~joe/public/lang/s_placeholders.html.
-
 
