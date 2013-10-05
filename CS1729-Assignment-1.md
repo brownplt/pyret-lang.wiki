@@ -1,4 +1,4 @@
-# Compiling to JavaScript (with Pauses)
+# Compiling to JavaScript
 
 Your first assignment has three parts:
 
@@ -58,6 +58,8 @@ Pyret goes through a desugaring phase before reaching *core Pyret*, which is the
 * `s_get_bang(l :: Loc, obj :: Expr, field :: String)` --- Corresponds to `obj!x` expressions
 * `s_update(l :: Loc, super :: Expr, fields :: List<Member>)` --- This is the expression form for `obj!{field1: val1, ...}`
 
+Documentation for these forms is at http://cs.brown.edu/~joe/public/lang/Language_Constructs.html; it is not perfect, and you should ask questions about anything you don't understand.  The implementation in `compile.rkt` is definitionally correct (since it is the current and only implementation of Pyret), but it's only one implementation and it certainly requires additional explanation.
+
 ## Pyret Values
 
 The file `src/lang/runtime.rkt` defines a number of Pyret's built-in helpers and data structures.  The runtime, in particular, defines the following structs:
@@ -77,6 +79,11 @@ The file `src/lang/runtime.rkt` defines a number of Pyret's built-in helpers and
     ;; p-method: p-base Proc -> p-method
     (struct p-method p-base () #:transparent)
     ;; p-mutable p-base Box (Listof (Value -> Value)) (Listof (Value -> Value))
-    (struct p-mutable p-base (b read-wrappers write-wrappers))
+    (struct p-mutable p-base (b read-wrappers write-wrappers) #:transparent)
     ;; p-placeholder p-base Box (Listof (Value -> Value))
     (struct p-placeholder p-base (b wrappers) #:mutable)
+
+You need to define a JavaScript representation of each of these structures, and JavaScript equivalents of the functions that operate over them from `runtime.rkt`.  Some examples of more or less one-to-one translations are in the provided `runtime.js` file.  You *do not* have to replicate the same kind of representation as we have in the Racket implementation.  Feel free to experiment, as we will be building up a large enough test suite over the time in the course to check correspondence of all our implementations.
+
+
+
