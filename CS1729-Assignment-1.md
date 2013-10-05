@@ -46,7 +46,7 @@ The Pyret repository has a directory called `js/` that contains the files and su
 
 * `test-runner/test-support.js` --- This contains JavaScript support for running tests.  This is where you can write JavaScript functions to use as predicates on the result of running compiled Pyret programs.  Two are defined --- `pyretEquals` and `isNumber` --- you will probably want to write more predicates.
 
-* `test-runner/test.html` --- You shouldn't need to edit this file, it contains the test runner that uses `tests.js` and `test-support.js` to run your unit tests.
+* `test-runner/test.html` --- You shouldn't need to edit this file, it contains the test runner that uses `tests.js` and `test-support.js` to run your unit tests.  You can open this file up in a browser to run the tests.
 
 ## Core Pyret Expressions
 
