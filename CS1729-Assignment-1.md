@@ -8,7 +8,7 @@ Your first assignment has two parts:
 1. Compile a core Pyret to JavaScript,
 2. Implement a portion of the Pyret runtime in JavaScript.
 
-Your grade will be based on the proportion of a selected test suite that you pass (as of October 5, it's not complete, but the test suite you need to pass for this assignment will be finalized by 11:59 pm October 7).  Part of your grade for the whole semester will be based on keeping up-to-date with a growing set of test cases for the language, so it's in your best interest (and the best interest of a solid implementation) to be testing early and often beyond the suite that we pick for grading any particular assignment.
+Your grade will be based on the proportion of a selected test suite that you pass (as of October 5, it's not complete, but the test suite you need to pass for this assignment will be finalized by 11:59 pm October 7).  Part of your grade for the whole semester will be based on keeping up-to-date with a growing set of test cases for the language, so it's in your best interest (and the best interest of a solid implementation) to be testing early and often beyond the suite that we pick for grading any particular assignment.  We'll share and build up tests as the semester goes on to harden all the implementations.
 
 ## Overview
 
