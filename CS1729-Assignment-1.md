@@ -87,5 +87,6 @@ The file `src/lang/runtime.rkt` defines a number of Pyret's built-in helpers and
 
 You need to define a JavaScript representation of each of these structures, and JavaScript equivalents of the functions that operate over them from `runtime.rkt`.  Some examples of more or less one-to-one translations are in the provided `runtime.js` file.  You *do not* have to replicate the same kind of representation as we have in the Racket implementation.  Feel free to experiment, as we will be building up a large enough test suite over the time in the course to check correspondence of all our implementations.
 
+Mutables and Placeholders are especially Pyret-specific; they have special documentation at http://cs.brown.edu/~joe/public/lang/s_mutables.html and http://cs.brown.edu/~joe/public/lang/s_placeholders.html.
 
 
