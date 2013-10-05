@@ -3,8 +3,7 @@
 Your first assignment has three parts:
 
 1. Compile a core Pyret to JavaScript,
-2. Implement a portion of the Pyret runtime in JavaScript,
-3. Enable pausing and breaking for the compiled code.
+2. Implement a portion of the Pyret runtime in JavaScript.
 
 ## Overview
 
@@ -59,7 +58,7 @@ Pyret goes through a desugaring phase before reaching *core Pyret*, which is the
 * `s_get_bang(l :: Loc, obj :: Expr, field :: String)` --- Corresponds to `obj!x` expressions
 * `s_update(l :: Loc, super :: Expr, fields :: List<Member>)` --- This is the expression form for `obj!{field1: val1, ...}`
 
-## Pyret Values (for this Assignment)
+## Pyret Values
 
 The file `src/lang/runtime.rkt` defines a number of Pyret's built-in helpers and data structures.  The runtime, in particular, defines the following structs:
 
