@@ -14,8 +14,6 @@ Your grade will be based on the proportion of a selected test suite that you pas
 
 ### Administrative Details
 
-You can work in pairs or solo for CS1729, tell me by the end of the day Wednesday, October 16 if you're planning on working alone or with a partner.
-
 You should *fork* the `pyret-lang` repo on Github and do all your work on your own fork.  If we have contributions from one another that we want to share, we'll incorporate them into the main Pyret repo and then distribute them from there.
 
 *Important:*  We are going to do our work on the `nwo` branch (the "New World Order" for Pyret).  So when you fork and clone Pyret, you should run:
