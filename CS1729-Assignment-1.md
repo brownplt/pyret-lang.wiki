@@ -1,7 +1,7 @@
 # Compiling to JavaScript
 
 * Due date:  11:59 PM, October 16
-* To hand in:  Email me (joe@cs.brown.edu) a link to the latest commit you want to be considered part of your submission.  For example:  https://github.com/brownplt/pyret-lang/commit/64e50914bd246f39b1cb8f32e026e5ab4dd41a15
+* To hand in:  Email me (joe@cs.brown.edu) a link to the latest commit you want to be considered part of your submission.  For example:  https://github.com/brownplt/pyret-lang/commit/64e50914bd246f39b1cb8f32e026e5ab4dd41a15.  (This link should be to your fork of Pyret, so it should have your username instead of "brownplt").
 
 Your first assignment has two parts:
 
