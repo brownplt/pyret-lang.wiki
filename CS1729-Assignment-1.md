@@ -60,6 +60,8 @@ Pyret goes through a desugaring phase before reaching *core Pyret*, which is the
 
 Documentation for these forms is at http://cs.brown.edu/~joe/public/lang/Language_Constructs.html; it is not perfect, and you should ask questions about anything you don't understand.  The implementation in `compile.rkt` is definitionally correct (since it is the current and only implementation of Pyret), but it's only one implementation and it certainly requires additional explanation.
 
+Exceptions:  You may avoid things that are noted as "deprecated" or "planned to be deprecated" in the documentation.  This includes the `o.[x]` expression where `x` is a non-string, and object literals like `{[expr]: val}` where `expr` is a computed string.
+
 ## Pyret Values
 
 The file `src/lang/runtime.rkt` defines a number of Pyret's built-in helpers and data structures.  The runtime, in particular, defines the following structs:
