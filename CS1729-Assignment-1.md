@@ -16,11 +16,11 @@ Your grade will be based on the proportion of a selected test suite that you pas
 
 You should *fork* the `pyret-lang` repo on Github and do all your work on your own fork.  If we have contributions from one another that we want to share, we'll incorporate them into the main Pyret repo and then distribute them from there.
 
-*Important:*  We are going to do our work on the `nwo` branch (the "New World Order" for Pyret).  So when you fork and clone Pyret, you should run:
+*Important:*  We are going to do our work on the `nwo` branch (the "New World Order" for Pyret).  So when you fork and clone Pyret, before doing any work, you should run:
 
     git checkout nwo
 
-Before doing any work.  In order to allow us the freedom to add features that would interfere with the version of Pyret that's being used in courses, we're segregating our work to this branch.  Joe will be responsible for merging into `nwo` any updates from the master branch, and updating the test suite accordingly.  You'll be responsible for keeping your implementation up to date with these changes, which we'll try to keep to a minimum.
+In order to allow us the freedom to add features that would interfere with the version of Pyret that's being used in courses, we're segregating our work to this branch.  Joe will be responsible for merging into `nwo` any updates from the master branch, and updating the test suite accordingly.  You'll be responsible for keeping your implementation up to date with these changes, which we'll try to keep to a minimum.
 
 ### Source Layout
 
