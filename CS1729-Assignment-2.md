@@ -1,12 +1,12 @@
-## Namespaces
+### Namespaces
 
 Runtime now exports a namespace, and the output of pyret-to-js now takes an
 additional "Namespace" argument.  The interface of Namespace is what we wrote on the board in class:
 
-  merge :: Namespace -> Namespace
-  get :: String -> PyretValue
-  set :: String x PyretValue -> Namespace
-  hasBinding :: String -> Boolean
+    merge :: Namespace -> Namespace
+    get :: String -> PyretValue
+    set :: String x PyretValue -> Namespace
+    hasBinding :: String -> Boolean
 
 You should just use this implementation of Namespace for now; it pays special
 attention to not screwing up e.g. the "__proto__" field, if you happen to name
@@ -27,11 +27,11 @@ In order to accommodate the new changes, you need to:
       p:-prefixed exports of runtime.rkt, but you can adjust exactly what you
       export here based on what your compiled code needs
 
-  - Change any uses of RUNTIME.<actual-pyret-value> needs to change to
-    NAMESPACE.get("<actual-pyret-value>").  In the sample code I've changed,
+  - Change any uses of RUNTIME.actual-pyret-value needs to change to
+    NAMESPACE.get("actual-pyret-value").  In the sample code I've changed,
     for example:
 
-      RUNTIME.nothing => NAMESPACE.get("nothing")
+        RUNTIME.nothing => NAMESPACE.get("nothing")
 
   - (Mostly done for you in example code): Change your compiled output to pass
     both the result of the program and the toplevel bindings, as a Namespace,
@@ -41,7 +41,7 @@ In order to accommodate the new changes, you need to:
     implementation.
 
 
-## Exceptions
+### Exceptions
 
 Your runtime should export a PyretException type, and when you throw an
 exception, it must be a PyretException, and other exceptions will be labelled
@@ -57,7 +57,7 @@ values in the "exnVal" field of PyretExceptions that would help a user or
 environment give good debugging information.
 
 
-## New helper functions
+### New helper functions
 
 A few new helper functions have been provided to you.  The "ast" library now
 has a function called "free-ids", which given an AST, returns a list of strings
@@ -74,7 +74,7 @@ The intended use (already done in the sample code) is to construct an export
 object out of the top-level identifiers in the program.
 
 
-## Testing
+### Testing
 
 There is now support for writing tests that import all the identifiers from a
 single library.  This is initially set up to read all the files in the
@@ -89,18 +89,18 @@ library in libs/.  This might help you incrementally get features of
 "moorings.arr" working.
 
 
-## builtins
+### builtins
 
 There are a few functions in moorings.arr that are exported on the builtins
 object that won't work with the restriction on not having computed fields on
 objects.  These are:
 
-  equiv
-  data-to-repr
-  data-equals
+    equiv
+    data-to-repr
+    data-equals
 
 You should implement these in your runtime.js, and export them to all Pyret
-programs.
+programs as these names.  
 
 
 
