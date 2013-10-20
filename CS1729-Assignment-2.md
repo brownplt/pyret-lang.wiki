@@ -2,7 +2,7 @@
 
 The goal of this assignment is to get the built-in libraries of Pyret working with your implementation.  This will start to get check mode and other full language features working with your implementation.
 
-Due Thursday, October 31, 6pm
+Due Thursday, October 29, 11:59pm
 
 Submit by emailing me a Github commit link, as before.
 
