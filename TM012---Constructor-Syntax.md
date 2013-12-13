@@ -31,7 +31,7 @@ Option 1: It will desugar to:
 
     <constructor-expr>(make-const-generator(<element-expr>, ...))
 
-The definition of make-generator is left undecided in this proposal.  Open
+The definition of `make-generator` is left undecided in this proposal.  Open
 questions include:
 
 1.  Does the generator eagerly evaluate the expressions?
@@ -165,4 +165,3 @@ constructor-expr, for example:
 
 This instantiation may be inferred, but the desugaring to an application in
 only makes sense if the constructor is first instantiated.
-
