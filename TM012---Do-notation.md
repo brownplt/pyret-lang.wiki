@@ -118,10 +118,6 @@ There could be an additional piece of syntax for from-statements whose result is
 It would be a well-formedness error for the last statement in a for-block to be a from-statement, but not for it to be a do-statement. For-blocks may not be empty.
 
 The desugaring would be defined as follows:
-
-    for A:
-      v from B         ==>      B
-    end
     
     for A:                      for A(v from B):
       v from B         ==>        for A:
@@ -129,10 +125,25 @@ The desugaring would be defined as follows:
     end                           end
                                 end
     
+    for A:                      B
+      do B             ==>      for A:
+      REST...                     REST...
+    end                         end
+    
     for A:                      X
       X                ==>      for A:
       REST...                     REST...
     end                         end
+    
+    for A:
+      do B             ==>      B
+    end
+    
+    for A:
+      X               ==>       X
+    end
+
+(where REST... is non-empty.)
 
 Remember that regular for-statements desugar by
 
