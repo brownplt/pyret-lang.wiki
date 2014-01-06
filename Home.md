@@ -4,6 +4,8 @@ Welcome to the pyret-lang wiki!
 
 Treasure Maps are design documents for (potential) Pyret features.
 
+[TM012 - Do-notation](https://github.com/brownplt/pyret-lang/wiki/TM012---Do-notation)
+
 [TM011 - Types in Core](https://github.com/brownplt/pyret-lang/wiki/TM011---Types-in-Core)
 
 ✓ [TM010 - Cases](https://github.com/brownplt/pyret-lang/wiki/TM010-----case-matching)
