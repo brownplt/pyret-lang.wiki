@@ -254,19 +254,22 @@ There's an even more radical notation possible, that would eliminate the `for`:
 
 This effectively allows for-notation in any block, requires you to name the "monad" in each from-statement, and allows multiple "monads" to be mixed within a block. (Of course at this point these functions don't look like monads at all, but you know what I mean.) Using this from-notation, you could improve this code (using for-notation):
 
-    pwd = for with-prompt:
-      first-name from "What's your first name?"
-      last-name  from "What's your last name?"
-      full-name = first-name + " " + last-name
-      print("Hello, " + full-name)
-      do "Ok, now what's the password?"   # prompts for a password, but there's no way to star-out the user's reply
+    fun get-pwd():
+      for prompt:
+        first-name from "What's your first name?"
+        last-name  from "What's your last name?"
+        full-name = first-name + " " + last-name
+        print("Hello, " + full-name)
+        do "Ok, now what's the password?"   # prompts for a password, but there's no way to star-out the user's reply
+      end
     end
 
 into this (using from-notation):
 
-    pwd = begin:
+    fun get-pwd():
       first-name from prompt("What's your first name?")
       last-name from prompt("What's your last name?")
       full-name = first-name + " " + last-name
       print("Hello, " + full-name)
       do prompt-password("Ok, now what's the password?") # prompt-password stars-out the user's reply as they type
+    end
