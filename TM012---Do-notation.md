@@ -119,20 +119,30 @@ It would be a well-formedness error for the last statement in a for-block to be 
 
 The desugaring would be defined as follows:
     
-    for A:
-      v from B        ==>       B
-    end
-    
-    for A:                      for A(v from B):
-      v from B         ==>        for A:
+    for M:                      for M(v from A):
+      v from A         ==>        for M:
       REST...                       REST...
     end                           end
                                 end
+
+    for M:                     for M(_ from A):
+      do A             ==>       for M:
+      REST...                      REST...
+    end                          end
+                               end
     
-    for A:                      X
-      X                ==>      for A:
+    for M:                      X
+      X                ==>      for M:
       REST...                     REST...
     end                         end
+    
+    for M:
+      do A             ==>      A
+    end
+    
+    for M:
+      X                ==>      X
+    end
 
 Remember that regular for-statements desugar by
 
