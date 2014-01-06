@@ -272,3 +272,5 @@ into this (using from-notation):
       print("Hello, " + full-name)
       do prompt-password("Ok, now what's the password?") # prompt-password stars-out the user's reply as they type
     end
+
+Mixing monads gets messy, though, so I suspect we wouldn't actually want to use this notation. Just putting it out there as a thought experiment.
