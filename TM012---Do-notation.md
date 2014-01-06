@@ -111,9 +111,9 @@ where X, Y, ... (collectively called a *for-block*) would be either regular stat
 
     v from <expr>
 
-There could be an additional piece of syntax for from-statements whose result is discarded:
+There could be an additional piece of syntax for from-statements whose result is discarded, defined by:
 
-    do <expr>  ==>  _ from <expr>
+    do <expr>   ==>   _ from <expr>
 
 It would be a well-formedness error for the last statement in a for-block to be a from-statement, but not for it to be a do-statement. For-blocks may not be empty.
 
