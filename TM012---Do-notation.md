@@ -1,4 +1,4 @@
-## Motivation ##
+### Motivation ###
 
 Consider this piece of code in store-passing style:
 
@@ -60,9 +60,16 @@ This proposal is to add a new *for-notation* syntax that would let you instead w
     end
 
 
-## Examples ##
+### Examples ###
 
-    # The original motivating example, from unification in my (Justin's) resugarer
+    for with-prompt:
+      first-name from "What's your first name?"
+      last-name  from "What's your last name?"
+      full-name = first-name + " " + last-name
+      print("Hello, " + full-name)
+    end
+
+    # The original motivating example, from unification in my (Justin's) resugarer:
     for try-unify(r-head from unify-list(head, q0.head)):
       for try-unify(r-upper from unify-list(upper, q-upper)):
         for try-unify(r-body from unify(p0.rep, q0.rep)):
@@ -74,7 +81,6 @@ This proposal is to add a new *for-notation* syntax that would let you instead w
         end
       end
     end
-    
     # ...becomes...
     for try-unify:
       r-head  from unify-list(head, q0.head)
@@ -86,20 +92,13 @@ This proposal is to add a new *for-notation* syntax that would let you instead w
     end
 
     contents = for with-option:    # `contents` gets an option
-      f from file.open("config")   # say this returns an option
+      f from file.open("config")   # say that `open` returns an option
       s = f.read()
       some(s.strip-whitespace())
     end
 
-    for with-prompt:
-      first-name from "What's your first name?"
-      last-name  from "What's your last name?"
-      full-name = first-name + " " + last-name
-      print("Hello, " + full-name)
-    end
 
-
-## Specification ##
+### Specification ###
 
 There would be a new syntactic form for statements:
 
@@ -120,9 +119,9 @@ It would be a well-formedness error for the last statement in a for-block to be 
 
 The desugaring would be defined as follows:
 
-    for A:                      for A(v from B):
-      v from B         ==>        v
-    end                         end
+    for A:
+      v from B         ==>      B
+    end
     
     for A:                      for A(v from B):
       v from B         ==>        for A:
@@ -135,8 +134,14 @@ The desugaring would be defined as follows:
       REST...                     REST...
     end                         end
 
+Remember that regular for-statements desugar by
 
-## Confusion with for-statements? ##
+    for A(v from B):
+      REST...           ==>     A(B, fun(v): REST...;)
+    end
+
+
+### Confusion with for-statements? ###
 
 For-notation will *not* play well with nullary functions. e.g.,
 
@@ -161,7 +166,7 @@ which is equivalent to
 This suggests making it a well-formedness error for a for-block to contain no from-statements (since otherwise it's equivalent to just inlining the statements.).
 
 
-## Error Messages ##
+### Error Messages ###
 
 With an appropriate type-annotation, error messages should at least be reasonable. In the store-passing example, the `body` argument should be annotated to say that it always returns a {v, s} object:
 
@@ -175,11 +180,11 @@ With an appropriate type-annotation, error messages should at least be reasonabl
 If a user then made a mistake such as writing `n1 + n2` instead of `return-val(n1 + n2)`, an exception would be raised that pointed to the application site of `with-store`, which would include the problematic `n1 + n2` expression.
 
 
-## Comparison to Haskell's do-notation ##
+### Comparison to Haskell's do-notation ###
 
 There are four pertinent differences with Haskell's do-notation:
 
-1. The syntax is different: `for` instead of `do`, and `from` instead of `<-`. The syntax is good because it forms an (accurate) analogy with `for` statements:
+1. The syntax is different: `for` instead of `do`, and `from` instead of `<-`. This syntax is good because it forms an (accurate) analogy with `for` statements:
 
         for M:
           v from X
@@ -234,4 +239,4 @@ There are four pertinent differences with Haskell's do-notation:
 
   The Haskell wiki gives a good summary of why these laws are useful in the first place: "Whether compilers exploit the laws or not, you still want the laws for your own sake, just so you can avoid pulling your hair for counter-intuitive program behaviour that brittlely depends on how many redundant `return`s you insert or how you nest your do-blocks.".
 
-  Since the compiler can't verify the laws, I (Justin) would suggest it be considered best-practice to only use for-notation with functions that obey the laws, but not make any hard assumptions in the compiler, and let the user know that the above equivalence is not guaranteed.
+  Since the compiler can't verify the laws, I (Justin) would suggest it be considered best-practice to only use for-notation with functions that obey the laws, but not make any hard assumptions in the compiler, and let users know that the above equivalence is not guaranteed.
