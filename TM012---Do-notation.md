@@ -240,3 +240,33 @@ There are four pertinent differences with Haskell's do-notation:
   The Haskell wiki gives a good summary of why these laws are useful in the first place: "Whether compilers exploit the laws or not, you still want the laws for your own sake, just so you can avoid pulling your hair for counter-intuitive program behaviour that brittlely depends on how many redundant `return`s you insert or how you nest your do-blocks.".
 
   Since the compiler can't verify the laws, I (Justin) would suggest it be considered best-practice to only use for-notation with functions that obey the laws, but not make any hard assumptions in the compiler, and let users know that the above equivalence is not guaranteed.
+
+
+### From-notation: A radical extension ###
+
+There's an even more radical notation possible, that would eliminate the `for`:
+
+    v from X
+    REST...        ==>      X(fun(v): REST...)
+
+    do X
+    REST...        ==>      X(fun(_): REST...)
+
+This effectively allows for-notation in any block, requires you to name the "monad" in each from-statement, and allows multiple "monads" to be mixed within a block. (Of course at this point these functions don't look like monads at all, but you know what I mean.) Using this from-notation, you could improve this code (using for-notation):
+
+    pwd = for with-prompt:
+      first-name from "What's your first name?"
+      last-name  from "What's your last name?"
+      full-name = first-name + " " + last-name
+      print("Hello, " + full-name)
+      do "Ok, now what's the password?"   # prompts for a password, but there's no way to star-out the user's reply
+    end
+
+into this (using from-notation):
+
+    pwd = begin:
+      first-name from prompt("What's your first name?")
+      last-name from prompt("What's your last name?")
+      full-name = first-name + " " + last-name
+      print("Hello, " + full-name)
+      do prompt-password("Ok, now what's the password?") # prompt-password stars-out the user's reply as they type
