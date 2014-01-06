@@ -144,6 +144,8 @@ The desugaring would be defined as follows:
       X                ==>      X
     end
 
+(where REST is non-empty in each case.)
+
 Remember that regular for-statements desugar by
 
     for A(v from B):
