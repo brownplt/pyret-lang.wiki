@@ -153,6 +153,17 @@ Remember that regular for-statements desugar by
     end
 
 
+### Name ###
+
+In this proposal, the notation uses the keyword 'for', but this is potentially confusing, and can also be ambiguous:
+
+    for foo():
+      1 + 2
+    end
+
+A different final keyword should probably be chosen.
+
+
 ### Confusion with for-statements? ###
 
 For-notation will *not* play well with nullary functions. e.g.,
