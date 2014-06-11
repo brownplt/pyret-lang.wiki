@@ -1,8 +1,4 @@
-## Release Notes
 
-Here are notes from various releases we've made:
-
-[v0.5 - June 2014](https://github.com/brownplt/pyret-lang/wiki/v0.5-notes)
 
 ## Treasure Maps
 
