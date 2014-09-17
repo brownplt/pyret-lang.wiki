@@ -56,7 +56,7 @@ provide {
   insert :: A, DS<A> -> DS<A>,
   combine :: DS<A>, DS<A> -> DS<A>,
   map :: (A -> B), DS<A> -> DS<B>,
-  private data DS<A>
+  private type DS<A>
 }
 ```
 
@@ -67,7 +67,7 @@ provide {
   insert :: A, DS<A> -> DS<A>,
   combine :: DS<A>, DS<A> -> DS<A>,
   map :: (A -> B), DS<A> -> DS<B>,
-  private data DS<A> = AVL<A>
+  private type DS<A> = AVL<A>
 }
 ```
 
@@ -78,7 +78,7 @@ provide {
   insert :: A, DS<A> -> DS<A> = avl-insert,
   combine :: DS<A>, DS<A> -> DS<A> = avl-combine,
   map :: (A -> B), DS<A> -> DS<B> = avl-map,
-  private data DS<A> = AVL<A>
+  private type DS<A> = AVL<A>
 }
 ```
 
