@@ -25,6 +25,17 @@ provide {
 }
 ```
 
+**NOTE (Ben):** I like the idea of unifying these `provide` blocks, but I don't like the syntax any more.  It used to be that we were actually evaluating the module to an object literal, and could (if we wanted to) actually export *any* value there, including non-object ones.  But with this unified syntax, there's no longer much of a pun with object-literal syntax, and we never really use the facility of exporting a non-object value.  So I'd prefer the syntax to be
+
+```pyret
+provide:
+  I1 [:: T] [= I2],
+  [public] data T,
+  [public] type T1 = T2,
+  private type T1 [= T2]
+end
+```
+
 ### Examples
 
 Untyped exports:
