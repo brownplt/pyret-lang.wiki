@@ -10,11 +10,75 @@ This lack of support for storing compile-time information doesn't affect only ty
 
 To solve these issues, we propose that for a given module, the compiler emit not only the compiled JavaScript equivalent but also an interface file that contains the module dependencies and exports (names, datatypes, and types). In the case that the source file is older than the compiled version, we need not load the source file itself to determine types or dependencies, but can load only the interface file.  Furthermore, if the interface file, and thus the interface, does not change after compilation, there is no need to recompile its dependents.  In the case of remote storage for source files, the results of compilation can either be stored in local storage or somehow represented in memory.  Since these interfaces are (distilled) data about the module, we represent the information in file form using JSON.
 
-# Examples
-
-# Specifications
+# Specification
 
 ## Provide Format
+
+```pyret
+provide {
+  I1 [:: T] = I2,         # export external id I1 (from internal id I2) (with type T)
+  [public] data T,        # public is implicit, and means variants are exposed
+  [public] type T1 = T2,  # expose alias for non-datatypes, implicit behaviour
+  private type T1 [= T2], # hide portions or all of T2 as T1
+}
+```
+
+### Examples
+
+Untyped exports:
+
+```pyret
+provide {
+  insert, combine, map
+  data DS
+}
+```
+
+Typing and exposing the variants of the data structure:
+
+```pyret
+provide {
+  insert :: A, DS<A> -> DS<A>,
+  combine :: DS<A>, DS<A> -> DS<A>,
+  map :: (A -> B), DS<A> -> DS<B>,
+  data DS<A>
+}
+```
+
+(How do we currently denote the scope of type variables?)
+
+Hiding the variants of the data structure:
+
+```pyret
+provide {
+  insert :: A, DS<A> -> DS<A>,
+  combine :: DS<A>, DS<A> -> DS<A>,
+  map :: (A -> B), DS<A> -> DS<B>,
+  private data DS<A>,
+}
+```
+
+Hiding the name and variants of an internal data structure:
+
+```pyret
+provide {
+  insert :: A, DS<A> -> DS<A>,
+  combine :: DS<A>, DS<A> -> DS<A>,
+  map :: (A -> B), DS<A> -> DS<B>,
+  private data DS<A> = AVL<A>
+}
+```
+
+Hiding the name and variants of both the internal data structure and implemented functions:
+
+```pyret
+provide {
+  insert :: A, DS<A> -> DS<A> = avl-insert,
+  combine :: DS<A>, DS<A> -> DS<A> = avl-combine,
+  map :: (A -> B), DS<A> -> DS<B> = avl-map,
+  private data DS<A> = AVL<A>
+}
+```
 
 ```pyret
 provide {
@@ -25,7 +89,6 @@ provide {
   [private] type SecretFoo,               # hide what SecretFoo is
 }
 ```
-
 ## File Format (JSON)
 
 ### Exported object:
