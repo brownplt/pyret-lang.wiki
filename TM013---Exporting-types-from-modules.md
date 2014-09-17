@@ -100,7 +100,7 @@ provide {
 }
 ```
 
-Same, but without explicit binding to internal type (type checker should make sure Counter used consistently):
+Same, but without explicit binding to internal type (type checker should make sure Counter used consistently to masking same type within the corresponding internal types):
 ```pyret
 provide {
   private type Counter,
