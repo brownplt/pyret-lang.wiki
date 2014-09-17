@@ -40,9 +40,9 @@ Typing and exposing the variants of the data structure:
 
 ```pyret
 provide {
-  insert :: A, DS<A> -> DS<A>,
-  combine :: DS<A>, DS<A> -> DS<A>,
-  map :: (A -> B), DS<A> -> DS<B>,
+  insert :: (<A> A, DS<A> -> DS<A>),
+  combine :: (<A> DS<A>, DS<A> -> DS<A>),
+  map :: (<A, B> (A -> B), DS<A> -> DS<B>),
   data DS<A>
 }
 ```
@@ -53,9 +53,9 @@ Hiding the variants of the data structure:
 
 ```pyret
 provide {
-  insert :: A, DS<A> -> DS<A>,
-  combine :: DS<A>, DS<A> -> DS<A>,
-  map :: (A -> B), DS<A> -> DS<B>,
+  insert :: (<A> A, DS<A> -> DS<A>),
+  combine :: (<A> DS<A>, DS<A> -> DS<A>),
+  map :: (<A, B> (A -> B), DS<A> -> DS<B>),
   private type DS<A>
 }
 ```
@@ -64,9 +64,9 @@ Hiding the name and variants of an internal data structure:
 
 ```pyret
 provide {
-  insert :: A, DS<A> -> DS<A>,
-  combine :: DS<A>, DS<A> -> DS<A>,
-  map :: (A -> B), DS<A> -> DS<B>,
+  insert :: (<A> A, DS<A> -> DS<A>),
+  combine :: (<A> DS<A>, DS<A> -> DS<A>),
+  map :: (<A, B> (A -> B), DS<A> -> DS<B>),
   private type DS<A> = AVL<A>
 }
 ```
@@ -75,9 +75,9 @@ Hiding the name and variants of both the internal data structure and implemented
 
 ```pyret
 provide {
-  insert :: A, DS<A> -> DS<A> = avl-insert,
-  combine :: DS<A>, DS<A> -> DS<A> = avl-combine,
-  map :: (A -> B), DS<A> -> DS<B> = avl-map,
+  insert :: (<A> A, DS<A> -> DS<A>) = avl-insert,
+  combine :: (<A> DS<A>, DS<A> -> DS<A>) = avl-combine,
+  map :: (<A, B> (A -> B), DS<A> -> DS<B>) = avl-map,
   private type DS<A> = AVL<A>
 }
 ```
@@ -85,7 +85,7 @@ provide {
 Hiding part of a type:
 ```pyret
 provide {
-  private type Maker<A> = -> A,
+  private type Maker<A> = ( -> A),
   empty-string-gen :: Maker<String>,
   zero-gen :: Maker<Number>
 }
@@ -95,8 +95,8 @@ Exporting opaque (existential) types:
 ```pyret
 provide {
   private type Counter = Number,
-  dec :: Counter -> Counter,
-  done? :: Counter -> Boolean,
+  dec :: (Counter -> Counter),
+  done? :: (Counter -> Boolean),
 }
 ```
 
@@ -104,8 +104,8 @@ Same, but without explicit binding to internal type (type checker should make su
 ```pyret
 provide {
   private type Counter,
-  dec :: Counter -> Counter,
-  done? :: Counter -> Boolean,
+  dec :: (Counter -> Counter),
+  done? :: (Counter -> Boolean),
 }
 ```
 
