@@ -1,5 +1,20 @@
+# Problems
 
-# Provide Format
+Currently, there is no support for storing compile-time information like types for a given module.  Now that Pyret has an (optional) type checker, this means that to compile (and type-check) a given module, we must load the source for all its dependencies.  This means giving up on separate compilation, and is also even less desirable on systems where the sources are held on a different server like Google Drive.
+
+Furthermore, the types as written within the providing module may include information that should not be exported to clients.  For example, a server module may wish to export a given number as type SSN without allowing the client module to inspect the value directly.  By exporting positions that correspond to SSNs as the opaque (existential) type SSN, they are restricted to using operations on those values that the server module provides.  Similarly, the server module may wish to export a datatype as a type constructor that reveals its element type, but doesn't allow it to be destructed using `cases`.
+
+This lack of support for storing compile-time information doesn't affect only type-checked programs.  Currently there is no official support for transitive module compilation, that is, specifying the root that you are interested in compiling and having all its dependencies compiled (if needed), with the process being repeated for each of those dependencies.  While adding transitive module compilation isn't impossible in the current system, that requires loading the entire source for each module to determine the dependencies, at which point we might as well compile it.  Also, even if we check the compiled timestamp versus the original file, that doesn't mean that an upstream dependency hasn't changed, so we have to fetch them anyway to be certain. Even worse, on systems like code.pyret.org, fetching the source might be a very heavy-weight operation. If an upstream dependency is recompiled, then we must recompile all dependents to be safe, even though the interface to the module may not have changed.
+
+# Solution
+
+To solve these issues, we propose that for a given module, the compiler emit not only the compiled JavaScript equivalent but also an interface file that contains the module dependencies and exports (names, datatypes, and types). In the case that the source file is older than the compiled version, we need not load the source file itself to determine types or dependencies, but can load only the interface file.  Furthermore, if the interface file, and thus the interface, does not change after compilation, there is no need to recompile its dependents.  In the case of remote storage for source files, the results of compilation can either be stored in local storage or somehow represented in memory.  Since these interfaces are (distilled) data about the module, we represent the information in file form using JSON.
+
+# Examples
+
+# Specifications
+
+## Provide Format
 
 ```pyret
 provide {
@@ -11,9 +26,9 @@ provide {
 }
 ```
 
-# File Format (JSON)
+## File Format (JSON)
 
-## Exported object:
+### Exported object:
 ```json
 {
   "values": {
@@ -47,7 +62,7 @@ provide {
 }
 ```
 
-## Types:
+### Types:
 
 ```json
 { // t-name
@@ -120,7 +135,7 @@ provide {
 }
 ```
 
-## Type variables:
+### Type variables:
 
 ```json
 {
@@ -134,7 +149,7 @@ provide {
 }
 ```
 
-## Type members:
+### Type members:
 
 ```json
 {
