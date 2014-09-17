@@ -14,9 +14,11 @@ To solve these issues, we propose that for a given module, the compiler emit not
 
 ## Provide Format
 
+Currently information is provided from a module in two ways: `provide`, which exports names (of values), and `provide-types`, which exports types.  We propose unifying these into a single `provide` form with the following clauses:
+
 ```pyret
 provide {
-  I1 [:: T] = I2,         # export external id I1 (from internal id I2) (with type T)
+  I1 [:: T] [= I2],         # export external id I1 (from internal id I2) (with type T)
   [public] data T,        # public is implicit, and means variants are exposed
   [public] type T1 = T2,  # expose alias for non-datatypes, implicit behaviour
   private type T1 [= T2]  # hide portions or all of T2 as T1
