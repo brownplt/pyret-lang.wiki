@@ -19,7 +19,7 @@ provide {
   I1 [:: T] = I2,         # export external id I1 (from internal id I2) (with type T)
   [public] data T,        # public is implicit, and means variants are exposed
   [public] type T1 = T2,  # expose alias for non-datatypes, implicit behaviour
-  private type T1 [= T2], # hide portions or all of T2 as T1
+  private type T1 [= T2]  # hide portions or all of T2 as T1
 }
 ```
 
@@ -54,7 +54,7 @@ provide {
   insert :: A, DS<A> -> DS<A>,
   combine :: DS<A>, DS<A> -> DS<A>,
   map :: (A -> B), DS<A> -> DS<B>,
-  private data DS<A>,
+  private data DS<A>
 }
 ```
 
@@ -77,6 +77,33 @@ provide {
   combine :: DS<A>, DS<A> -> DS<A> = avl-combine,
   map :: (A -> B), DS<A> -> DS<B> = avl-map,
   private data DS<A> = AVL<A>
+}
+```
+
+Hiding part of a type:
+```pyret
+provide {
+  private type Maker<A> = -> A,
+  empty-string-gen :: Maker<String>,
+  zero-gen :: Maker<Number>
+}
+```
+
+Exporting opaque (existential) types:
+```pyret
+provide {
+  private type Counter = Number,
+  dec :: Counter -> Counter,
+  done? :: Counter -> Boolean,
+}
+```
+
+Same, but without explicit binding to internal type (type checker should make sure Counter used consistently):
+```pyret
+provide {
+  private type Counter,
+  dec :: Counter -> Counter,
+  done? :: Counter -> Boolean,
 }
 ```
 
