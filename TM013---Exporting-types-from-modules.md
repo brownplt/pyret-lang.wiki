@@ -80,15 +80,6 @@ provide {
 }
 ```
 
-```pyret
-provide {
-  id [:: Foo] = other-id,                 # export external id (from internal other-id) (with type Foo)
-  [public] data List<A>,                  # public is implicit, and means variants are exposed
-  [private] data SecretList<A> = List<A>, # private hides variants
-  [public] type Foo = Number,             # expose alias, implicit behaviour
-  [private] type SecretFoo,               # hide what SecretFoo is
-}
-```
 ## File Format (JSON)
 
 ### Exported object:
