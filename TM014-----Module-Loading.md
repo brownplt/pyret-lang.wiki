@@ -67,13 +67,19 @@ from the import statement), to get an unambiguous Locator for a module.
 find-module :: CompileContext x Dependency -> Locator
 ```
 
-Because Locators abstract over the storage of the compiled program, they need
-to either
+Once modules are compiled, they need to have the compiled code registered with
+the running system.  Compiled modules refer to their dependents by URI, and
+modules are loaded into the runtime by mapping their URI to their compiled
+code.  Very concretely, in JavaScript, this will mean defining modules
+(probably in RequireJS) with strings mapping to JavaScript closures created by
+calling "eval" on compiled JavaScript source.
 
-- persist past compilation and into the running of a program, or
-- be reconstructable after the fact with a working get-compiled method
+Registering a module does not cause its body to actually be evaluated (or that
+of its dependents).  It simply makes it available for import.
 
-
+To actually run a main module, a client of the runtime can call
+`instantiate-module` with a URI to run, and get back the result of evaluating
+that module's body (including test case results, exports for the REPL, etc).
 
 ```
 PyretModuleVal = {
