@@ -1,6 +1,6 @@
 # Problems
 
-Currently, there is no support for storing compile-time information like types for a given module.  Now that Pyret has an (optional) type checker, this means that to compile (and type-check) a given module, we must load the source for all its dependencies.  This means giving up on separate compilation, and is also even less desirable on systems where the sources are held on a different server like Google Drive.
+Currently, there is no support for storing compile-time information like types for a given module.  Now that Pyret has an (optional) type checker, this means that to compile (and type-check) a given module, we must load the source for all its dependencies.  In the current system, this means giving up on separate compilation, and having to reload the source for dependencies, even when unchanged, is an additional burden on systems where the sources are held on a different server like Google Drive.
 
 Furthermore, the types as written within the providing module may include information that should not be exported to clients.  For example, a server module may wish to export a given number as type SSN without allowing the client module to inspect the value directly.  By exporting positions that correspond to SSNs as the opaque (existential) type SSN, they are restricted to using operations on those values that the server module provides.  Similarly, the server module may wish to export a datatype as a type constructor that reveals its element type, but doesn't allow it to be destructed using `cases`.
 
@@ -36,6 +36,8 @@ provide:
 end
 ```
 
+**NOTE (Stevie):** Agreed. I haven't updated the syntax below to use your suggestion, but I agree it's the right thing and Cody will be implementing that change while working on merging `provide` and `provide-types`.
+
 ### Examples
 
 Untyped exports:
@@ -58,7 +60,9 @@ provide {
 }
 ```
 
-(How do we currently denote the scope of type variables?)
+(How do we currently denote the scope of type variables?
+***
+)
 
 Hiding the variants of the data structure:
 
