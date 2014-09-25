@@ -32,36 +32,168 @@ instatiated or treated identically.
 
 ```
   Locator :: {
-    is-dirty :: -> Bool
 
-    get-module :: -> PyretString
-    get-dependencies :: -> Set<Dependency>
-    get-provides :: -> Set<Provides>
+    // Could either have needs-provide be implicitly stateful, and cache
+    // the most recent map
+    needs-compile :: Map<Dependency, Provides> -> Promise<Bool>
 
-    uri :: -> URI
-    name :: -> String
+    get-module :: -> Promise<PyretString>
+    get-dependencies :: -> Promise<Set<Dependency>>
+    get-provides :: -> Promise<Set<Provides>>
 
-    set-compiled :: CompileResult -> Undef
-
-    // may throw an exception if no compiled version of the program is found
-    get-compiled :: -> CompileResult
+    uri :: -> Promise<URI>
+    name :: -> Promise<String>
 
     // Note that CompileResults can contain both errors and successful
     // compilations
+    set-compiled :: CompileResult -> Promise<Undef>
+    get-compiled :: -> Promise<Option<CompileResult>>
+
+    // tentative, more explicit interface than caching on needs-compile
+    set-provides :: Map<Dependency, Provides> -> Promise<Undef>
+    get-expected-provides :: -> Promise<Option<Map<Dependency, Provides>>>
   }
 ```
 
-Locators are needed both at compile time and at link time.  At compile time,
-they will store compiled code using set-compiled, and at link time, the
-module-loading process will rely on get-compiled returning the last-compiled
-result for the module.
+A Provide is as specified in the [REF] specification for module exports.  It
+represents the structure of types and values exported by a module, and it needs
+to be updated if that structure changes on recompilation of the module.
+Provides can be determined simply from the source text of a module -- they
+don't rely on compilation to be generated.
+
+A Dependency is an *import* specification; it corresponds to the information in
+between `import` and `as` in an import statement.  For example, a Dependency
+might be:
+
+```
+{
+  type: "google-drive-shared",
+  name: "interp-basic-definitions.arr",
+  id: "jf09jfawocvh90q3"
+}
+
+from
+
+import shared-gdrive("interp-basic-definitions.arr",  "jf09jfawocvh90q3") as I
+```
+
+or
+
+```
+{
+  type: "file",
+  path: "./path/to/module.arr"
+}
+
+from
+
+import file("./path/to/module.arr") as M
+```
+
+Dependencies don't contain the module's URI, and can always be generated just
+by looking at the source text of the program (no CompileContext required)
+
+Note on the argument to `needs-compile`:   We need to handle this case with
+this interface (upward arrows indicate imports):
+
+```
+  A
+ / \
+B   C
+```
+
+If B requests a compile, then A changes its provide structure, then C requests
+a compile, then B requests a compile again, B needs to be recompiled.  We need
+to decide how responsibility is split between A and B for remembering which
+provides B was compiled relative to "last time", so it knows whether or not it
+needs to be recompiled/re-typechecked.
+
+The `needs-compile` interface can do this by taking a representation of the new
+dependency map and return whether or not these dependencies demand a recompile.
+This would be sufficient for caching compiled code as well -- the Locator could
+store the most recent Map<Dependency, Provides> passed in to `needs-compile`,
+and then check new ones against the old when asked -- basically the question is
+"do you need to recompile if you're being compiled against these
+dependencies?".  This also makes it so a module can always report "true" for
+`needs-compile` and never cause anything to get inconsistent.
+
+We may want to include some kind of magic number, hash, mtime, etc. in the
+Provides structure to make this check cheaper.  From the point of view of this
+interface, that's "just" a representation detail for performance, though.
+
+
+
+To compile a single module, we pass in a Locator and a mapping from each
+Dependency to a Provides.  The Provides in the map are trusted by the compiler,
+so no further compilation or checking is done for modules outside the one
+designated by the Locator.
+
+```
+compile-module :: PyretString, Map<Dependency, Provides> -> CompileResult
+```
+
+Further, `compile-module` assumes that the module designated by the `Locator`
+actually needs to be compiled, so it doesn't use `needs-compile` directly.
+
+As an implementation note, this map should probably be converted into (part of)
+the `CompileEnv` data structure that already exists in the compiler, enriched
+with type information.
+
+
+
+
+To compile a *program*, which we distinguish from a *module* in that a program
+is a module along with all of its dependencies, we need to check the full
+dependency graph of modules to see if any need recompilation, and recompile
+dependents as necessary.  First, we compute the worklist of things that need to
+be compiled:
+
+```
+ToCompile = { locator: Locator, provide-map :: Map<Dependency, Provides>, from :: List<Locator> }
+compile-worklist :: Locator, CompileContext -> List<ToCompile>
+```
+
+This doesn't actually do any compilation.  It simply generates a list of
+modules to (potentially) compile, in order, with their necessary Provides map
+and the path to this module from the root module passed to compile-worklist.
+It also doesn't determine whether each module should be compiled or not; it is
+simply a topological sort of the dependency graph of the user-defined modules
+that make up this program.
+
+The resulting `from` field for each entry contains the path of Locators from
+the root to this module, which is designed to be useful in error reporting.
+
+(Note: Need to handle failure if a module is not syntactically valid, in which
+case it won't be able to get the new provides.)
+
+
+A second function actually does the compilation:
+
+```
+Compiled = { locator: Locator, from :: List<Locator>, result :: CompileResult }
+compile-program :: List<ToCompile> -> List<Compiled>
+```
+
+`compile-program` can use `needs-compile` to check if the module needs to be
+recompiled according to the Locator (e.g. because the file changed on disk
+since the last time it was compiled), and has access to the correct dependency
+map to pass to `needs-compile`.
+
+NOTE -- not sure if we need to propagate information forward about the success
+or failure of type-checking *statically*, and how to configure whether
+type-checking failure aborts compilation, gets reported at the toplevel, etc.
+I guess we have the list of CompileResults, so the user-facing process can
+decide if it wants to report type errors and provide a "run anyway" button, or
+what.
+
 
 In order to map from programs and their metadata to actual code (whether
 compiled or not), we also need a function that knows what locator to use for
 each import statement and compilation job.  The CompileContext can hold things
-like the root directory of the project, or the credentials of a user logged in
-to Google Drive, and can be used along with the Dependency (which is derived
-from the import statement), to get an unambiguous Locator for a module.
+like the root directory of the project and the current working directory for
+import, or the credentials of a user logged in to Google Drive, and can be used
+along with the Dependency (which is derived from the import statement), to get
+an unambiguous Locator for a module.
 
 ```
 find-module :: CompileContext x Dependency -> Locator
@@ -75,13 +207,19 @@ code.  Very concretely, in JavaScript, this will mean defining modules
 calling "eval" on compiled JavaScript source.
 
 Registering a module does not cause its body to actually be evaluated (or that
-of its dependents).  It simply makes it available for import.
+of its dependents).  It simply makes it available for import, which
+instantiates the module, running its body.
 
 To actually run a main module, a client of the runtime can call
-`instantiate-module` with a URI to run, and get back the result of evaluating
-that module's body (including test case results, exports for the REPL, etc).
+`instantiate-module` directly with a URI to run, and get back the result of
+evaluating that module's body (including test case results, exports for the
+REPL, etc).
 
 ```
+RunResult =
+  | Failure(err)
+  | Success(PyretModuleVal)
+
 PyretModuleVal = {
   values: ... values ...
   types: ... types ...
@@ -92,5 +230,6 @@ PyretModuleVal = {
 register-module :: Runtime x URI x CompileResult -> Undef
 # Causes Runtime to link the CompileResult and store it at URI
 
-instantiate-module :: Runtime x URI -> PyretModuleVal
+instantiate-module :: Runtime x URI -> RunResult
 ```
+
