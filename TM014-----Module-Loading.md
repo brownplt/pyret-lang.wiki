@@ -34,7 +34,7 @@ instatiated or treated identically.
   Locator :: {
 
     // Could either have needs-provide be implicitly stateful, and cache
-    // the most recent map
+    // the most recent map, or use explicit interface below
     needs-compile :: Map<Dependency, Provides> -> Promise<Bool>
 
     get-module :: -> Promise<PyretString>
@@ -94,7 +94,7 @@ Dependencies don't contain the module's URI, and can always be generated just
 by looking at the source text of the program (no CompileContext required)
 
 Note on the argument to `needs-compile`:   We need to handle this case with
-this interface (upward arrows indicate imports):
+the Locator interface (B imports A, C imports A):
 
 ```
   A
@@ -102,11 +102,16 @@ this interface (upward arrows indicate imports):
 B   C
 ```
 
-If B requests a compile, then A changes its provide structure, then C requests
-a compile, then B requests a compile again, B needs to be recompiled.  We need
-to decide how responsibility is split between A and B for remembering which
-provides B was compiled relative to "last time", so it knows whether or not it
-needs to be recompiled/re-typechecked.
+Consider this sequence:
+
+1.  Compile B (and its dependencies, including A)
+2.  A changes its provide structure
+3.  Compile C (and its dependencies, including A)
+4.  Compile B
+
+B needs to be recompiled.  We need to decide how responsibility is split
+between A and B for remembering which provides B was compiled relative to "last
+time", so it knows whether or not it needs to be recompiled/re-typechecked.
 
 The `needs-compile` interface can do this by taking a representation of the new
 dependency map and return whether or not these dependencies demand a recompile.
@@ -121,7 +126,13 @@ We may want to include some kind of magic number, hash, mtime, etc. in the
 Provides structure to make this check cheaper.  From the point of view of this
 interface, that's "just" a representation detail for performance, though.
 
+The alternative is to have a more explicit interface where we get and set the
+whole provide map at compilation time.  Either works, just a question of how
+often we'll actually use the ability to get and set the provide map, and how
+much this interface is just for compile consistency.
 
+
+## Compiling
 
 To compile a single module, we pass in a Locator and a mapping from each
 Dependency to a Provides.  The Provides in the map are trusted by the compiler,
@@ -129,15 +140,15 @@ so no further compilation or checking is done for modules outside the one
 designated by the Locator.
 
 ```
-compile-module :: PyretString, Map<Dependency, Provides> -> CompileResult
+compile-module :: Locator, Map<Dependency, Provides> -> CompileResult
 ```
 
 Further, `compile-module` assumes that the module designated by the `Locator`
 actually needs to be compiled, so it doesn't use `needs-compile` directly.
 
-As an implementation note, this map should probably be converted into (part of)
-the `CompileEnv` data structure that already exists in the compiler, enriched
-with type information.
+As an implementation note, the dependency map should probably be converted into
+(part of) the `CompileEnv` data structure that already exists in the compiler,
+enriched with type information.
 
 
 
@@ -174,10 +185,11 @@ Compiled = { locator: Locator, from :: List<Locator>, result :: CompileResult }
 compile-program :: List<ToCompile> -> List<Compiled>
 ```
 
-`compile-program` can use `needs-compile` to check if the module needs to be
-recompiled according to the Locator (e.g. because the file changed on disk
-since the last time it was compiled), and has access to the correct dependency
-map to pass to `needs-compile`.
+`compile-program` maps over all the modules to (potentially) compile, and can
+use `needs-compile` to check if the module needs to be recompiled according to
+the Locator (e.g. because the file changed on disk since the last time it was
+compiled), and has access to the correct dependency map to pass to
+`needs-compile`.
 
 NOTE -- not sure if we need to propagate information forward about the success
 or failure of type-checking *statically*, and how to configure whether
@@ -189,15 +201,19 @@ what.
 
 In order to map from programs and their metadata to actual code (whether
 compiled or not), we also need a function that knows what locator to use for
-each import statement and compilation job.  The CompileContext can hold things
-like the root directory of the project and the current working directory for
-import, or the credentials of a user logged in to Google Drive, and can be used
-along with the Dependency (which is derived from the import statement), to get
-an unambiguous Locator for a module.
+each import statement within a compilation job.  The CompileContext can hold
+things like the root directory of the project and the current working directory
+for import, or the credentials of a user logged in to Google Drive, and can be
+used along with the Dependency (which is derived from the import statement), to
+get an unambiguous Locator for a module.  The function `find-module` can do
+this, and is the main entry point for externally configuring the compilation
+process.
 
 ```
 find-module :: CompileContext x Dependency -> Locator
 ```
+
+## Loading and Running
 
 Once modules are compiled, they need to have the compiled code registered with
 the running system.  Compiled modules refer to their dependents by URI, and
