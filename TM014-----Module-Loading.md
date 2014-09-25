@@ -18,6 +18,17 @@ should be able to use this to:
   recompilation
 
 
+## Note on Promises
+
+All of the return types in this specification are explicitly labelled as
+`Promise<T>`.  This is to emphasize that all of these interfaces need to work
+_asynchronously_, because they are close to the JavaScript core of Pyret, and
+may be run in:
+
+1.  A context where information about a module requires going out over the Web
+2.  A context where Pyret evaluation will be used in the browser thread being
+    shared with the UI, which needs to be interruptible.
+
 ## Locators
 
 A main abstraction in the compilation is a Locator, which is a stateful
@@ -140,7 +151,7 @@ so no further compilation or checking is done for modules outside the one
 designated by the Locator.
 
 ```
-compile-module :: Locator, Map<Dependency, Provides> -> CompileResult
+compile-module :: Locator, Map<Dependency, Provides> -> Promise<CompileResult>
 ```
 
 Further, `compile-module` assumes that the module designated by the `Locator`
@@ -161,7 +172,7 @@ be compiled:
 
 ```
 ToCompile = { locator: Locator, provide-map :: Map<Dependency, Provides>, from :: List<Locator> }
-compile-worklist :: Locator, CompileContext -> List<ToCompile>
+compile-worklist :: Locator, CompileContext -> Promise<List<ToCompile>>
 ```
 
 This doesn't actually do any compilation.  It simply generates a list of
@@ -182,14 +193,16 @@ A second function actually does the compilation:
 
 ```
 Compiled = { locator: Locator, from :: List<Locator>, result :: CompileResult }
-compile-program :: List<ToCompile> -> List<Compiled>
+compile-program :: List<ToCompile> -> Promise<List<Compiled>>
 ```
 
 `compile-program` maps over all the modules to (potentially) compile, and can
 use `needs-compile` to check if the module needs to be recompiled according to
 the Locator (e.g. because the file changed on disk since the last time it was
 compiled), and has access to the correct dependency map to pass to
-`needs-compile`.
+`needs-compile`.  If `needs-compile` returns `false`, it can use `get-compiled`
+and plug the result in to the `result` field directly; otherwise it can use
+`compile-module`.
 
 NOTE -- not sure if we need to propagate information forward about the success
 or failure of type-checking *statically*, and how to configure whether
@@ -210,7 +223,7 @@ this, and is the main entry point for externally configuring the compilation
 process.
 
 ```
-find-module :: CompileContext x Dependency -> Locator
+find-module :: CompileContext x Dependency -> Promise<Locator>
 ```
 
 ## Loading and Running
@@ -243,9 +256,9 @@ PyretModuleVal = {
   check-results: ... check-results ...
 }
 
-register-module :: Runtime x URI x CompileResult -> Undef
+register-module :: Runtime x URI x CompileResult -> Promise<Undef>
 # Causes Runtime to link the CompileResult and store it at URI
 
-instantiate-module :: Runtime x URI -> RunResult
+instantiate-module :: Runtime x URI -> Promise<RunResult>
 ```
 
