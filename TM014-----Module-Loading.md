@@ -52,6 +52,18 @@ instatiated or treated identically.
     get-dependencies :: -> Promise<Set<Dependency>>
     get-provides :: -> Promise<Set<Provides>>
 
+    // Need something like one of the following:
+
+    // e.g. create a new CompileContext that is at the base of the directory
+    // this Locator is in.  The CC holds the current working directory
+    update-compile-context :: CompileContext -> CompileContext
+
+    // e.g. From here, find the dependency, given what we know about the root
+    // of the project directory, which is stored in the CC
+    // Probably relies on a constructor on CompileContext, which may dispatch on information
+    // in the dependency and provided by the Locator's internal state to do so
+    find-module :: CompileContext x Dependency -> Location
+
     uri :: -> Promise<URI>
     name :: -> Promise<String>
 
@@ -143,6 +155,23 @@ often we'll actually use the ability to get and set the provide map, and how
 much this interface is just for compile consistency.
 
 
+In order to map from programs and their metadata to actual code (whether
+compiled or not), we also need a function that knows what locator to use for
+each import statement within a compilation job.  The CompileContext can hold
+things like the root directory of the project, or the credentials of a user
+logged in to Google Drive, and can be used along with the Dependency (which is
+derived from the import statement), to get an unambiguous Locator for a module.
+The function `find-module` can do this, and is the main entry point for
+externally configuring the compilation process.
+
+```
+find-module :: CompileContext x Dependency -> Promise<Locator>
+```
+
+Depending on the ultimate interface for `update-compile-context` vs.
+`find-module` on Locators, this may or may not be necessary.
+
+
 ## Compiling
 
 To compile a single module, we pass in a Locator and a mapping from each
@@ -212,19 +241,7 @@ decide if it wants to report type errors and provide a "run anyway" button, or
 what.
 
 
-In order to map from programs and their metadata to actual code (whether
-compiled or not), we also need a function that knows what locator to use for
-each import statement within a compilation job.  The CompileContext can hold
-things like the root directory of the project and the current working directory
-for import, or the credentials of a user logged in to Google Drive, and can be
-used along with the Dependency (which is derived from the import statement), to
-get an unambiguous Locator for a module.  The function `find-module` can do
-this, and is the main entry point for externally configuring the compilation
-process.
 
-```
-find-module :: CompileContext x Dependency -> Promise<Locator>
-```
 
 ## Loading and Running
 
@@ -261,4 +278,12 @@ register-module :: Runtime x URI x CompileResult -> Promise<Undef>
 
 instantiate-module :: Runtime x URI -> Promise<RunResult>
 ```
+
+Questions:
+
+- What is responsible for updating the compile context, if anything?  Where
+  does the act of "going into a subdirectory" happen?
+
+- Can we just implement all of the compile stuff in Pyret, and only have the
+  registration and instantiation be handled by JavaScript? 
 
