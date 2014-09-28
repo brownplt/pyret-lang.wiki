@@ -2,6 +2,8 @@
 
 Treasure Maps are design documents for (potential) Pyret features.
 
+[TM015 - String dictionaries](wiki/TM015---String-Dictionaries)
+
 [TM014 - Module Loading](https://github.com/brownplt/pyret-lang/wiki/TM014-----Module-Loading)
 
 [TM013 - Exporting types from modules](https://github.com/brownplt/pyret-lang/wiki/TM013---Exporting-types-from-modules)
