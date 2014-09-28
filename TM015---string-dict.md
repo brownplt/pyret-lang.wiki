@@ -1,0 +1,259 @@
+# String dictionaries
+
+Pyret string dictionaries come in two "brands": mutable and
+immutable. They are currently implemented in the file
+`pyret-lang/src/js/trove/string-dict2.js` in the branch
+`string-dict`. To use them in a Pyret environment (file or repl),
+
+```
+import string-dict2 as SD
+```
+
+In the following, for convenience, we often abbreviate dictionary
+as dict, mutable string dictionary as
+MSD, and immutable string dictionary ISD.
+
+## Making string dicts
+
+To create an empty MSD, do
+```
+msd1 = SD.make-string-dict()
+```
+
+To create an MSD with some initialized contents, do
+```
+msd2 = [SD.string-dict: "a", 15, "b", 10]
+```
+
+This creates an MSD that maps `"a"` to `15` and `"b"` to 10. We
+call the strings `"a"` and `"b"` the *keys* of the string dict. Their
+corresponding *values* are `15` and `10`. These latter can be any
+Pyret values. Keys must be Pyret strings.
+
+The corresponding constructions for ISDs are:
+```
+isd1 = SD.make-immutable-string-dict()
+isd2 = [SD.immutable-string-dict: "a", 15, "b", 10]
+```
+
+**Implementation note:** A string dict is implemented with an
+"underlying" JavaScript object. At the initialization stage, the
+underlying object is either empty (if an empty string dict was
+created) or a simple hash that maps the initial keys to their
+initialized values. This holds for MSDs and ISDs. The underlying
+object representation differs for the two brands as more keys are added to the
+string dict.
+
+## get
+
+A string dict's  `get` method takes a key as argument and returns
+its value if found.
+If the dict does not map the key to a value, an error is raised.
+
+```
+msd1 = [SD.string-dict: "a", 15]
+
+msd1.get("a") => 15
+msd1.get("b") =e=> Key b not found
+
+isd1 = [SD.string-dict: "a", 15]
+
+isd1.get("a") => 15
+isd1.get("b") =e=> Key b not found
+```
+
+**Implementation note:** See the note for `set` below.
+
+## set
+
+An MSD's `set` takes a key and a new value, and maps the
+key in the dict to the new value. If the key was already bound,
+the old mapping is replaced. Otherwise, a new mapping is created.
+
+`msd2.set()` returns the same MSD, i.e., `msd2`. (Proposed: Have
+`msd2.set()` return `nothing`, the Pyret `undefined` value.)
+
+```
+msd1 = [SD.string-dict: "a", 15]
+
+msd1.get("a") => 15
+msd1.get("b") =e=> Key b not found
+
+msd1.set("a", 20)
+msd1.set("b", 25)
+
+msd1.get("a") => 20
+msd1.get("b") => 25
+```
+
+An ISD also has a `set` method. It returns a *new* ISD that
+differs from the original ISD only in that it maps the key to the
+new value.
+
+```
+isd1 = [SD.string-dict: "a", 15]
+
+isd1.get("a") => 15
+isd1.get("b") =e=> Key b not found
+
+isd2 = isd1.set("a", 20)
+isd3 = isd2.set("b", 25)
+
+isd3.get("a") => 20
+isd3.get("b") => 25
+
+isd2.get("a") => 20
+isd2.get("b") =e=> Key b not found
+
+isd1.get("a") => 15
+isd1.get("b") =e=> Key b not found
+```
+
+**Implementation note:** An MSD's underlying object simply
+updates itself on a `set` to include the new mapping of the key,
+by either modifying an existing mapping, or adding a new one.
+
+An
+ISD cannot afford to do this, as the original ISD must be
+preserved. To this end, an ISD `set` uses a new underlying object
+that inherits from the original underlying object. The new
+key mapping is added to this new object.
+
+This affects the `get` method. An MSD's `get` can retrieve the
+key value from the underlying object's own properties. An ISD's
+`get`, on the other hand, may have to search the prototype chain
+of the underlying object in order to arrive at the key's mapping.
+As an optimization to reduce the access time for subsequent
+`get`s, an ISD's `get`, once it finds its key in the prototype
+chain, adds the mapping directly to the underlying object.
+
+##  has-key
+
+A string dict's `has-key` method returns a boolean indicating if
+the argument key is present or not in the dict.
+
+```
+msd1 = [SD.string-dict: "a", 15]
+
+msd2.get("a") => true
+msd2.get("z") => false
+
+isd1 = [SD.immutable-string-dict: "a", 15]
+
+isd2.get("a") => true
+isd2.get("z") => false
+```
+
+**Implementation note**: For an ISD, `has-key` will do the same
+optimization as `get`: If the key is in the prototype chain, it
+is promoted to the underlying object.
+
+## keys
+
+A string dict's `keys` method returns all the keys defined in the
+dict:
+
+```
+
+msd1.keys() => [list: "a", "b"]
+
+isd1 = [SD.immutable-string-dict: "a", 15, "b", 10]
+
+isd1.keys() => [list: "a", "b"]
+```
+(Proposed: The returned value should be a Pyret set, not list.)
+
+## remove
+
+An MSD's `remove` method deletes the argument key from the MSD.
+
+```
+msd1 = [SD.string-dict: "a", 15, "b", 10]
+
+msd1.remove("a")
+
+msd1.get("a") =e=> Key a not found
+```
+
+An ISD's `remove` method returns a *new* ISD without the argument
+key.
+
+```
+isd1 = [SD.string-dict: "a", 15, "b", 10]
+
+isd2 = isd1.remove("a")
+
+isd2.get("a") =e=> Key a not found
+isd1.get("a") => 15
+```
+
+**Implementation note:** An MSD's `remove` simply *deletes* the
+key from the underlying object. An ISD can't afford to do this,
+so it creates a new mapping for the key that maps it to
+`undefined`.
+
+## count
+
+A string dict's `count` method returns the number of defined keys
+in it.
+
+```
+msd1 = [SD.string-dict: "a", 15, "b", 10]
+
+msd1.count() => 2
+
+isd1 = [SD.string-dict: "a", 15, "b", 10, "c", 5]
+
+isd1.count() => 3
+```
+
+## freeze
+
+An MSD's `freeze` method returns a *new* ISD that has the same
+keys and values as the MSD.
+
+```
+msd1 = [SD.string-dict: "a", 15, "b", 10]
+
+isd1 = msd1.freeze()
+
+isd1.get("a") => 15
+isd1.count() => 2
+```
+
+## unfreeze
+
+An ISD's `unfreeze` method returns a *new* MSD that has the same
+keys and values as the ISD.
+
+```
+isd1 = [SD.immutable-string-dict: "a", 15, "b", 10, "c", 5]
+
+msd1 = isd1.freeze()
+
+msd1.get("c") => 5
+msd1.count() => 3
+```
+
+## ==
+
+Two MSDs are "equal" iff they have the same keys bound to the
+same values. Similarly for two ISDs. An MSD is not equal to an
+ISD even if the two have the same key/values.
+
+```
+msd1 = [SD.string-dict: "a", 15, "b", 10]
+msd2 = [SD.string-dict: "a", 15]
+msd3 = [SD.string-dict: "a", 15]
+msd2.set("b", 10)
+
+msd1 == msd2 => true
+msd1 == msd3 => false
+
+isd1 = [SD.string-dict: "a", 15, "b", 10]
+isd2 = [SD.string-dict: "a", 15]
+isd3 = isd2.set("b", 10)
+
+isd1 == isd2 => false
+isd1 == isd3 => true
+```
