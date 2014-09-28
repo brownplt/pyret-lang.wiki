@@ -11,7 +11,7 @@ import string-dict2 as SD
 
 In the following, for convenience, we often abbreviate dictionary
 as dict, mutable string dictionary as
-MSD, and immutable string dictionary ISD.
+MSD, and immutable string dictionary as ISD.
 
 ## Making string dicts
 
@@ -41,7 +41,7 @@ isd2 = [SD.immutable-string-dict: "a", 15, "b", 10]
 underlying object is either empty (if an empty string dict was
 created) or a simple hash that maps the initial keys to their
 initialized values. This holds for MSDs and ISDs. The underlying
-object representation differs for the two brands as more keys are added to the
+object representation starts to differ for the two brands as more keys are added to the
 string dict.
 
 ## get
@@ -67,7 +67,7 @@ isd1.get("b") =e=> Key b not found
 ## set
 
 An MSD's `set` takes a key and a new value, and maps the
-key in the dict to the new value. If the key was already bound,
+key in the dict to the new value. If the key was already mapped,
 the old mapping is replaced. Otherwise, a new mapping is created.
 
 `msd2.set()` returns the same MSD, i.e., `msd2`. (Proposed: Have
@@ -235,7 +235,7 @@ msd1.get("c") => 5
 msd1.count() => 3
 ```
 
-## ==
+## Equality
 
 Two MSDs are "equal" iff they have the same keys bound to the
 same values. Similarly for two ISDs. An MSD is not equal to an
