@@ -244,6 +244,8 @@ msd1.get("c") => 5
 msd1.count() => 3
 ```
 
+Another possible name for this method: `defrost`.
+
 ## Equality
 
 Two MSDs are "equal" iff they have the same keys bound to the
