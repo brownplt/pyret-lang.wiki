@@ -127,6 +127,15 @@ As an optimization to reduce the access time for subsequent
 `get`s, an ISD's `get`, once it finds its key in the prototype
 chain, adds the mapping directly to the underlying object.
 
+**Time complexity:** For MSDs, `[gs]et` directly translate to
+object access on a flat yet dynamic JavaScript object. The
+complexity of the Pyret `[gs]et` therefore mirrors JavaScript's
+own access complexity. Dynamically growable objects may not give
+O(1) access in general, but the following implementation note
+from the Google V8 team suggests otherwise:
+
+https://developers.google.com/v8/design#prop_access
+
 ##  has-key
 
 A string dict's `has-key` method returns a boolean indicating if
