@@ -131,10 +131,10 @@ chain, adds the mapping directly to the underlying object.
 object access on a flat yet dynamic JavaScript object. The
 complexity of the Pyret `[gs]et` therefore mirrors JavaScript's
 own access complexity. Dynamically growable objects may not give
-O(1) access in general, but the following implementation note
-from the Google V8 team suggests otherwise:
-
-https://developers.google.com/v8/design#prop_access
+O(1) access in general, but an [implementation note
+from the Google V8
+team](https://developers.google.com/v8/design#prop_access)
+suggests otherwise.
 
 ##  has-key
 
