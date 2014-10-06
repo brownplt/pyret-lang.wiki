@@ -44,8 +44,7 @@ initialized values. This holds for MSDs and ISDs. The underlying
 object representation starts to differ for the two brands as more keys are added to the
 string dict.
 
-## Method names
-
+**Nomenclature note:**
 MSDs and ISDs have matching methods for accessing and
 querying them, but with slightly different signatures befitting
 their different goals. To emphasize this, the MSD method names
