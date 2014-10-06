@@ -51,7 +51,7 @@ querying them, but with slightly different signatures befitting
 their different goals. To emphasize this, the MSD method names
 have a `-now` suffix.
 
-## get
+## get[-now], get-value[-now]
 
 A string dict's  `get-value` method takes a key as argument and returns
 its value if found.
@@ -81,7 +81,7 @@ isd1.get("b").or-else(42) => 42
 
 **Implementation note:** See the note for `set` below.
 
-## set
+## set[-now]
 
 An MSD's `set-now` takes a key and a new value, and maps the
 key in the dict to the new value. If the key was already mapped,
@@ -153,7 +153,7 @@ from the Google V8
 team](https://developers.google.com/v8/design#prop_access)
 suggests otherwise.
 
-##  has-key
+##  has-key[-now]
 
 A string dict's `has-key` method returns a boolean indicating if
 the argument key is present or not in the dict.
@@ -174,7 +174,7 @@ isd2.has-key("z") => false
 optimization as `get`: If the key is in the prototype chain, it
 is promoted to the underlying object.
 
-## keys
+## keys[-now]
 
 A string dict's `keys` method returns all the keys defined in the
 dict:
@@ -190,7 +190,7 @@ isd1.keys() => [list: "a", "b"]
 ```
 (Proposed: The returned value should be a Pyret set, not list.)
 
-## remove
+## remove[-now]
 
 An MSD's `remove-now` method deletes the argument key from the
 MSD. It returns `nothing`, i.e., it is performed purely for its
@@ -221,7 +221,7 @@ key from the underlying object. An ISD can't afford to do this,
 so it creates a new mapping for the key that maps it to
 `undefined`.
 
-## count
+## count[-now]
 
 A string dict's `count` method returns the number of defined keys
 in it.
