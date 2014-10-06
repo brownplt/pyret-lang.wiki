@@ -44,46 +44,63 @@ initialized values. This holds for MSDs and ISDs. The underlying
 object representation starts to differ for the two brands as more keys are added to the
 string dict.
 
+## Method names
+
+MSDs and ISDs have matching methods for accessing and
+querying them, but with slightly different signatures befitting
+their different goals. To emphasize this, the MSD method names
+have a `-now` suffix.
+
 ## get
 
-A string dict's  `get` method takes a key as argument and returns
+A string dict's  `get-value` method takes a key as argument and returns
 its value if found.
 If the dict does not map the key to a value, an error is raised.
+
+In addition, there is a `get` method that returns an option: The
+option contains the key's value, if found, or an empty option, if
+the there is no value.
 
 ```
 msd1 = [SD.string-dict: "a", 15]
 
-msd1.get("a") => 15
-msd1.get("b") =e=> Key b not found
+msd1.get-value-now("a") => 15
+msd1.get-value-now("b") =e=> Key b not found
 
-isd1 = [SD.string-dict: "a", 15]
+msd1.get-now("a").or-else(42) => 15
+msd1.get-now("b").or-else(42) => 42
 
-isd1.get("a") => 15
-isd1.get("b") =e=> Key b not found
+isd1 = [SD.immutable-string-dict: "a", 15]
+
+isd1.get-value("a") => 15
+isd1.get-value("b") =e=> Key b not found
+
+isd1.get("a").or-else(42) => 15
+isd1.get("b").or-else(42) => 42
 ```
 
 **Implementation note:** See the note for `set` below.
 
 ## set
 
-An MSD's `set` takes a key and a new value, and maps the
+An MSD's `set-now` takes a key and a new value, and maps the
 key in the dict to the new value. If the key was already mapped,
 the old mapping is replaced. Otherwise, a new mapping is created.
 
-`msd2.set()` returns the same MSD, i.e., `msd2`. (Proposed: Have
-`msd2.set()` return `nothing`, the Pyret `undefined` value.)
+`msd2.set-now()` returns `mothing`. It is performed purely for
+its side effect.
 
 ```
 msd1 = [SD.string-dict: "a", 15]
 
-msd1.get("a") => 15
-msd1.get("b") =e=> Key b not found
+msd1.get-now("a") => 15
+msd1.get-now("b") =e=> Key b not found
 
-msd1.set("a", 20)
-msd1.set("b", 25)
+msd1.set-now("a", 20)
+msd1.set-now("b", 25)
 
-msd1.get("a") => 20
-msd1.get("b") => 25
+msd1.get-now("a") => 20
+msd1.get-now("b") => 25
 ```
 
 An ISD also has a `set` method. It returns a *new* ISD that
@@ -110,7 +127,7 @@ isd1.get("b") =e=> Key b not found
 ```
 
 **Implementation note:** An MSD's underlying object simply
-updates itself on a `set` to include the new mapping of the key,
+updates itself on a `set-now` to include the new mapping of the key,
 by either modifying an existing mapping, or adding a new one.
 
 An
@@ -119,7 +136,7 @@ preserved. To this end, an ISD `set` uses a new underlying object
 that inherits from the original underlying object. The new
 key mapping is added to this new object.
 
-This affects the `get` method. An MSD's `get` can retrieve the
+This affects the `get` method. An MSD's `get-now` can retrieve the
 key value from the underlying object's own properties. An ISD's
 `get`, on the other hand, may have to search the prototype chain
 of the underlying object in order to arrive at the key's mapping.
@@ -127,9 +144,9 @@ As an optimization to reduce the access time for subsequent
 `get`s, an ISD's `get`, once it finds its key in the prototype
 chain, adds the mapping directly to the underlying object.
 
-**Time complexity:** For MSDs, `[gs]et` directly translate to
+**Time complexity:** For MSDs, `[gs]et-now` directly translate to
 object access on a flat yet dynamic JavaScript object. The
-complexity of the Pyret `[gs]et` therefore mirrors JavaScript's
+complexity of the Pyret `[gs]et-now` therefore mirrors JavaScript's
 own access complexity. Dynamically growable objects may not give
 O(1) access in general, but an [implementation note
 from the Google V8
@@ -144,13 +161,13 @@ the argument key is present or not in the dict.
 ```
 msd1 = [SD.string-dict: "a", 15]
 
-msd2.get("a") => true
-msd2.get("z") => false
+msd2.has-key-now("a") => true
+msd2.has-key-now("z") => false
 
 isd1 = [SD.immutable-string-dict: "a", 15]
 
-isd2.get("a") => true
-isd2.get("z") => false
+isd2.has-key("a") => true
+isd2.has-key("z") => false
 ```
 
 **Implementation note**: For an ISD, `has-key` will do the same
@@ -163,8 +180,9 @@ A string dict's `keys` method returns all the keys defined in the
 dict:
 
 ```
+msd1 = [SD.mutable-string-dict: "a", 15, "b", 10]
 
-msd1.keys() => [list: "a", "b"]
+msd1.keys-now() => [list: "a", "b"]
 
 isd1 = [SD.immutable-string-dict: "a", 15, "b", 10]
 
@@ -174,14 +192,16 @@ isd1.keys() => [list: "a", "b"]
 
 ## remove
 
-An MSD's `remove` method deletes the argument key from the MSD.
+An MSD's `remove-now` method deletes the argument key from the
+MSD. It returns `nothing`, i.e., it is performed purely for its
+side effect.
 
 ```
 msd1 = [SD.string-dict: "a", 15, "b", 10]
 
-msd1.remove("a")
+msd1.remove-now("a")
 
-msd1.get("a") =e=> Key a not found
+msd1.get-now("a") =e=> Key a not found
 ```
 
 An ISD's `remove` method returns a *new* ISD without the argument
@@ -209,7 +229,7 @@ in it.
 ```
 msd1 = [SD.string-dict: "a", 15, "b", 10]
 
-msd1.count() => 2
+msd1.count-now() => 2
 
 isd1 = [SD.string-dict: "a", 15, "b", 10, "c", 5]
 
