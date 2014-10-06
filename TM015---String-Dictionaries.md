@@ -236,6 +236,28 @@ isd1 = [SD.string-dict: "a", 15, "b", 10, "c", 5]
 isd1.count() => 3
 ```
 
+## seal
+
+An MSD's `seal` method returns a *sealed* version of the MSD. A
+sealed MSD allows access (`get-now`, `get-value-now`) but not modification
+(`set-now`, `remove-now`).
+
+```
+msd1 = [SD.string-dict: "a", 15, "b", 10]
+msd2 = msd1.seal()
+
+msd2.get-value-now("a") => 15
+msd2.set-now("a", 24) =e=> Cannot modify sealed string dict
+```
+
+However, a sealed string dict can see modifications performed on
+the unsealed version.
+
+```
+msd1.set-now("a", 24)
+msd2.get-value-now("a") => 24
+```
+
 ## freeze
 
 An MSD's `freeze` method returns a *new* ISD that has the same
