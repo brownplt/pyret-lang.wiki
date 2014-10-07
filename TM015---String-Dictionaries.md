@@ -175,19 +175,18 @@ is promoted to the underlying object.
 
 ## keys[-now]
 
-A string dict's `keys` method returns all the keys defined in the
+A string dict's `keys` method returns the set of all the keys defined in the
 dict:
 
 ```
 msd1 = [SD.mutable-string-dict: "a", 15, "b", 10]
 
-msd1.keys-now() => [list: "a", "b"]
+msd1.keys-now() => [tree-set: "a", "b"]
 
 isd1 = [SD.immutable-string-dict: "a", 15, "b", 10]
 
-isd1.keys() => [list: "a", "b"]
+isd1.keys() => [tree-set: "a", "b"]
 ```
-(Proposed: The returned value should be a Pyret set, not list.)
 
 ## remove[-now]
 
