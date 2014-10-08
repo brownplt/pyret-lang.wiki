@@ -52,9 +52,9 @@ corresponding exception).
 Further, Pyret could get several new functions:
 
     within-always :: Number -> (Any, Any -> Boolean)
-    within-always3 :: Number -> (Any, Any -> Boolean)
+    within-always3 :: Number -> (Any, Any -> EqualityResult)
     within-now :: Number -> (Any, Any -> Boolean)
-    within-now3 :: Number -> (Any, Any -> Boolean)
+    within-now3 :: Number -> (Any, Any -> EqualityResult)
 
 These two functions would take numbers (either inexact or exact), and would
 produce functions with the same behavior as `equal-always` and `equal-now`,
