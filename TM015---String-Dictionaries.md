@@ -17,12 +17,12 @@ MSD, and immutable string dictionary as ISD.
 
 To create an empty MSD, do
 ```
-msd1 = SD.make-string-dict()
+msd1 = SD.make-mutable-string-dict()
 ```
 
 To create an MSD with some initialized contents, do
 ```
-msd2 = [SD.string-dict: "a", 15, "b", 10]
+msd2 = [SD.mutable-string-dict: "a", 15, "b", 10]
 ```
 
 This creates an MSD that maps `"a"` to `15` and `"b"` to 10. We
@@ -32,8 +32,8 @@ Pyret values. Keys must be Pyret strings.
 
 The corresponding constructions for ISDs are:
 ```
-isd1 = SD.make-immutable-string-dict()
-isd2 = [SD.immutable-string-dict: "a", 15, "b", 10]
+isd1 = SD.make-string-dict()
+isd2 = [SD.string-dict: "a", 15, "b", 10]
 ```
 
 **Implementation note:** A string dict is implemented with an
@@ -61,7 +61,7 @@ option contains the key's value, if found, or an empty option, if
 the there is no value.
 
 ```
-msd1 = [SD.string-dict: "a", 15]
+msd1 = [SD.mutable-string-dict: "a", 15]
 
 msd1.get-value-now("a") => 15
 msd1.get-value-now("b") =e=> Key b not found
@@ -69,7 +69,7 @@ msd1.get-value-now("b") =e=> Key b not found
 msd1.get-now("a").or-else(42) => 15
 msd1.get-now("b").or-else(42) => 42
 
-isd1 = [SD.immutable-string-dict: "a", 15]
+isd1 = [SD.string-dict: "a", 15]
 
 isd1.get-value("a") => 15
 isd1.get-value("b") =e=> Key b not found
@@ -90,7 +90,7 @@ the old mapping is replaced. Otherwise, a new mapping is created.
 its side effect.
 
 ```
-msd1 = [SD.string-dict: "a", 15]
+msd1 = [SD.mutable-string-dict: "a", 15]
 
 msd1.get-now("a") => 15
 msd1.get-now("b") =e=> Key b not found
@@ -158,12 +158,12 @@ A string dict's `has-key` method returns a boolean indicating if
 the argument key is present or not in the dict.
 
 ```
-msd1 = [SD.string-dict: "a", 15]
+msd1 = [SD.mutable-string-dict: "a", 15]
 
 msd2.has-key-now("a") => true
 msd2.has-key-now("z") => false
 
-isd1 = [SD.immutable-string-dict: "a", 15]
+isd1 = [SD.string-dict: "a", 15]
 
 isd2.has-key("a") => true
 isd2.has-key("z") => false
@@ -183,7 +183,7 @@ msd1 = [SD.mutable-string-dict: "a", 15, "b", 10]
 
 msd1.keys-now() => [tree-set: "a", "b"]
 
-isd1 = [SD.immutable-string-dict: "a", 15, "b", 10]
+isd1 = [SD.string-dict: "a", 15, "b", 10]
 
 isd1.keys() => [tree-set: "a", "b"]
 ```
@@ -195,7 +195,7 @@ MSD. It returns `nothing`, i.e., it is performed purely for its
 side effect.
 
 ```
-msd1 = [SD.string-dict: "a", 15, "b", 10]
+msd1 = [SD.mutable-string-dict: "a", 15, "b", 10]
 
 msd1.remove-now("a")
 
@@ -225,7 +225,7 @@ A string dict's `count` method returns the number of defined keys
 in it.
 
 ```
-msd1 = [SD.string-dict: "a", 15, "b", 10]
+msd1 = [SD.mutable-string-dict: "a", 15, "b", 10]
 
 msd1.count-now() => 2
 
@@ -241,7 +241,7 @@ sealed MSD allows access (`get-now`, `get-value-now`) but not modification
 (`set-now`, `remove-now`).
 
 ```
-msd1 = [SD.string-dict: "a", 15, "b", 10]
+msd1 = [SD.mutable-string-dict: "a", 15, "b", 10]
 msd2 = msd1.seal()
 
 msd2.get-value-now("a") => 15
@@ -262,7 +262,7 @@ An MSD's `freeze` method returns a *new* ISD that has the same
 keys and values as the MSD.
 
 ```
-msd1 = [SD.string-dict: "a", 15, "b", 10]
+msd1 = [SD.mutable-string-dict: "a", 15, "b", 10]
 
 isd1 = msd1.freeze()
 
@@ -276,7 +276,7 @@ An ISD's `unfreeze` method returns a *new* MSD that has the same
 keys and values as the ISD.
 
 ```
-isd1 = [SD.immutable-string-dict: "a", 15, "b", 10, "c", 5]
+isd1 = [SD.string-dict: "a", 15, "b", 10, "c", 5]
 
 msd1 = isd1.freeze()
 
@@ -293,9 +293,9 @@ same values. Similarly for two ISDs. An MSD is not equal to an
 ISD even if the two have the same key/values.
 
 ```
-msd1 = [SD.string-dict: "a", 15, "b", 10]
-msd2 = [SD.string-dict: "a", 15]
-msd3 = [SD.string-dict: "a", 15]
+msd1 = [SD.mutable-string-dict: "a", 15, "b", 10]
+msd2 = [SD.mutable-string-dict: "a", 15]
+msd3 = [SD.mutable-string-dict: "a", 15]
 msd2.set("b", 10)
 
 msd1 == msd2 => true
