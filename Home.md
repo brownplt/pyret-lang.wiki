@@ -2,7 +2,10 @@
 
 Treasure Maps are design documents for (potential) Pyret features.
 
-[TM016 - Comparing Inexact Numbers](wiki/TM015---String-Dictionaries)
+
+[TM017 - Numbers](wiki/TM017---Numbers)
+
+[TM016 - Comparing Inexact Numbers](wiki/TM016---Comparing-Inexact-Numbers)
 
 [TM015 - String dictionaries](wiki/TM015---String-Dictionaries)
 
