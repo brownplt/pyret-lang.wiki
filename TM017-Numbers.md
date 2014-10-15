@@ -119,3 +119,13 @@ ClojureScript also kicks out to JS doubles, changing its representation from ser
 [big.js](https://github.com/MikeMcl/big.js/)
 [bignumber.js](https://github.com/MikeMcl/bignumber.js/)
 [BigInt.js](http://ohdave.com/rsa/BigInt.js)
+
+## Relevant Issues
+
+- https://github.com/brownplt/pyret-lang/issues/349
+- https://github.com/brownplt/pyret-lang/issues/345
+- https://github.com/brownplt/pyret-lang/issues/344
+- https://github.com/brownplt/pyret-lang/issues/337
+- https://github.com/brownplt/pyret-lang/issues/262
+- https://github.com/brownplt/pyret-lang/issues/238
+
