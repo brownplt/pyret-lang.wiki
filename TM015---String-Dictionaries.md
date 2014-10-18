@@ -52,7 +52,7 @@ querying them, but with slightly different signatures befitting
 their different goals. To emphasize this, the MSD method names
 have a `-now` suffix.
 
-## get[-now], get-value[-now]
+## get-value[-now], get[-now]
 
 A string dict's  `get-value` method takes a key as argument and returns
 its value if found.
@@ -92,20 +92,20 @@ new value.
 ```
 isd1 = [SD.string-dict: "a", 15]
 
-isd1.get("a") => 15
-isd1.get("b") =e=> Key b not found
+isd1.get-value("a") => 15
+isd1.get-value("b") =e=> Key b not found
 
 isd2 = isd1.set("a", 20)
 isd3 = isd2.set("b", 25)
 
-isd3.get("a") => 20
-isd3.get("b") => 25
+isd3.get-value("a") => 20
+isd3.get-value("b") => 25
 
-isd2.get("a") => 20
-isd2.get("b") =e=> Key b not found
+isd2.get-value("a") => 20
+isd2.get-value("b") =e=> Key b not found
 
-isd1.get("a") => 15
-isd1.get("b") =e=> Key b not found
+isd1.get-value("a") => 15
+isd1.get-value("b") =e=> Key b not found
 ```
 
 An MSD's `set-now` takes a key and a new value, and maps the
@@ -118,14 +118,14 @@ its side effect.
 ```
 msd1 = [SD.mutable-string-dict: "a", 15]
 
-msd1.get-now("a") => 15
-msd1.get-now("b") =e=> Key b not found
+msd1.get-value-now("a") => 15
+msd1.get-value-now("b") =e=> Key b not found
 
 msd1.set-now("a", 20)
 msd1.set-now("b", 25)
 
-msd1.get-now("a") => 20
-msd1.get-now("b") => 25
+msd1.get-value-now("a") => 20
+msd1.get-value-now("b") => 25
 ```
 
 **Implementation note:** An MSD's underlying object simply
@@ -138,19 +138,19 @@ preserved. To this end, an ISD `set` uses a new underlying object
 that inherits from the original underlying object. The new
 key mapping is added to this new object.
 
-This requires that the ISD and MSD `get` be implemented
+This requires that the ISD and MSD `get[-value]` be implemented
 differently.
-An MSD's `get-now` can retrieve the
+An MSD's `get[-value]-now` can retrieve the
 key value from the underlying object's own properties. An ISD's
-`get`, on the other hand, may have to search the prototype chain
+`get[-value]`, on the other hand, may have to search the prototype chain
 of the underlying object in order to arrive at the key's mapping.
 As an optimization to reduce the access time for subsequent
-`get`s, an ISD's `get`, once it finds its key in the prototype
+`get[-value]`s, an ISD's `get[-value]`, once it finds its key in the prototype
 chain, adds the mapping directly to the underlying object.
 
-**Time complexity:** For MSDs, `[gs]et-now` directly translate to
+**Time complexity:** For MSDs, `set-now` and `get[-value]-now` directly translate to
 object access on a flat yet dynamic JavaScript object. The
-complexity of the Pyret `[gs]et-now` therefore mirrors JavaScript's
+complexity of the Pyret `set-now` and `get[-value]-now` therefore mirrors JavaScript's
 own access complexity. Dynamically growable objects may not give
 O(1) access in general, but an [implementation note
 from the Google V8
@@ -176,7 +176,7 @@ msd2.has-key-now("z") => false
 ```
 
 **Implementation note**: For an ISD, `has-key` will do the same
-optimization as `get`: If the key is in the prototype chain, it
+optimization as `get[-value]`: If the key is in the prototype chain, it
 is promoted to the underlying object.
 
 ## keys[-now]
@@ -205,8 +205,8 @@ isd1 = [SD.string-dict: "a", 15, "b", 10]
 
 isd2 = isd1.remove("a")
 
-isd2.get("a") =e=> Key a not found
-isd1.get("a") => 15
+isd2.get-value("a") =e=> Key a not found
+isd1.get-value("a") => 15
 ```
 
 An MSD's `remove-now` method deletes the argument key from the
@@ -218,7 +218,7 @@ msd1 = [SD.mutable-string-dict: "a", 15, "b", 10]
 
 msd1.remove-now("a")
 
-msd1.get-now("a") =e=> Key a not found
+msd1.get-value-now("a") =e=> Key a not found
 ```
 
 **Implementation note:** An MSD's `remove` simply *deletes* the
@@ -252,7 +252,7 @@ isd1 = [SD.string-dict: "a", 15, "b", 10, "c", 5]
 
 msd1 = isd1.freeze()
 
-msd1.get("c") => 5
+msd1.get-value-now("c") => 5
 msd1.count() => 3
 ```
 
@@ -290,7 +290,7 @@ msd1 = [SD.mutable-string-dict: "a", 15, "b", 10]
 
 isd1 = msd1.freeze()
 
-isd1.get("a") => 15
+isd1.get-value("a") => 15
 isd1.count() => 2
 ```
 
