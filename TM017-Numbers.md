@@ -22,7 +22,7 @@ annotations, predicates, and concrete syntax.
 
 The concrete syntax for an approximation is
 
-`~[0-9]+[[\.][0-9]+]`
+`~[-]?[0-9]+[[\.][0-9]+]`
 
 For example:
 
@@ -30,12 +30,14 @@ For example:
 ~1.1
 ~1
 ~1.0
+~-1.2
 ```
 
 There are two functions that convert between the two types:
 
-`number-to-approx`, which takes an exact number and returns the closest exact
-number to it, with some rule for ties (e.g. favoring the number further from 0)
+`number-to-approx`, which takes an exact number and returns the
+closest approximation
+to it, with some rule for ties (e.g. favoring the number further from 0)
 
 `approx-to-number`, which takes an approximation and returns the closest exact
 number.
@@ -85,8 +87,6 @@ representations are possible and worth considering.  A few design decisions:
   same underlying representation, making dynamic signature checking hard
   without wrapping things.
 
-
-
 ## Interaction with JS libraries
 
 JavaScript and DOM libraries take JavaScript numbers.  If we continue to use
@@ -128,4 +128,3 @@ ClojureScript also kicks out to JS doubles, changing its representation from ser
 - https://github.com/brownplt/pyret-lang/issues/337
 - https://github.com/brownplt/pyret-lang/issues/262
 - https://github.com/brownplt/pyret-lang/issues/238
-
