@@ -65,9 +65,7 @@ to handle this case will add enough for us to get a feel for the feature.
 
 This kind of assignment does not nest (e.g. no multiple tuple levels).
 
-We will have to write, e.g. unzip3, unzip4, for larger tuple cases.  I think
-for the type system's sake, it's not really worth getting into tuple-size
-parametricity.
+We will have to write, e.g. unzip3, unzip4, for larger tuple cases.
 
 
 For arbitrary element access, we could also add special syntax that requires a
