@@ -63,17 +63,15 @@ Could desugar to:
 
 
 
-###  Getting at tuple contents:
+###  Getting at tuple contents
 
-Destructuring tuples requires some thought.
-
-One option is to add destructuring assignment just for tuples:
+Destructuring assignment is special syntax just for tuples:
 
     [ a, b, c ] = [ 1, 2, 3 ]
 
-The nice thing about this is that it doesn't require any special integration
-with cases to start, but it can be added later.  So if you have a list of
-pairs, you'd write:
+A nice thing about this is that it doesn't require any special integration with
+cases to start, but it can be added later.  So if you have a list of pairs,
+you'd write:
 
 ```
 fun unzip(l :: List<[a, b]>) -> [ List<a>, List<b> ]:
@@ -124,7 +122,7 @@ desugaring rather than as its own operation.  That is,
 
     [a, b, c] = [x, y, z]
 
-    means...
+means...
 
     t = [x, y, z]
     a = t.0
@@ -166,10 +164,16 @@ function Tuple2(v0, v0) {
   this.v1 = this.v1;
 }
 
-... up to say, Tuple3 ...
+function Tuple3(v0, v1, v2) {
+  this.v0 = this.v0;
+  this.v1 = this.v1;
+  this.v2 = this.v2;
+}
+```
 
 And then
 
+```
 function TupleN(v0, v1, v2, vs) {
   this.v0 = v0;
   this.v1 = v1;
@@ -194,4 +198,94 @@ Concretely:
 
 The checks are obvious to omit when code is fully type-checked.
 
+
+## Examples
+
+Since these are for exploration, they may have some typos or thinkos in them;
+please feel free to correct on the mailing list or via an issue.
+
+Several are pretty obvious functional patterns, which are used to feel out the
+syntactic choices.
+
+### zip/unzip
+
+```
+fun zip(l1 :: List<a>, l2 :: List<b>) -> List<[a, b]>:
+  doc: "Assumes same length for lists"
+  cases(List<a>) l1:
+    | empty => empty
+    | link(f1, r1) =>
+      link([f1, l2.first], zip(r1, l2.rest))
+  end
+end
+```
+
+```
+fun unzip(l :: List<[a, b]>) -> [ List<a>, List<b> ]:
+  cases(List<[a, b]>) l:
+    | empty => [ empty, empty ]
+    | link(f, r) =>
+      [ v1, v2 ] = f
+      [ rest1, rest2 ] = unzip(r)
+      [ link(v1, rest1), link(v2, rest2) ]
+  end
+where:
+  unzip([list: [1, 2], [3, 4]]) is { [list: 1, 3], [list: 2, 4] }
+end
+```
+
+### key/value constructors
+
+```
+import string-dict as SD
+
+users = [SD.string-dict
+          ["joe.politz@gmail.com", make-user()],
+          ["shriram@gmail.com", make-user()]]
+
+for each(u from users.items()):
+  [email, user-obj] = u
+  when user-obj.is-new-account():
+    send-welcome-email(email)
+  end
+end
+```
+
+### Folding over a pair
+
+This kind of pattern comes up all the time both in our compiler and in CS173
+assignments.
+
+```
+fun eval-with-stores(exprs :: List<Expr>, store :: Store) -> [List<Val>, Store]:
+  for fold(acc from [empty, store], expr from exprs):
+    [vals, current-store] = acc
+    [val, new-store] = eval(expr, current-store)
+    [link(val, vals), new-store]
+  end
+end
+```
+
+Currently, things like this are common:
+
+```
+fun eval(expr :: Expr, s :: Store) -> { v: Val, s: Store }:
+  # an interpreter
+end
+fun eval-with-stores(exprs :: List<Expr>, store :: Store) -> {vs : List<Val>, s: Store}
+  for fold(acc from {vs: empty, s: store}, expr from exprs):
+    result = eval(expr, acc.s)
+    {
+      v: link(result.v, acc.vs),
+      s: result.s
+    }
+  end
+end
+```
+
+Which requires remembering names like `"v"` and `"s"` if it wants to be
+concise, or writing out long names like `"value"` and `"store"` to be more
+descriptive.  Also note that it would be weird to name the values field in the
+return of `eval-with-stores` just `"v"` rather than `"vs"`, since it needs to
+be descriptive.  With pairs it's more natural to be anonymous.
 
