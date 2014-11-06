@@ -143,6 +143,7 @@ check:
   t = [1, 2, 3]
   t is%(identical) t
 end
+```
 
 
 ### Type-checking Tuples
