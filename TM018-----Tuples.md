@@ -129,6 +129,21 @@ means...
     b = t.1
     c = t.2
 
+### Equality
+
+Tuples recursively check their members for both `equal-always` and `equal-now`.
+Tuples have identity, so `identical` will report separate instantiations of
+tuples containing the same values as non-identical.
+
+```
+check:
+  [1, 2, 3] is [1, 2, 3]
+  [1, 2, 3] is%(equal-now) [1, 2, 3]
+  [1, 2, 3] is-not%(identical) [1, 2, 3]
+  t = [1, 2, 3]
+  t is%(identical) t
+end
+
 
 ### Type-checking Tuples
 
