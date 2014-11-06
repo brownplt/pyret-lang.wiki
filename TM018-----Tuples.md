@@ -2,16 +2,46 @@
 
 ## Summary
 
-Sometimes it's sad that Pyret doesn't have tuples.  This is the start of a
-tuple proposal for Pyret.
+Tuples are useful for a whole bunch of things, and until now we've tried to see
+if we can get by without explicit tupling in the language.  We've used
+anonymous objects for returning small collections of things, and several of us
+have ended up just adding a "Pair" datatype that we've used in isolated cases.
+Also, constructor syntax for key-value constructors (like string-dict) just
+don't work out in a typed context as well without some way to group keys and
+values.
 
-What if square brackets were for tuples:
+Good tuple syntax would help us clean up a lot of these use cases.  This is
+(the start of) a tuple proposal for Pyret.
+
+## Basics
+
+Square brackets are for tuples:
 
     t = [ "fst", "snd", 3 ]
 
 The type syntax for tuples would use the same delimeters:
 
     [ Number, String, (Boolean -> Boolean) ]
+
+Destructuring can be done by assignment:
+
+    check:
+      [a, b, c] is [1, 2, 3]
+      a is 1
+      b is 2
+      c is 3
+    end
+
+Or by explicit access:
+
+    check:
+      tup = ["a", "b", "c"]
+      tup.0 is "a"
+      tup.1 is "b"
+      tup.2 is "c"
+    end
+
+That's about it; lots more discussion is below.
 
 ## Uses
 
