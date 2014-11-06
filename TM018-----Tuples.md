@@ -1,4 +1,4 @@
-# TM018 --- Tuples
+# Tuples
 
 ## Summary
 
@@ -67,18 +67,25 @@ This kind of assignment does not nest (e.g. no multiple tuple levels).
 
 We will have to write, e.g. unzip3, unzip4, for larger tuple cases.
 
-
 For arbitrary element access, we could also add special syntax that requires a
 number:
 
-    tup.0
+    check:
+      tup = [1, 2, 3]
+      tup.0 is 1
+      tup.1 is 2
+      tup.2 is 3
+      tup.3 raises "Tried to get element 3 of [1, 2, 3]"
+    end
 
-gets the thing in first tuple position.  It's a little ugly, but not terrible.
-Chaining could get odd:
+It's a little ugly, but not terrible.  Chaining could get odd:
 
-    tup.0.1.2.3
+    check:
+      tup = [["skip", ["skip", "skip", ["skip", "skip", "skip", "this one!"]]]]
+      tup.0.1.2.3 is "this one!"
+    end
 
-would be a valid expression.
+looks like a version number.
 
 
 I think we do want (whether we expose concrete syntax for it or not), an
@@ -102,6 +109,16 @@ as easy as possible:
 
     [ e1, e2, ... ] :: [ t1, t2, ... ]
 
+Single-element access is easy to type-check by projecting out the correct index
+of the tuple type (and checking for overflow).  By the desugaring above,
+checking destructuring assignment is also simple.
+
+One thing we could do to aid inference is allow annotations in tuple
+destructuring:
+
+    [a :: Number, b :: String, c :: (Number -> Number)] = [x, y, z]
+
+This is similar to how we allow annotations in cases and for bindings.
 
 ### Representing Tuples
 
@@ -110,39 +127,41 @@ deserve to keep it).  I think we'd want a few representations for the simple
 cases:
 
 ```
-function Tuple1(v) {
-  this.v = v;
+function Tuple1(v0) {
+  this.v0 = v0;
 }
 
-function Tuple2(v1, v2) {
+function Tuple2(v0, v0) {
+  this.v0 = this.v0;
   this.v1 = this.v1;
-  this.v2 = this.v2;
 }
 
 ... up to say, Tuple3 ...
 
 And then
 
-function TupleN(vs) {
+function TupleN(v0, v1, v2, vs) {
+  this.v0 = v0;
+  this.v1 = v1;
+  this.v2 = v2;
   this.vs = vs;
 }
 ```
 
 For all further cases.
 
-The compiler ought to be able to generate fast destructuring code for the small
-cases (which will look like JS class field lookup to please the JIT), and will
-have an extra level of indirection (through an array) for the larger cases.
+The compiler ought to be able to generate really fast code for the small cases
+(which will look like normal JS class member lookup to please the JIT), and
+will have an extra level of indirection (through an array) for the larger
+cases.
 
+Concretely:
 
-###  Some things that won't work (at least not right away)
+    tup.0  == compiles to ==>  tup.v0
+    tup.1  == compiles to ==>  tup.v1 ? tup.v1 : tuple_index_error()
+    tup.2  == compiles to ==>  tup.v2 ? tup.v2 : tuple_index_error()
+    tup.3  == compiles to ==>  tup.vs && tup.vs[3] ? tup.vs[3] : tuple_index_error()
 
-    [tuple: v1, v2, v3]
-
-    tuple-map :: forall a . [ a, ...], (a -> b) -> [ b, ... ]
-
-Because I think we don't want to take on type-checking those "..."s.  Stevie
-can teach us how if it becomes important, but it's not _necessary_ complexity
-for the use cases we have in mind so far.
+The checks are obvious to omit when code is fully type-checked.
 
 
