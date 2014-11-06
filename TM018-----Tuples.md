@@ -26,7 +26,7 @@ The type syntax for tuples would use the same delimeters:
 Destructuring can be done by assignment:
 
     check:
-      [a, b, c] is [1, 2, 3]
+      [a, b, c] = [1, 2, 3]
       a is 1
       b is 2
       c is 3
