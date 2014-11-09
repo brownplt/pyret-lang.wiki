@@ -119,7 +119,8 @@ roughnum) by 0 (whether precise or roughnum) yields the
 roughnum for positive ∞, represented as `~inf` or `~+inf`.
 
 There are also two kinds of roughnum 0. The roughnum `~-0` is a
-number that is roughly 0 but definitely negative. Division by
+number that is roughly 0 but definitely negative. Division of a
+positive number (precise or rough) by
 `~-0` yields negative ∞, represented as `~-inf`. (Of course there
 is also a plain roughnum `~0`, which contrasts with `~-0` in
 having a positive, rather than a negative, tinge to it.)
