@@ -66,7 +66,7 @@ two caveats:
 value of
 1.7976931348623157e+308 —, they also come with a certain
 “granularity” (= 5e-324), which implies that multiplication and
-division even on non-edge cases can be stumble. E.g.,
+division even on non-edge cases can stumble. E.g.,
 
 ```
 4.099999 - 2.099999
