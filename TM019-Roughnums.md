@@ -27,7 +27,7 @@ suffix them with a decimal point and any number of `0`s.
 
 Rational
 numbers are pairs of integers, one for the numerator and the
-other for the denominator. They can be represented by `m/n`
+other for the denominator. They can be represented by the `m/n`
 notation, where `m` is an integer, and `n` is a positive integer.
 
 ```
@@ -59,7 +59,9 @@ way, smaller nums are optimized.
 ☠ At least some non-integral rationals could also potentially
 exploit being directly represented as JavaScript doubles, rather
 than as pairs of integers (possibly bignums). However, there are
-two caveats, even though JavaScript doubles have a large range
+two caveats:
+
+/1/ Even though JavaScript doubles have a large range
 (larger than JavaScript integers) — viz., they can have a max abs
 value of
 1.7976931348623157e+308 —, they also come with a certain
@@ -71,7 +73,7 @@ division even on non-edge cases can be stumble. E.g.,
 ```
 does not quite return 2.
 
-Moreover, even if there were no such practical limitations,
+/2/ Moreover, even if there were no such practical limitations,
 the double notation is not closed under division, e.g., 1 divided
 by 3 forces one to retreat to the pair notation 1/3, if one
 wished to remain precise.
