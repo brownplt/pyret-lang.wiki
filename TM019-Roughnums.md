@@ -101,14 +101,12 @@ described above for integers and decimal rationals, with a
 ```
 
 An example roughnum is the result of the `sqrt` function applied
-to the precise rational (and integer) 2.  It returns the roughnum
-
-```
-~1.4142135623730951
-```
+to the precise rational (and integer) 2: it should return
+something like ~1.41421356.
 
 Users themselves may employ literal roughnums for useful
-irrational numbers, such as `π` or `e`.  A roughnum therefore
+irrational numbers, such as `π` (~3.14159265) or `e`
+(~2.718281828).  A roughnum therefore
 serves as a rational approximation, but without any indication
 as to what the error tolerance is.
 
