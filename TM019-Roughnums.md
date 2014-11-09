@@ -101,7 +101,7 @@ described above for integers and decimal rationals, with a
 ```
 
 An example roughnum is the result of the `sqrt` function applied
-to the precise rational (and integer) 2: it should return
+to the precise rational (and integer) 2: it is
 something like ~1.41421356.
 
 Users themselves may employ literal roughnums for useful
