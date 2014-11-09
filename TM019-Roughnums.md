@@ -131,6 +131,6 @@ There is also a distinguished “not a number” roughnum called
 
 ## Other types of numbers
 
-☠ Pyret numbers restrict themselves to the Real Line. “Higher”
-numbers such as complex numbers are not available,
-although they may be provided via a library.
+☠ Pyret numbers lie strictly on the Real Line. “Higher”
+numbers such as complex numbers are treated as matters for libraries. Thus,
+taking the `sqrt` of a negative number raises an exception.
