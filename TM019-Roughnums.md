@@ -110,12 +110,12 @@ irrational numbers, such as `π` (~3.14159265) or `e`
 serves as a rational approximation, but without any indication
 as to what the error tolerance is.
 
-### Roughnums for infinity, negative zero, and not-a-number
+### Roughnums for ±∞, -0, and NaN
 
 In addition to being stand-ins for irrational numbers, roughnums
 also exist to represent infinitely large and infinitesimally
 small numbers. Division of a positive number (whether precise or
-roughnum) by a 0 (whether precise or roughnum) yields the
+roughnum) by 0 (whether precise or roughnum) yields the
 roughnum for positive ∞, represented as `~inf` or `~+inf`.
 
 There are also two kinds of roughnum 0. The roughnum `~-0` is a
