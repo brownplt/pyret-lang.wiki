@@ -65,7 +65,7 @@ exploit being directly represented as JavaScript doubles, rather
 than as pairs of integers (possibly bignums). However, there are
 two caveats:
 
-/1/ Even though JavaScript doubles have a large range
+(1) Even though JavaScript doubles have a large range
 (larger than JavaScript integers) — viz., they can have a max abs
 value of
 1.7976931348623157e+308 —, they also come with a certain
@@ -77,7 +77,7 @@ division even on non-edge cases can stumble. E.g.,
 ```
 does not quite return 2.
 
-/2/ Moreover, even if there were no such practical limitations,
+(2) Moreover, even if there were no such practical limitations,
 the double notation is not closed under division, e.g., 1 divided
 by 3 forces one to retreat to the pair notation 1/3, if one
 wished to remain precise.
