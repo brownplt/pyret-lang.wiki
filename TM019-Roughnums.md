@@ -84,7 +84,7 @@ wished to remain precise.
 
 All this to show that one has to be careful optimizing
 non-integral rationals as JavaScript doubles. Integral rationals,
-in constrast, hold no such terrors when optimized as JavaScript
+in contrast, hold no such terrors when optimized as JavaScript
 integers.
 
 ## Roughnums
@@ -114,23 +114,16 @@ irrational numbers, such as π (~3.14159265) or e
 serves as a rational approximation, but without any indication
 as to what the error tolerance is.
 
-### Roughnums for ±∞, -0, and NaN
+### Roughnums for ±∞ and NaN
 
 In addition to being stand-ins for irrational numbers, roughnums
-also exist to represent infinitely large and infinitesimally
-small numbers. Division of a positive number (whether precise or
-roughnum) by 0 (whether precise or roughnum) yields the
-roughnum for positive ∞, represented as ~inf or ~+inf.
+also exist to represent positive and negative ∞: ~inf and ~-inf.
 
-There are also two kinds of roughnum for zero.
-The plain ~0 is a roughnum roughly equal to zero, but it has a
-positive tinge to it. Dividing a positive number by ~0 yields
-~+inf. In addition, there is a roughnum ~-0 that is also roughly
-zero but definitely negative. Dividing a positive number by ~-0
-yields ~-inf.
+(Two kinds of roughnum for zero, ~+0 and ~-0, were considered and
+rejected.)
 
 There is also a distinguished “not a number” roughnum called
-“NaN”, which can be used as the result adding ~+inf and ~-inf.
+“NaN”, which can be used as the result adding ~inf and ~-inf.
 
 ## Comparing numbers
 
@@ -140,10 +133,16 @@ or greater than the second: no four ways about it. Thus: 1 = 1;
 1 < 2.5; and 1 > 1/2. Related operations that are possible are:
 <=, >=, !=, max, min.
 
-In contrast, no such ordering holds for roughnums. A roughnum is
-not comparable to another number, whether precise or rough. In
-particular, a roughnum is not even comparable to itself. All such
-comparisons return false (or raise an exception?).
+Precise rationals cannot be compared against roughnums. Attempts
+to do so will throw error.
+
+Roughnums cannot be compared for equality with each other.
+Attempts to do so will throw error.
+
+Roughnums can be compared for < and >. It is possible to retrieve
+a kind of equality predicate by checking that two roughnums are
+neither < nor > than each other: but that is the user’s
+prerogative and risk.
 
 ## Basic algebraic functions
 
@@ -170,3 +169,9 @@ special cases, the Pyret result will be a roughnum.
 Thus, sin(1) yields something like ~0.84147.  sin(0) however
 yields the integer 0. A roughnum argument always produces a
 roughnum answer. sin(~0) gives ~0.
+
+## Code
+
+At http://evalwhen.com/pyret/js-numbers.js. This is Danny Yoo’s
+js-numbers.js file with all the floatpoint, complex, and
+inexactness code excised and substituted with roughnum code.
