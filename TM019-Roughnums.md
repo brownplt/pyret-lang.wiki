@@ -11,13 +11,12 @@ taking the sqrt of a negative number raises an exception.
 
 Precise rational numbers are the familiar integers and rational
 fractions. Integers are represented by sequences of digits with a
-possible + or - sign in front of them.
+possible - sign in front of them.
 
 ```
 1
 2
 -3
-+4
 ```
 
 It is also possible to
@@ -26,7 +25,6 @@ suffix them with a decimal point and any number of 0s.
 ```
 5.0
 -6.00
-+7.000
 ```
 
 Rational
@@ -48,7 +46,7 @@ notation.
 ```
 
 Note that the m/n representation covers more cases, e.g., 1/5
-can be represented as .2 or 0.2 or +0.2, but 1/3 allows no
+can be represented as .2 or 0.2, but 1/3 allows no
 decimal representation. Thus, a notation like 1.75 can be taken
 as a convenient abbreviation of a more general 175/100.
 
