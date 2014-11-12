@@ -106,11 +106,12 @@ described above for integers and decimal rationals, with a
 
 An example roughnum is the result of the sqrt function applied
 to the precise rational (and integer) 2: it is
-something like ~1.41421356.
+~1.4142135623730951.
 
 Users themselves may employ literal roughnums for useful
-irrational numbers, such as π (~3.14159265) or e
-(~2.718281828).  A roughnum therefore
+irrational numbers, such as π
+(~3.141592653589793) or e
+(~2.718281828459045).  A roughnum therefore
 serves as a rational approximation, but without any indication
 as to what the error tolerance is.
 
@@ -166,7 +167,7 @@ acos, atan often lead to irrational answers despite being
 supplied rational arguments. For these, except for extremely
 special cases, the Pyret result will be a roughnum.
 
-Thus, sin(1) yields something like ~0.84147.  sin(0) however
+Thus, sin(1) yields ~0.8414709848078965. sin(0) however
 yields the integer 0. A roughnum argument always produces a
 roughnum answer. sin(~0) gives ~0.
 
