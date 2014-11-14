@@ -171,6 +171,18 @@ roughnum answer. sin(~0) gives ~0.
 
 ## Code
 
-At http://evalwhen.com/pyret/js-numbers.js. This is Danny Yoo’s
+In the ‘pyret-lang’ branch named ‘roughnum’. Files changed:
+
+• lib/js-numbers/src/js-numbers.js:
+This is Danny Yoo’s
 js-numbers.js file with all the floatpoint, complex, and
 inexactness code excised and substituted with roughnum code.
+
+• src/js/base/bootstrap-tokenizer.js: This and the following two
+files define the roughnum token.
+
+• src/js/base/bootstrap-un-tokenizer.js
+
+• src/js/base/pyret-tokenizer.js
+
+• tests/pyret/tests/test-roughnum.arr: Some tests.
