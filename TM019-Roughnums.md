@@ -188,7 +188,7 @@ which is a better name in this context.)
 
 • isExactInteger: returns true for (non-rough?) numbers that are integral.
 
-• isInteger (not yet implemented): returns true for (non-rough?) numbers that are
+• isInteger: returns true for (non-rough?) numbers that are
 integral. Same as isExactInteger, and is a better name.
 
 • isRoughnum: returns true for roughnums only.
