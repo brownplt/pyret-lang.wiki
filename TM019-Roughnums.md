@@ -171,8 +171,11 @@ roughnum answer. sin(~0) gives ~0.
 
 ## Type Predicates
 
-• isSchemeNumber: returns true if it is a number, whether a
-native JS num jr a “boxed” representation, including roughnum.
+• isSchemeNumber: returns true for numbers, whether
+native JS nums or  “boxed” representations, including roughnums.
+Name is misleading and perhaps must be changed. These are not
+really analogues of Scheme numbers, as the tower and notions of
+exactness are gone.
 
 • isRational: returns true for non-roughnums, viz., native num,
 integer, rational.
@@ -180,17 +183,18 @@ integer, rational.
 • isReal: returns true for all numbers, including NaN and
 ±Infinity.
 
-• isExact: returns true for non-roughnums. (Same as isRational.)
+• isExact: returns true for non-roughnums. (Same as isRational,
+which is a better name in this context.)
 
 • isExactInteger: returns true for (non-rough?) numbers that are integral.
 
-• isInteger: returns true for (non-rough?) numbers that are
-integral. Same as isExactInteger?
+• isInteger (not yet implemented): returns true for (non-rough?) numbers that are
+integral. Same as isExactInteger, and is a better name.
 
 • isRoughnum: returns true for roughnums only.
 
 • isPositive, isNegative, isNonPositive, isNonNegative: works on
-all numbers with the appropriate meaning. All return false for
+all numbers (incl roughnums) with the appropriate meaning. All return false for
 NaN.
 
 ## Casting operations
