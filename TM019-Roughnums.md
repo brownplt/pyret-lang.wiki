@@ -63,7 +63,7 @@ exploit being directly represented as JavaScript doubles, rather
 than as pairs of integers (possibly bignums). However, there are
 two caveats:
 
-(1) Even though JavaScript doubles have a large range
+**1.** Even though JavaScript doubles have a large range
 (larger than JavaScript integers) — viz., they can have a max abs
 value of
 1.7976931348623157e+308 —, they also come with a certain
@@ -75,7 +75,7 @@ division even on non-edge cases can stumble. E.g.,
 ```
 does not quite return 2.
 
-(2) Moreover, even if there were no such practical limitations,
+**2.** Moreover, even if there were no such practical limitations,
 the double notation is not closed under division, e.g., 1 divided
 by 3 forces one to retreat to the pair notation 1/3, if one
 wished to remain precise.
@@ -168,6 +168,43 @@ special cases, the Pyret result will be a roughnum.
 Thus, sin(1) yields ~0.8414709848078965. sin(0) however
 yields the integer 0. A roughnum argument always produces a
 roughnum answer. sin(~0) gives ~0.
+
+## Type Predicates
+
+• isSchemeNumber: returns true if it is a number, whether a
+native JS num jr a “boxed” representation, including roughnum.
+
+• isRational: returns true for non-roughnums, viz., native num,
+integer, rational.
+
+• isReal: returns true for all numbers, including NaN and
+±Infinity.
+
+• isExact: returns true for non-roughnums. (Same as isRational.)
+
+• isExactInteger: returns true for (non-rough?) numbers that are integral.
+
+• isInteger: returns true for (non-rough?) numbers that are
+integral. Same as isExactInteger?
+
+• isRoughnum: returns true for roughnums only.
+
+• isPositive, isNegative, isNonPositive, isNonNegative: works on
+all numbers with the appropriate meaning. All return false for
+NaN.
+
+## Casting operations
+
+• toRational: removes roughness.
+
+• toRoughnum: adds it.
+
+• toExact: removes roughness. Same as toRational.
+
+• toFixnum: (Better name needed? toJSnumber?)  Returns the closest equivalent JS number.
+
+(Is toInteger needed, or will the trio of round/floor/ceiling
+suffice?)
 
 ## Code
 
