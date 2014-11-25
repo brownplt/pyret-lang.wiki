@@ -48,7 +48,10 @@ notation.
 Note that the m/n representation covers more cases, e.g., 1/5
 can be represented as .2 or 0.2, but 1/3 allows no
 decimal representation. Thus, a notation like 1.75 can be taken
-as a convenient abbreviation of a more general 175/100.
+as a convenient abbreviation of a more general 7/4. This is the
+rationale for Pyret storing all rational numbers in m/n format,
+even if the user is allowed to specify them with decimal
+notation.
 
 Sufficiently small precise integers directly translate to
 JavaScript numbers, which have a well-defined range, viz., from
@@ -63,7 +66,7 @@ exploit being directly represented as JavaScript doubles, rather
 than as pairs of integers (possibly bignums). However, there are
 two caveats:
 
-**1.** Even though JavaScript doubles have a large range
+1. Even though JavaScript doubles have a large range
 (larger than JavaScript integers) — viz., they can have a max abs
 value of
 1.7976931348623157e+308 —, they also come with a certain
@@ -75,7 +78,7 @@ division even on non-edge cases can stumble. E.g.,
 ```
 does not quite return 2.
 
-**2.** Moreover, even if there were no such practical limitations,
+2. Moreover, even if there were no such practical limitations,
 the double notation is not closed under division, e.g., 1 divided
 by 3 forces one to retreat to the pair notation 1/3, if one
 wished to remain precise.
@@ -113,16 +116,17 @@ irrational numbers, such as π
 serves as a rational approximation, but without any indication
 as to what the error tolerance is.
 
-### Roughnums for ±∞ and NaN
+### ☠ Roughnums for ±∞, ±0, and NaN
 
-In addition to being stand-ins for irrational numbers, roughnums
-also exist to represent positive and negative ∞: ~inf and ~-inf.
+It is possible to envisage roughnums that correspond to
+JavaScript’s ±∞, ±0, and NaN. However, after consideration, these
+were rejected.
 
-(Two kinds of roughnum for zero, ~+0 and ~-0, were considered and
-rejected.)
+Operations that produce ∞ in JavaScript will simply raise error
+in Pyret. Thus dividing 1 by 0 raises an error.
 
-There is also a distinguished “not a number” roughnum called
-“NaN”, which can be used as the result adding ~inf and ~-inf.
+Similarly, modulo with a second argument of 0, which produces NaN
+in JavaScript, in Pyret raises an error.
 
 ## Comparing numbers
 
@@ -145,7 +149,7 @@ prerogative and risk.
 
 ## Basic algebraic functions
 
-These are: addition (+), subtraction (-), negation (unary -), multiplication (*),  division
+These are: addition (+), subtraction (-), negation (unary -), multiplication (⋆),  division
 (/), floor,  ceiling, round, abs.
 
 The result is guaranteed to be a precise rational if the
