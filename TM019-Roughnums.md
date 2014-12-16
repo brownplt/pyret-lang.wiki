@@ -17,7 +17,7 @@ possible - sign in front of them.
 1
 2
 -3
-```
+````
 
 It is also possible to
 suffix them with a decimal point and any number of 0s.
@@ -25,7 +25,7 @@ suffix them with a decimal point and any number of 0s.
 ```
 5.0
 -6.00
-```
+````
 
 Rational
 numbers are pairs of integers, one for the numerator and the
@@ -35,7 +35,7 @@ notation, where m is an integer, and n is a positive integer.
 ```
 2/3
 -355/113
-```
+````
 
 In addition, rational numbers may also be represented by decimal
 notation.
@@ -43,7 +43,7 @@ notation.
 ```
 1.75
 -6.38
-```
+````
 
 Note that the m/n representation covers more cases, e.g., 1/5
 can be represented as .2 or 0.2, but 1/3 allows no
@@ -75,7 +75,7 @@ division even on non-edge cases can stumble. E.g.,
 
 ```
 4.099999 - 2.099999
-```
+````
 does not quite return 2.
 
 2. Moreover, even if there were no such practical limitations,
@@ -103,7 +103,7 @@ described above for integers and decimal rationals, with a
 ~1
 ~2.5
 ~-3.33
-```
+````
 
 An example roughnum is the result of the sqrt function applied
 to the precise rational (and integer) 2: it is
@@ -147,9 +147,43 @@ a kind of equality predicate by checking that two roughnums are
 neither < nor > than each other: but that is the user’s
 prerogative and risk.
 
+### within, error, and relative error
+
+Numbers and objects containing numbers can do fuzzy number
+equality via a handful of `within` functions. As a representative
+example, `within(err)` produces a predicate that compares the
+numbers in the corresponding positions inside its two arguments,
+and pronounces them equal within `err` if their difference is
+less than `err`.
+
+```
+within(0.11)(2, 2.1) is true
+````
+
+The 0.11 here is an absolute error: the predicate checks that 2
+and 2.1 are indeed within 0.11 of each other.
+
+The variant `within-rel`
+takes a relative error:
+
+```
+within-rel(0.1)(200, 210) is true
+````
+
+This checks that 200 and 201 are within 0.1 (i.e., 10%) of each
+other. The fraction is calculated relative to the difference of
+the two arguments, so the relative error of 0.1 corresponds here
+to an absolute error of 0.1 * ave(200, 210) = 20.5.
+
+Two other variants are `within-now` and `within-rel-now`. These
+check that the arguments satisfy the approximation at least at
+the time of
+the call, and not necessarily in perpetuity.
+
 ## Basic algebraic functions
 
-These are: addition (+), subtraction (-), negation (unary -), multiplication (⋆),  division
+These are: addition (+), subtraction (-), negation (unary -),
+multiplication (*),  division
 (/), floor,  ceiling, round, abs.
 
 The result is guaranteed to be a precise rational if the
@@ -175,59 +209,51 @@ roughnum answer. sin(~0) gives ~0.
 
 ## Type Predicates
 
-• isSchemeNumber: returns true for numbers, whether
+* isSchemeNumber: returns true for numbers, whether
 native JS nums or  “boxed” representations, including roughnums.
 Name is misleading and perhaps must be changed. These are not
 really analogues of Scheme numbers, as the tower and notions of
 exactness are gone.
 
-• isRational: returns true for non-roughnums, viz., native num,
+* isRational: returns true for non-roughnums, viz., native num,
 integer, rational.
 
-• isReal: returns true for all numbers, including NaN and
+* isReal: returns true for all numbers, including NaN and
 ±Infinity.
 
-• isExact: returns true for non-roughnums. (Same as isRational,
+* isExact: returns true for non-roughnums. (Same as isRational,
 which is a better name in this context.)
 
-• isExactInteger: returns true for (non-rough?) numbers that are integral.
+* isExactInteger: returns true for (non-rough?) numbers that are integral.
 
-• isInteger: returns true for (non-rough?) numbers that are
+* isInteger: returns true for (non-rough?) numbers that are
 integral. Same as isExactInteger, and is a better name.
 
-• isRoughnum: returns true for roughnums only.
+* isRoughnum: returns true for roughnums only.
 
-• isPositive, isNegative, isNonPositive, isNonNegative: works on
+* isPositive, isNegative, isNonPositive, isNonNegative: works on
 all numbers (incl roughnums) with the appropriate meaning. All return false for
 NaN.
 
 ## Casting operations
 
-• toRational: removes roughness.
+* toRational: removes roughness.
 
-• toRoughnum: adds it.
+* toRoughnum: adds it.
 
-• toExact: removes roughness. Same as toRational.
+* toExact: removes roughness. Same as toRational.
 
-• toFixnum: (Better name needed? toJSnumber?)  Returns the closest equivalent JS number.
+* toFixnum: (Better name needed? toJSnumber?)  Returns the closest equivalent JS number.
 
 (Is toInteger needed, or will the trio of round/floor/ceiling
 suffice?)
 
 ## Code
 
-In the ‘pyret-lang’ branch named ‘roughnum’. Files changed:
+In the ‘pyret-lang’ branch named ‘roughnum’. Files changed
+include the library file from Danny Yoo,
+`lib/js-numbers/src/js-numbers.js`,
+with roughnum code added and all the floatpoint, complex and
+inexactness code excised.
 
-• lib/js-numbers/src/js-numbers.js:
-This is Danny Yoo’s
-js-numbers.js file with all the floatpoint, complex, and
-inexactness code excised and substituted with roughnum code.
-
-• src/js/base/bootstrap-tokenizer.js: This and the following two
-files define the roughnum token.
-
-• src/js/base/bootstrap-un-tokenizer.js
-
-• src/js/base/pyret-tokenizer.js
-
-• tests/pyret/tests/test-roughnum.arr: Some tests.
+The test suites are `test-roughnum.arr` and `test-within.arr`.
