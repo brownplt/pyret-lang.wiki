@@ -6,7 +6,7 @@ There are two types of numbers in Pyret: exact rationals and
 roughnums.
 
 Literal exact rationals can be integers,  fractions represented
-with a solidus, or decimals. In the following, the numerals on
+with a solidus, or decimals, with an optional exponent. In the following, the numerals on
 the same line denote the same Pyret number.
 
 ```
@@ -17,6 +17,9 @@ the same line denote the same Pyret number.
 2.718281828 +2.718281828
 -2.718281828
 1/2 0.5
+6.022e23 +6.022e23 6.022e+23 +6.022e+23
+-6.022e23 -6.022e+23
+-6.022e-23
 ````
 
 Exact numbers are of arbitrary precision.
@@ -675,3 +678,7 @@ check:
   l1 is-not%(within-rel-now(0.5)) l2
 end
 ````
+
+☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠
+
+Last modified: 2015-01-10
