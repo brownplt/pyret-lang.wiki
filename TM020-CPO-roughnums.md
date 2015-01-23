@@ -90,7 +90,7 @@ heroku ps:scale web=1
 ````
 
 If all goes well, this will create a running app at
-`https://rough-pyret.herokuapp.com/editor`, which you can browse
+https://rough-pyret.herokuapp.com/editor, which you can browse
 to. The web repl offered here should let you test out the
 roughnum branch of `pyret-lang`.
 
