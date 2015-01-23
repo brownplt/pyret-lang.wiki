@@ -2,6 +2,8 @@
 
 Treasure Maps are design documents for (potential) Pyret features.
 
+[TM020 - CPO with Roughnums](wiki/TM020-CPO-roughnums)
+
 [TM019 - Roughnums](wiki/TM019-Roughnums)
 
 [TM018 - Tuples](wiki/TM018-----Tuples)
