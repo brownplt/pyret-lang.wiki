@@ -56,17 +56,17 @@ Now set the environment variables for the app:
 
 ```
 heroku config:set \
-  GOOGLE‗CLIENT‗ID="" \
-  GOOGLE‗CLIENT‗SECRET="" \
-  GOOGLE‗API‗KEY="" \
-  BASE‗URL="https://rough-pyret.herokuapp.com" \
-  SESSION‗SECRET="not-so-secret" \
-  REDISCLOUD‗URL="" \
-  USE‗STANDALONE‗PYRET="true" \
-  PYRET‗RELEASE‗BASE="https://rough-pyret.herokuapp.com/js" \
-  CURRENT‗PYRET‗RELEASE="" \
+  GOOGLE_CLIENT_ID="" \
+  GOOGLE_CLIENT_SECRET="" \
+  GOOGLE_API_KEY="" \
+  BASE_URL="https://rough-pyret.herokuapp.com" \
+  SESSION_SECRET="not-so-secret" \
+  REDISCLOUD_URL="" \
+  USE_STANDALONE_PYRET="true" \
+  PYRET_RELEASE_BASE="https://rough-pyret.herokuapp.com/js" \
+  CURRENT_PYRET_RELEASE="" \
   PORT=5000 \
-  NODE‗ENV=development
+  NODE_ENV=development
 ````
 
 Now push your CPO branch into heroku:
