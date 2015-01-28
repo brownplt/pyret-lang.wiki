@@ -15,6 +15,10 @@ rather than the (default)
 2. a shell script `cpo-heroku` that automates most of what’s
 here.
 
+Note that the `brownplt/pyret-lang` `roughnum` branch should be
+up-to-date and stable. Remember to run `make new-bootstap` and to
+check in the resultant `build/phase0/pyret-js`.
+
 ## The process
 
 Ensure you’ve already installed the heroku toolbelt (available from
