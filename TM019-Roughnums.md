@@ -186,7 +186,7 @@ within-rel(0.1)(200, 210) is true
 This checks that 200 and 201 are within 0.1 (i.e., 10%) of each
 other. The fraction is calculated relative to the difference of
 the two arguments, so the relative error of 0.1 corresponds here
-to an absolute error of 0.1 * ave(200, 210) = 20.5.
+to an absolute error of 0.1 × ave(200, 210) = 20.5.
 
 Two other variants are `within-abs-now` and `within-rel-now`. These
 check that the arguments satisfy the approximation at least at
@@ -197,32 +197,51 @@ Since relative tolerance is more commonly used than absolute, the
 shorter names `within` and `within-now` are provided for
 `within-rel` and `within-rel-now` respectively.
 
+The `within` functions take arguments that are arbitrary
+structures, and do a component-wise comparison. If the arguments
+are known to be numbers, it may be more efficient to use
+`num-within-abs` and `num-within-rel` (aka `num-within`).
+
 ## Basic algebraic functions
 
-These are: addition (+), subtraction (−), negation (unary −),
-multiplication (*),  division
-(/), floor,  ceiling, round, abs.
+These are:  `+`, `-` (subtraction and negation), `*`, `/`, `num-abs`.
 
 The result is guaranteed to be a precise rational if the
 arguments are precise rationals. If at least one of the arguments
 is rough, the result is rough. Thus, a possible way to get the
-roughnum equivalent of a precise rational is to add it to ~0.
+roughnum equivalent of a precise rational is to add it to `~0`
+(but see `num-to-roughnum` below).
 
-Debatable: Should the result of floor, ceiling, round on a roughnum
-be a precise integer or a roughnum integer? Consider
-floor(~2.5e9), which is arguably easier to accept as ~2.5e9 rather than
-2.5e9.
+`num-floor`, `num-ceiling`, and `num-round` are three ways to get
+an integer from any number. (Floor gives the largest integer
+smaller than; ceiling gives the smallest integer larger than; and round
+gives the closest integer with a preference for an even result in
+case of a tie.)
+
+It was decided that these should return exact results even if the
+argument is rough. Rationale: the most frequent (only?) use for
+these operations when applied to a rough argument is to groom
+that value before feeding it to functions that accept only exact
+integers.
+
+(A proposed anti-rationale
+was that it doesn’t make sense that the floor of a rough number
+such as the population of a country to not also be rough.
+However, taking the floor on such a value is a strange thing to
+do anyway,
+so presumably the user knows what they’re doing.)
 
 ## Other algebraic functions and transcendental functions
 
-Functions such as sqrt, log, exp, expt, sin, cos, tan, asin,
-acos, atan often lead to irrational answers despite being
+Functions such as `num-sqrt`, `num-log`, `num-exp`, `num-expt`,
+`num-sin`, `num-cos`, `num-tan`, `num-asin`,
+`num-acos`, `num-atan` often lead to irrational answers despite being
 supplied rational arguments. For these, except for extremely
 special cases, the Pyret result will be a roughnum.
 
-Thus, sin(1) yields ~0.8414709848078965. sin(0) however
+Thus, `num-sin(1)` yields ~0.8414709848078965. `num-sin(0)` however
 yields the integer 0. A roughnum argument always produces a
-roughnum answer: sin(~0) gives ~0.
+roughnum answer: `num-sin(~0)` gives ~0.
 
 ## Type Predicates
 
@@ -256,14 +275,14 @@ These predicates (except for `num-is-fixnum`) are also provided as type annotati
 
 * `num-to-fixnum`: returns the closest equivalent JS number
 
-`num-to-integer` not provided, as trio of round/floor/ceiling
+N.B. `num-to-integer` not provided, as trio of round/floor/ceiling
 suffices.
 
 `num-to-rational` is aka `num-exact`.
 
 ## Code
 
-In the ‘pyret-lang’ branch named ‘roughnum’. Files changed
+In the `pyret-lang` branch named `roughnum`. Files changed
 include the library file from Danny Yoo,
 `lib/js-numbers/src/js-numbers.js`,
 with roughnum code added and all the floatpoint, complex and
