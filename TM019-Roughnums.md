@@ -174,7 +174,10 @@ within-abs(0.11)(2, 2.1) is true
 ````
 
 The 0.11 here is an absolute error: the predicate checks that 2
-and 2.1 are indeed within 0.11 of each other.
+and 2.1 are indeed within 0.11 of each other.  (The difference
+has to be less than or equal to the error tolerance.  Thus
+`within-abs(0.1)(2, 2.1)` is also true, whereas `within-abs(0.09)(2,
+2.1)` is false.)
 
 The variant `within-rel`
 takes a relative error:
@@ -183,7 +186,7 @@ takes a relative error:
 within-rel(0.1)(200, 210) is true
 ````
 
-This checks that 200 and 201 are within 0.1 (i.e., 10%) of each
+This checks that 200 and 210 are within 0.1 (i.e., 10%) of each
 other. The fraction is calculated relative to the difference of
 the two arguments, so the relative error of 0.1 corresponds here
 to an absolute error of 0.1 × ave(200, 210) = 20.5.
