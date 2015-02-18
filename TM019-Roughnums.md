@@ -275,7 +275,8 @@ These predicates (except for `num-is-fixnum`) are also provided as type annotati
 
 * `num-to-fixnum`: returns the closest equivalent JS number
 
-N.B. `num-to-integer` not provided, as trio of round/floor/ceiling
+N.B. `num-to-integer` not provided, as trio of
+{`num-round`, `num-floor`, `num-ceiling`}
 suffices.
 
 `num-to-rational` is aka `num-exact`.
