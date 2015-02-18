@@ -225,7 +225,7 @@ that value before feeding it to functions that accept only exact
 integers.
 
 (A proposed anti-rationale
-was that it doesn’t make sense that the floor of a rough number
+was that it doesn’t make sense for the floor of a rough number
 such as the population of a country to not also be rough.
 However, taking the floor on such a value is a strange thing to
 do anyway,
