@@ -289,4 +289,7 @@ include the library file from Danny Yoo,
 with roughnum code added and all the floatpoint, complex and
 inexactness code excised.
 
+The most current roughnum branch can be tried online at
+https://rough-pyret.herokuapp.com/editor.
+
 The test suites are `test-roughnum.arr` and `test-within.arr`.
