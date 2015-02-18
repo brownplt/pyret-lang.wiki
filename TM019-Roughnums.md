@@ -11,7 +11,7 @@ taking the sqrt of a negative number raises an exception.
 
 Precise rational numbers are the familiar integers and rational
 fractions. Integers are represented by sequences of digits with a
-possible - sign in front of them.
+possible − sign in front of them.
 
 ```
 1
@@ -38,14 +38,27 @@ notation, where m is an integer, and n is a positive integer.
 ````
 
 In addition, rational numbers may also be represented by decimal
-notation.
+notation:
 
 ```
 1.75
 -6.38
 ````
 
-Note that the m/n representation covers more cases, e.g., 1/5
+The decimal may also include an exponent of 10 (“scientific
+notation”):
+
+```
+6.022e23
+6.022e+23
+1.602e-19
+````
+
+The first two both represent 6.022×10²³, and the last represents
+1.602×10¯¹⁹.
+
+Note that the m/n representation covers more cases than the
+decimal, e.g., 1/5
 can be represented as .2 or 0.2, but 1/3 allows no
 decimal representation. Thus, a notation like 1.75 can be taken
 as a convenient abbreviation of a more general 7/4. This is the
@@ -54,8 +67,8 @@ even if the user is allowed to specify them with decimal
 notation.
 
 Sufficiently small precise integers directly translate to
-JavaScript numbers, which have a well-defined range, viz., from
--(2⁵³-1) to 2⁵³-1.  For integers outside this range, a “bignum”
+JavaScript numbers (or “fixnums”), which have a well-defined range, viz., from
+−(2⁵³−1) to 2⁵³−1.  For integers outside this range, a “bignum”
 implementation is used. However, this happens “under the hood”,
 and the user does not have to do any explicit housekeeping.
 Bignum calculations will, however, take longer: or, put another
@@ -63,14 +76,14 @@ way, smaller nums are optimized.
 
 ☠ At least some non-integral rationals could also potentially
 exploit being directly represented as JavaScript doubles, rather
-than as pairs of integers (possibly bignums). However, there are
-two caveats:
+than as pairs of integers (possibly bignums). But we don’t do
+this because of the following troubles:
 
-1. Even though JavaScript doubles have a large range
+1․ Even though JavaScript doubles have a large range
 (larger than JavaScript integers) — viz., they can have a max abs
 value of
-1.7976931348623157e+308 —, they also come with a certain
-“granularity” (= 5e-324), which implies that multiplication and
+1.7976931348623157×10³⁰⁸ —, they also come with a certain
+“granularity” (= 5×10¯³²⁴), which implies that multiplication and
 division even on non-edge cases can stumble. E.g.,
 
 ```
@@ -78,8 +91,8 @@ division even on non-edge cases can stumble. E.g.,
 ````
 does not quite return 2.
 
-2. Moreover, even if there were no such practical limitations,
-the double notation is not closed under division, e.g., 1 divided
+2․ Moreover, even if there were no such practical limitations,
+the JS-double notation is not closed under division, e.g., 1 divided
 by 3 forces one to retreat to the pair notation 1/3, if one
 wished to remain precise.
 
@@ -151,13 +164,13 @@ prerogative and risk.
 
 Numbers and objects containing numbers can do fuzzy number
 equality via a handful of `within` functions. As a representative
-example, `within(err)` produces a predicate that compares the
+example, `within-abs(err)` produces a predicate that compares the
 numbers in the corresponding positions inside its two arguments,
 and pronounces them equal within `err` if their difference is
 less than `err`.
 
 ```
-within(0.11)(2, 2.1) is true
+within-abs(0.11)(2, 2.1) is true
 ````
 
 The 0.11 here is an absolute error: the predicate checks that 2
@@ -175,14 +188,18 @@ other. The fraction is calculated relative to the difference of
 the two arguments, so the relative error of 0.1 corresponds here
 to an absolute error of 0.1 * ave(200, 210) = 20.5.
 
-Two other variants are `within-now` and `within-rel-now`. These
+Two other variants are `within-abs-now` and `within-rel-now`. These
 check that the arguments satisfy the approximation at least at
 the time of
 the call, and not necessarily in perpetuity.
 
+Since relative tolerance is more commonly used than absolute, the
+shorter names `within` and `within-now` are provided for
+`within-rel` and `within-rel-now` respectively.
+
 ## Basic algebraic functions
 
-These are: addition (+), subtraction (-), negation (unary -),
+These are: addition (+), subtraction (−), negation (unary −),
 multiplication (*),  division
 (/), floor,  ceiling, round, abs.
 
@@ -191,10 +208,10 @@ arguments are precise rationals. If at least one of the arguments
 is rough, the result is rough. Thus, a possible way to get the
 roughnum equivalent of a precise rational is to add it to ~0.
 
-Debatable: the result of floor, ceiling, round on a roughnum
-should be a precise integer? Probably not. (Consider
-floor(~2.5e9), which is easier to stomach as ~2.5e9 rather than
-2.5e9.)
+Debatable: Should the result of floor, ceiling, round on a roughnum
+be a precise integer or a roughnum integer? Consider
+floor(~2.5e9), which is arguably easier to accept as ~2.5e9 rather than
+2.5e9.
 
 ## Other algebraic functions and transcendental functions
 
@@ -205,48 +222,44 @@ special cases, the Pyret result will be a roughnum.
 
 Thus, sin(1) yields ~0.8414709848078965. sin(0) however
 yields the integer 0. A roughnum argument always produces a
-roughnum answer. sin(~0) gives ~0.
+roughnum answer: sin(~0) gives ~0.
 
 ## Type Predicates
 
-* isSchemeNumber: returns true for numbers, whether
-native JS nums or  “boxed” representations, including roughnums.
-Name is misleading and perhaps must be changed. These are not
-really analogues of Scheme numbers, as the tower and notions of
-exactness are gone.
+* `num-is-rational`: returns true for non-roughnums, viz.,
+integer (whether JS native num or bignum), non-integral rational.
 
-* isRational: returns true for non-roughnums, viz., native num,
-integer, rational.
+* `num-is-fixnum`: returns true for rationals that are represented
+as JS native numbers.  (This is a reliable test only for numbers
+that are integral.)
 
-* isReal: returns true for all numbers, including NaN and
-±Infinity.
+* `num-is-integer`: returns true for non-roughnums that are integral.
 
-* isExact: returns true for non-roughnums. (Same as isRational,
-which is a better name in this context.)
+* `num-is-roughnum`: returns true for roughnums only.
 
-* isExactInteger: returns true for (non-rough?) numbers that are integral.
+* `num-is-positive`, `num-is-negative`, `num-is-non-positive`,
+`num-is-non-negative`: work on
+all numbers (incl. roughnums) with the appropriate meaning.
 
-* isInteger: returns true for (non-rough?) numbers that are
-integral. Same as isExactInteger, and is a better name.
+These predicates (except for `num-is-fixnum`) are also provided as type annotations:
+`NumRational`, `NumInteger`, `Roughnum`, `NumPositive`,
+`NumNegative`,
+`NumNonPositive`, `NumNonNegative`.
 
-* isRoughnum: returns true for roughnums only.
-
-* isPositive, isNegative, isNonPositive, isNonNegative: works on
-all numbers (incl roughnums) with the appropriate meaning. All return false for
-NaN.
+(Should the annotation `Roughnum` be rather `NumRoughnum`?)
 
 ## Casting operations
 
-* toRational: removes roughness.
+* `num-to-rational`: removes roughness.
 
-* toRoughnum: adds it.
+* `num-to-roughnum`: adds it.
 
-* toExact: removes roughness. Same as toRational.
+* `num-to-fixnum`: returns the closest equivalent JS number
 
-* toFixnum: (Better name needed? toJSnumber?)  Returns the closest equivalent JS number.
+`num-to-integer` not provided, as trio of round/floor/ceiling
+suffices.
 
-(Is toInteger needed, or will the trio of round/floor/ceiling
-suffice?)
+`num-to-rational` is aka `num-exact`.
 
 ## Code
 
