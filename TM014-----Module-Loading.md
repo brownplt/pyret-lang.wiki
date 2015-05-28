@@ -20,14 +20,16 @@ should be able to use this to:
 
 ## Note on Promises
 
-All of the return types in this specification are explicitly labelled as
+~~All of the return types in this specification are explicitly labelled as
 `Promise<T>`.  This is to emphasize that all of these interfaces need to work
 _asynchronously_, because they are close to the JavaScript core of Pyret, and
-may be run in:
+may be run in:~~
 
-1.  A context where information about a module requires going out over the Web
-2.  A context where Pyret evaluation will be used in the browser thread being
-    shared with the UI, which needs to be interruptible.
+1.  ~~A context where information about a module requires going out over the Web~~
+2.  ~~A context where Pyret evaluation will be used in the browser thread being
+    shared with the UI, which needs to be interruptible.~~
+
+JavaScript implementations should use `safeCall` and `pauseStack` to work asynchronously.  Types are given in terms of the Pyret interface.
 
 ## Locators
 
@@ -36,21 +38,21 @@ interface to an abstract location that holds a Pyret module and can store a
 (serialized) compiled Pyret module.  It can be used to get metadata about the
 module, like its name, dependencies, and exports.
 
-The *identitiy* of a module is based on the URI that a locator specifies.  In
+The *identity* of a module is based on the URI that a locator specifies.  In
 the case of multiple aliases for the same module (e.g. symlinks on disk), the
 URI of the locator decides whether the underlying modules should both be
 instatiated or treated identically.
 
 ```
-  Locator :: {
+  LocatedModule :: {
 
     // Could either have needs-provide be implicitly stateful, and cache
     // the most recent map, or use explicit interface below
     needs-compile :: Map<Dependency, Provides> -> Promise<Bool>
 
     get-module :: -> Promise<PyretString>
-    get-dependencies :: -> Promise<Set<Dependency>>
-    get-provides :: -> Promise<Set<Provides>>
+    get-dependencies :: -> List<Dependency>
+    get-provides :: -> Provides
 
     // Need something like one of the following:
 
@@ -58,19 +60,13 @@ instatiated or treated identically.
     // this Locator is in.  The CC holds the current working directory
     update-compile-context :: CompileContext -> CompileContext
 
-    // e.g. From here, find the dependency, given what we know about the root
-    // of the project directory, which is stored in the CC
-    // Probably relies on a constructor on CompileContext, which may dispatch on information
-    // in the dependency and provided by the Locator's internal state to do so
-    find-module :: CompileContext x Dependency -> Location
-
-    uri :: -> Promise<URI>
-    name :: -> Promise<String>
+    uri :: -> URI
+    name :: -> String
 
     // Note that CompileResults can contain both errors and successful
     // compilations
-    set-compiled :: CompileResult -> Promise<Undef>
-    get-compiled :: -> Promise<Option<CompileResult>>
+    set-compiled :: CompileResult -> Undef
+    get-compiled :: -> Option<CompileResult>
 
     // tentative, more explicit interface than caching on needs-compile
     set-provides :: Map<Dependency, Provides> -> Promise<Undef>
@@ -114,7 +110,7 @@ import file("./path/to/module.arr") as M
 ```
 
 Dependencies don't contain the module's URI, and can always be generated just
-by looking at the source text of the program (no CompileContext required)
+by looking at the source text of the program (no CompileContext required).  Generating the URI may require more context (like the current working directory of the module loader), and requires input from `find` (see below).
 
 Note on the argument to `needs-compile`:   We need to handle this case with
 the Locator interface (B imports A, C imports A):
@@ -160,27 +156,26 @@ compiled or not), we also need a function that knows what locator to use for
 each import statement within a compilation job.  The CompileContext can hold
 things like the root directory of the project, or the credentials of a user
 logged in to Google Drive, and can be used along with the Dependency (which is
-derived from the import statement), to get an unambiguous Locator for a module.
-The function `find-module` can do this, and is the main entry point for
+derived from the import statement), to get an unambiguous LocatedModule.
+The function `find` can do this, and is the main entry point for
 externally configuring the compilation process.
 
 ```
-find-module :: CompileContext x Dependency -> Promise<Locator>
+find :: CompileContext x Dependency -> LocatedModule
 ```
 
-Depending on the ultimate interface for `update-compile-context` vs.
-`find-module` on Locators, this may or may not be necessary.
+Depending on the ultimate interface for updating the compile context, more than a `LocatedModule` may be returned -- it may be a `LocatedModule` and an updated `CompileContext`.
 
 
 ## Compiling
 
-To compile a single module, we pass in a Locator and a mapping from each
+To compile a single module, we pass in a LocatedModule and a mapping from each
 Dependency to a Provides.  The Provides in the map are trusted by the compiler,
 so no further compilation or checking is done for modules outside the one
 designated by the Locator.
 
 ```
-compile-module :: Locator, Map<Dependency, Provides> -> Promise<CompileResult>
+compile-module :: LocatedModule, Map<Dependency, Provides> -> CompileResult
 ```
 
 Further, `compile-module` assumes that the module designated by the `Locator`
@@ -200,8 +195,8 @@ dependents as necessary.  First, we compute the worklist of things that need to
 be compiled:
 
 ```
-ToCompile = { locator: Locator, provide-map :: Map<Dependency, Provides>, from :: List<Locator> }
-compile-worklist :: Locator, CompileContext -> Promise<List<ToCompile>>
+ToCompile = { located: LocatedModule, provide-map :: Map<Dependency, Provides>, from :: List<LocatedModule> }
+compile-worklist :: Locator, CompileContext -> List<ToCompile>
 ```
 
 This doesn't actually do any compilation.  It simply generates a list of
@@ -221,8 +216,8 @@ case it won't be able to get the new provides.)
 A second function actually does the compilation:
 
 ```
-Compiled = { locator: Locator, from :: List<Locator>, result :: CompileResult }
-compile-program :: List<ToCompile> -> Promise<List<Compiled>>
+Compiled = { located: LocatedModule, from :: List<LocatedModule>, result :: CompileResult }
+compile-program :: List<ToCompile> -> List<Compiled>
 ```
 
 `compile-program` maps over all the modules to (potentially) compile, and can
