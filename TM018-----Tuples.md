@@ -2,6 +2,8 @@
 
 Updated 5-28-2015 to use `(a;b)` syntax.
 
+The currently-proposed `t;0` syntax for access is ambiguous, need a better alternative.  We don't want to use `t.0` because that's too close to conflicting with likely syntax errors concerning number literals like `.5`, which need a special syntax error.
+
 ## Summary
 
 Tuples are useful for a whole bunch of things, and until now we've tried to see
