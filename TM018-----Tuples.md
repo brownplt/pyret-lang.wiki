@@ -241,6 +241,19 @@ fun zip(l1 :: List<a>, l2 :: List<b>) -> List<(a; b)>:
 end
 ```
 
+With some extensions to `cases`, we could write `zip` as:
+
+```
+fun zip(l1 :: List<a>, l2 :: List<b>) -> List<(a; b)>:
+  doc: "Assumes same length for lists"
+  cases((List<a>; List<b>)) (l1; l2):
+    | (empty; empty) => empty
+    | (link(f1, r1); link(f2, r2)) =>
+      link((f1; f2), zip(r1, r2))
+  end
+end
+```
+
 ```
 fun unzip(l :: List<(a; b)>) -> (List<a>; List<b>):
   cases(List<(a; b)>) l:
