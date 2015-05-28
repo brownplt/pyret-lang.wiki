@@ -1,6 +1,6 @@
 # Tuples
 
-Updated 5-27-2015 to use `(a;b)` syntax.
+Updated 5-28-2015 to use `(a;b)` syntax.
 
 ## Summary
 
