@@ -91,5 +91,5 @@ Example complex roughnums:
 N.B. In the exponent, the e can be E, and the imaginary-part
 marker i can also be I, j, or J.
 
-Complex numbers are currently being tested in the `newnum` branch
+Complex numbers are currently being tested in the `arrgand` branch
 of `pyret-lang`.
