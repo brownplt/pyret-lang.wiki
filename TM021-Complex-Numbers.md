@@ -12,13 +12,13 @@ be approximations.  Rational literals are specified as:
 <optional-sign> <unsigned-decimal> <exponent>
 
 <optional-sign> <unsigned-integer> <solidus> <unsigned-integer>
-```
+````
 
 Roughum literals:
 
 ```
 <tilde> <optional-sign> <unsigned-rational>
-```
+````
 
 except that the solidus notation is disallowed. Note that
 roughnums are limited to JS doubles, so the `<unsigned-rational>`
@@ -30,13 +30,13 @@ rectangular:
 
 ```
 <optional-sign> <unsigned-rational> <sign> <unsigned-rational> <i>
-```
+````
 
 Or polar:
 
 ```
 <optional-sign> <unsigned-rational> <at-sign> <optional-sign> <unsigned-rational>
-```
+````
 
 In both cases, the solidus notation is allowed.
 
@@ -58,7 +58,7 @@ Here are some example complex rationals:
 -12@-2.3
 12e4@-2.3e2
 1/2@4/5
-```
+````
 
 Complex roughnums prefix a tilde:
 
@@ -66,7 +66,7 @@ Complex roughnums prefix a tilde:
 <tilde> <optional-sign> <unsigned-rational> <sign> <unsigned-rational> <i>
 
 <tilde> <optional-sign> <unsigned-rational> <at-sign> <unsigned-rational>
-```
+````
 
 Here the solidus notation is not allowed. Again, the
 `<unsigned-rational>` is limited to what is possible with a JS
@@ -86,10 +86,18 @@ Example complex roughnums:
 ~-12@2
 ~-12@-2.3
 ~12e4@-2.3e2
-```
+````
 
 N.B. In the exponent, the e can be E, and the imaginary-part
 marker i can also be I, j, or J.
 
-Complex numbers are currently being tested in the `arrgand` branch
-of `pyret-lang`.
+N.B.2. Internally, Pyret stores complex numbers (of both
+varieties) in rectangular format, even if the literal is in polar
+notation.  Furthermore, a polar complex-rational literal is
+converted to a rectangular complex-rational (rather than a
+complex-roughnum), even though the translation from polar to
+rectangular doesn’t really preserve rationality. This is is in
+keeping with Scheme (tradition?).
+
+Complex numbers are currently being tested in the `arrgand`
+branch of `pyret-lang`.
