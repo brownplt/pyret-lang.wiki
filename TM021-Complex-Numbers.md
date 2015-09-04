@@ -99,5 +99,24 @@ complex-roughnum), even though the translation from polar to
 rectangular doesn’t really preserve rationality. This is is in
 keeping with Scheme (tradition?).
 
-Complex numbers are currently being tested in the `arrgand`
-branch of `pyret-lang`.
+## New complex-specific functions
+
+In addition to expanding the behavior of existing functions to
+tackle complex numbers as both domain and range,
+the following new functions are introduced:
+
+```
+num-realpart
+num-imagpart
+num-conjugate
+num-magnitude
+num-angle
+num-is-complexrational
+num-is-complexroughnum
+num-to-complexrational
+num-to-complexroughnum
+```
+
+Complex numbers are currently being tested in the `horizon`
+branch of `github.com/ds26gte/pyret-lang` and
+`github.com/ds26gte/code.pyret.org`.
