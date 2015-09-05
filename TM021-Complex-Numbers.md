@@ -96,7 +96,7 @@ varieties) in rectangular format, even if the literal is in polar
 notation.  Furthermore, a polar complex-rational literal is
 converted to a rectangular complex-rational (rather than a
 complex-roughnum), even though the translation from polar to
-rectangular doesn’t really preserve rationality. This is is in
+rectangular doesn’t really preserve rationality. This is in
 keeping with Scheme (tradition?).
 
 ## New complex-specific functions
@@ -105,18 +105,41 @@ In addition to expanding the behavior of existing functions to
 tackle complex numbers as both domain and range,
 the following new functions are introduced:
 
-```
-num-realpart
-num-imagpart
-num-conjugate
-num-magnitude
-num-angle
-num-is-complexrational
-num-is-complexroughnum
-num-to-complexrational
-num-to-complexroughnum
-```
+### Complex-destructuring operations
 
-Complex numbers are currently being tested in the `horizon`
-branch of `github.com/ds26gte/pyret-lang` and
-`github.com/ds26gte/code.pyret.org`.
+* `num-realpart`: returns the real part of a complex number.
+
+* `num-imagpart`: returns the imaginary part of a complex number.
+
+* `num-conjugate`: returns the conjugate  of a complex number.
+
+* `num-magnitude`: returns the magnitude of a complex number.
+
+* `num-angle`: returns the angle of a complex number.
+
+### Type Predicates
+
+* `num-is-complexrational`: returns true for numbers that are
+exact (whether real or complex), i.e.,
+true for integers (whether
+JSnative or bignum), nonintegral rationals, nonreal complex
+numbers with rational parts.
+
+* `num-is-complexroughnum`: returns true for numbers that are
+inexact (whether real or complex).
+
+###  Casting operations
+
+* `num-to-complexrational`: removes inexactness.
+
+* `num-to-complexroughnum`: removes exactness.
+
+## Code
+
+Available in `github.com/ds26gte/pyret-lang#horizon` and
+`github.com/ds26gte/code.pyret.org#horizon`.
+
+It can be tried online at
+at `cpyret.herokuapp.com`.
+
+Test suite: `test-complex.arr`.
