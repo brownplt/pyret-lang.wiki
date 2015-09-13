@@ -142,7 +142,8 @@ https://github.com/ds26gte/code.pyret.org/tree/horizon.
 It can be tried online at
 at https://cpyret.herokuapp.com/editor.
 
-Test suite: `test-complex.arr`.
+Test suite:
+https://github.com/ds26gte/pyret-lang/tree/horizon/tests/pyret/tests/test-complex.arr.
 
 ### 2.1. Spyret
 
