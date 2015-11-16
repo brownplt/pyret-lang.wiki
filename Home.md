@@ -29,7 +29,7 @@ Pyret](wiki/TM021-Complex-Numbers)
 
 ✓ [TM009 - If](https://github.com/brownplt/pyret-lang/wiki/TM009---if)
 
-✗ [TM008 - do and ret for statement separators](wiki/TM008----the-”do”-and-”ret”-statement-separators)
+✗ [TM008 - do and ret for statement separators](wiki/TM008----the-"do"-and-"ret"-statement-separators)
 
 ✓ [TM007 - Fulfills block and Pyret test mode](wiki/TM007---Fulfills-block-and-Pyret-test-mode)
 
@@ -41,6 +41,6 @@ Pyret](wiki/TM021-Complex-Numbers)
 
 ✓ [TM003 - Prefer words over symbols in syntax, and change lambda syntax](wiki/TM003---Prefer-words-over-symbols-in-syntax,-and-change-lambda-syntax)
 
-✓ [TM002 - ‘for’ syntactic construct for iteration](wiki/TM002-—’for’-syntactic-construct-for-iteration)
+✓ [TM002 - ‘for’ syntactic construct for iteration](wiki/TM002---'for'-syntactic-construct-for-iteration)
 
 [TM001 Syntax and semantics for structural mutation of objects](wiki/TM001---Syntax-and-semantics-for-structural-mutation-of-objects)
