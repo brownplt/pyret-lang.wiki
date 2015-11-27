@@ -78,8 +78,8 @@ cases to start, but it can be added later.  So if you have a list of pairs,
 you'd write:
 
 ```
-fun unzip(l :: List<(a; b)>) -> (List<a>; List<b>):
-  cases(List<(a; b)>) l:
+fun unzip<A, B>(l :: List<(A; B)>) -> (List<A>; List<B>):
+  cases(List<(A; B)>) l:
     | empty => (empty; empty)
     | link(f, r) =>
       (v1; v2) = f
@@ -231,9 +231,9 @@ syntactic choices.
 ### zip/unzip
 
 ```
-fun zip(l1 :: List<a>, l2 :: List<b>) -> List<(a; b)>:
+fun zip<A, B>(l1 :: List<A>, l2 :: List<B>) -> List<(A; B)>:
   doc: "Assumes same length for lists"
-  cases(List<a>) l1:
+  cases(List<A>) l1:
     | empty => empty
     | link(f1, r1) =>
       link((f1; l2.first), zip(r1, l2.rest))
@@ -244,9 +244,9 @@ end
 With some extensions to `cases`, we could write `zip` as:
 
 ```
-fun zip(l1 :: List<a>, l2 :: List<b>) -> List<(a; b)>:
+fun zip<A, B>(l1 :: List<A>, l2 :: List<B>) -> List<(A; B)>:
   doc: "Assumes same length for lists"
-  cases((List<a>; List<b>)) (l1; l2):
+  cases((List<A>; List<B>)) (l1; l2):
     | (empty; empty) => empty
     | (link(f1, r1); link(f2, r2)) =>
       link((f1; f2), zip(r1, r2))
@@ -255,8 +255,8 @@ end
 ```
 
 ```
-fun unzip(l :: List<(a; b)>) -> (List<a>; List<b>):
-  cases(List<(a; b)>) l:
+fun unzip<A, B>(l :: List<(A; B)>) -> (List<A>; List<B>):
+  cases(List<(A; B)>) l:
     | empty => (empty; empty)
     | link(f, r) =>
       (v1; v2) = f
