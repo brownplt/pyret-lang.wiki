@@ -2,7 +2,7 @@
 
 Treasure Maps are design documents for (potential) Pyret features.
 
-[TM022 - Spyret ToDo](wiki/Spyret-ToDo)
+[TM022 - Spyret ToDo](wiki/TM022-Spyret-ToDo)
 
 [TM021 - Proposed complex-number literal syntax for
 Pyret](wiki/TM021-Complex-Numbers)
