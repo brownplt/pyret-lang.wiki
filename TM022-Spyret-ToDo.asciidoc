@@ -31,6 +31,8 @@
 ** Persuade internal users to supply more bullets before public
    deploy.
 
+** Fix `and`, `or`. Provide `true`, `false` as aliases of `#t`, `#f`
+
 - Ensure that all 121 standard WeScheme parsing errors create
    comparable error diagnostics in Spyret.
 
