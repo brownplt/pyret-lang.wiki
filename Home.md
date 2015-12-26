@@ -2,10 +2,10 @@
 
 Treasure Maps are design documents for (potential) Pyret features.
 
+[TM023 - CPO Spyret](wiki/TM023-CPO-Spyret)
+
 [TM021 - Proposed complex-number literal syntax for
 Pyret](wiki/TM021-Complex-Numbers)
-
-[TM020 - CPO with Roughnums](wiki/TM020-CPO-roughnums)
 
 [TM019 - Roughnums](wiki/TM019-Roughnums)
 
