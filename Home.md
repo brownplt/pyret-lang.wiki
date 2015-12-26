@@ -15,7 +15,7 @@ Pyret](wiki/TM021-Complex-Numbers)
 
 [TM016 - Comparing Inexact Numbers](wiki/TM016---Testing-Inexact-Numbers)
 
-[TM015 - String dictionaries](wiki/TM015---String-Dictionaries)
+[TM015 - String dictionaries](wiki/TM015-String-Dictionaries)
 
 [TM014 - Module Loading](https://github.com/brownplt/pyret-lang/wiki/TM014-----Module-Loading)
 
