@@ -122,14 +122,14 @@ inexact (whether real or complex).
 
 == Code
 
-Available at https://github.com/ds26gte/pyret-lang/tree/horizon and
-https://github.com/ds26gte/code.pyret.org/tree/horizon.
+Available at https://github.com/ds26gte/pyret-lang/tree/dual-lang and
+https://github.com/ds26gte/code.pyret.org/tree/cpyret.
 
 It can be tried online at
 at http://cpyret.herokuapp.com/editor.
 
 Test suite:
-https://github.com/ds26gte/pyret-lang/tree/horizon/tests/pyret/tests/test-complex.arr.
+https://github.com/ds26gte/pyret-lang/tree/dual-lang/tests/pyret/tests/test-complex.arr.
 
 === Spyret
 
