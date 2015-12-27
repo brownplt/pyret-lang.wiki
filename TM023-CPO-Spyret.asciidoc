@@ -23,9 +23,16 @@ Both of them talk to the `dual-lang` branch of
 dialect-diagnostic: it should, without modification, be capable
 of supporting both regular Pyret and Scheme versions of CPO.)
 
-Note that the `ds26gte/pyret-lang`’s `dual-lang` branch should be
+NOTE: The `ds26gte/pyret-lang`’s `dual-lang` branch should be
 up-to-date and stable. Remember to run `make new-bootstap` and to
 push the resultant `build/phase0/pyret-js`.
+
+NOTE: Why `dual-lang` rather than `horizon`? The
+`pyret-lang#dual-lang` branch contains features that can
+recognize the language of the CPO repl — i.e., regular Pyret or
+Scheme — and behave accordingly. It also implements complex
+numbers that are needed by Scheme and could also be used by
+Pyret.
 
 == The process
 
