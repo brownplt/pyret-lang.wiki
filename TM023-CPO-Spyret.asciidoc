@@ -7,8 +7,8 @@ I’ve added branches `spyret` and `cpyret` to
 process easy.  The changes from the `master` branch consist in:
 
 1. the `package.json` file, which changes the `dependencies ->
-   pyret-lang` field to point to `ds26gte/pyret-lang`’s `spyret`
-   rather than the (default) `master` branch.
+   pyret-lang` field to point to `ds26gte/pyret-lang`’s
+   `dual-lang` rather than the (default) `master` branch.
 
 2. a shell script `cpo-heroku` that automates most of what’s
    here.
@@ -18,11 +18,12 @@ numbers (both gaussian and rough).
 
 `spyret` gives a (We)Scheme repl.
 
-Both of them talk to the `spyret` branch of `ds26gte/pyret-lang`.
-(`pyret-lang` is always dialect-diagnostic: it can support both
-regular Pyret and Scheme versions of CPO.)
+Both of them talk to the `dual-lang` branch of
+`ds26gte/pyret-lang`. (`pyret-lang` is meant to be
+dialect-diagnostic: it should, without modification, be capable
+of supporting both regular Pyret and Scheme versions of CPO.)
 
-Note that the `ds26gte/pyret-lang`’s `spyret` branch should be
+Note that the `ds26gte/pyret-lang`’s `dual-lang` branch should be
 up-to-date and stable. Remember to run `make new-bootstap` and to
 push the resultant `build/phase0/pyret-js`.
 
@@ -39,13 +40,13 @@ Get the spyret version of CPO as follows:
 
   git clone https://github.com/ds26gte/code.pyret.org
   cd code.pyret.org
-  git checkout horizon
+  git checkout spyret
 
 Heroku apps are named globally; so you’ll have to choose a
 distinctive name for your app. In the following, I’ll use
 `spyret`: Substitute it with whatever name you are able to
 use. (It’s a lucky coincidence that `spyret` also happens to be
-the name of the CPO branch. You’re usually not so lucky.)
+the name of our CPO branch. You’re usually not so lucky.)
 
 If you’ve already created `spyret` and wish to re-create it
 from scratch, run
