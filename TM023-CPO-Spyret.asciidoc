@@ -2,18 +2,27 @@
 
 == The relevant branches
 
-I’ve added branches `spyret` and `horizon` to
+I’ve added branches `spyret` and `cpyret` to
 `github.com/ds26gte/code.pyret.org` (aka CPO) that should make this
 process easy.  The changes from the `master` branch consist in:
 
 1. the `package.json` file, which changes the `dependencies ->
-   pyret-lang` field to point to `ds26gte/pyret-lang`’s `horizon`
+   pyret-lang` field to point to `ds26gte/pyret-lang`’s `spyret`
    rather than the (default) `master` branch.
 
 2. a shell script `cpo-heroku` that automates most of what’s
    here.
 
-Note that the `ds26gte/pyret-lang` `horizon` branch should be
+`cpyret` gives a repl that’s regular Pyret enhanced with complex
+numbers (both gaussian and rough).
+
+`spyret` gives a (We)Scheme repl.
+
+Both of them talk to the `spyret` branch of `ds26gte/pyret-lang`.
+(`pyret-lang` is always dialect-diagnostic: it can support both
+regular Pyret and Scheme versions of CPO.)
+
+Note that the `ds26gte/pyret-lang`’s `spyret` branch should be
 up-to-date and stable. Remember to run `make new-bootstap` and to
 push the resultant `build/phase0/pyret-js`.
 
@@ -94,8 +103,8 @@ already taken.
 
 == Pyret with complex roughnums
 
-To try this, switch to the `horizon` branch, and then call
+To try this, switch to the `cpyret` branch, and then call
 `cpo-heroku` with a suitable Heroku app name (e.g., `cpyret`):
 
-  git checkout horizon
+  git checkout cpyret
   cpo-heroku cpyret
