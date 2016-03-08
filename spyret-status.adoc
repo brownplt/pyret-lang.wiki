@@ -1,0 +1,108 @@
+= Spyret ToDo
+
+- Parsing of Spyret into Pyret AST should be bulletproof. Some bullets are:
+
+** Ensure autoloaded modules (viz., `world`) function correctly.
+   ✓ (this work only if run is called first in the interactions
+   window. OK?)
+
+** Primitives e.g., substring ✓, explode ✓, check-expect (EXAMPLE),
+   check-within, procedure?, void
+
+** + - * / variadic. ✓
+
+** How to deal with error links that point to multiple locations?
+   (Currently just pointing to first)
+
+** Symbols are currently treated as strings. Since neither WeScheme nor Pyret is a _symbol_ language in a Lisp sense, this may be OK, but make sure that it doesn’t cause surprise. (symbols kicked out ✓)
+
+** Ensure graphics objects get rendered as expected (viz., triangles should be triangles, &c). ✓ (?)
+
+** Persuade internal users to supply more bullets before public deploy.
+
+- Make web face of Spyret as close to WeScheme as possible.
+
+- Have online documentation (or modify current WeScheme documentation) to cover cases where Spyret usage is necessarily variant from WeScheme. (Minimize such variant usage.)
+
+- Ensure that all 121 standard WeScheme parsing errors create comparable error diagnostics in Spyret.
+
+- Ensure, as much as possible, comparable look-and-feel for Spyret parse errors _and_ Pyret runtime errors.
+
+- Create collection of correct (terminating) programs as test and regression suite.
+
+- Parsing bugfixes done:
+
+** define-struct should not trigger illegal block use error. ✓
+
+** Pyret AST should not have circular structs. (Since ASTs are passed from code.pyret.org via JSON, and JSON won’t tolerate circular structs, this causes catastrophic failure.) ✓
+
+** Cascaded quotes and backquotes should translate correctly. Don’t rely on vararg `append`. ✓
+
+** Decide whether `empty` is allowed (it would be a synonym for `(list)`). ✓
+
+** Ensure that incorrect programs don’t get translated to correct Pyret ASTs, e.g., WeScheme does not overload `+` whereas Pyret does. ✓
+
+== Update 2016-03-04
+
+- Cleaned up throwError/spyret-parse-error.
+
+- Checking errmsg consistency against examples in
+  wescheme2012/testing.
+
+- Checking against “Basic operations” tab in WeScheme online doc
+  (but this is not comprehensive! Misses assq/assv/assoc, e.g.).
+
+- Added mixed fractions. (E.g., 1_1/2 == 3/2, −1_1/2 == −3/2.
+  Syntax 1+1/2 rejected because -1+1/2 looks like -.5, not -1.5.)
+
+- and/or translations and error diag fixed.
+
+- cond’s else fixed.
+
+- cond parse errors weren’t being displayed — fixed.
+
+- Added substring, which can take 2 or 3 args, just as in WeScheme.
+
+- +, -, *, / are variadic, just as in WeScheme. + and * take >=0
+  args. - and / take >=1. (Well, WeScheme  requires only that /
+  have >=2 args, but we’ll follow Scheme and Lisp practice and
+  allow (/ n), which returns the reciprocal of n.)
+
+- Added explode, procedure?, void, check-expect (aka EXAMPLE),
+  check-within, build-list, negative?, positive?, zero?
+
+- Added char<=? char<? char=? char>? char>=? char-ci<=? char-ci<?
+  char-ci=? char-ci>? char-ci>=? char-downcase char-upcase char?
+  char->integer integer->char (but note chars are single-element
+  strings!).
+
+- Added symbol=? symbol? (but symbols are strings!).
+
+- Added memq and memv (but they are synonyms for member, which is
+  OK).
+
+- Read #\<charname> correctly, albeit as 1-char string.
+
+- Added equal-roughly = within(0.001). Added is-roughly which is
+  macro for is%(equal-roughly). But is 0.001 too small? (This is
+  not too relevant for Spyret.)
+
+- Errmsg when comparing roughnums for equality: clean up spacing.
+
+== Update 2016-03-11 (continuing)
+
+- equal-always: increase baked relative tolerance from 0.001 to 0.01.
+
+- Added assq assv assoc (but they are all the same, which is OK
+  in a lang where equal strings are eq).
+
+- Added =~ as alias for check-within.
+
+- The following are all now variadic (just as WeScheme wants):
+
+    <= < = > =>
+    string<=? string<? string=? string>? string>=?
+    string-ci<=? string-ci<? string-ci=? string-ci>? string-ci>=?
+
+- Disable #\char syntax. Tell user to use one-character strings
+  instead.
