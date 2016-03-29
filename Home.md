@@ -2,6 +2,8 @@
 
 Treasure Maps are design documents for (potential) Pyret features.
 
+[TM024 - Array Optimization](wiki/TM024-Array-Optimization)
+
 [TM023 - CPO Spyret](wiki/TM023-CPO-Spyret)
 
 [TM021 - Proposed complex-number literal syntax for
