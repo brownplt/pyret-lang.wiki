@@ -51,7 +51,7 @@ try {
 
 switch($step) {
 case 0:
-    anf_array = []
+    anf_array = new Array(1000)
 case 1:
     anf_array[0] = ...
 case 2:
