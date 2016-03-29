@@ -1,4 +1,4 @@
-= Setting up Heroku instances of CPO with Spyret and Pyret-with-complex-rougnums
+= Setting up Heroku instances of CPO with Spyret and Pyret-with-complex-roughnums
 
 == The relevant branches
 
@@ -24,7 +24,7 @@ dialect-diagnostic: it should, without modification, be capable
 of supporting both regular Pyret and Scheme versions of CPO.)
 
 NOTE: The `ds26gte/pyret-lang`’s `dual-lang` branch should be
-up-to-date and stable. Remember to run `make new-bootstap` and to
+up-to-date and stable. Remember to run `make new-bootstrap` and to
 push the resultant `build/phase0/pyret-js`.
 
 NOTE: Why `dual-lang` rather than `horizon`? The
@@ -104,7 +104,7 @@ for the app. E.g.,
 
   cpo-heroku spyret
 
-does what I’ve desribed above, up to the scaling. It also takes
+does what I’ve described above, up to the scaling. It also takes
 care to erase any previous apps of the same name, provided they
 belong to you. You’ll still have to pick a usable name that isn’t
 already taken.
