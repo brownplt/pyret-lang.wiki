@@ -109,4 +109,4 @@ fun f(x): x end
 [list: f(1), f(2), ..., f(3000)]
 ```
 
-take 5 minutes to compile. Worse, it eventually crashes. The proposal should solve the problem and drastically boost the compiling time.
+take 5 minutes to compile and then crash afterwards. The proposal should solve the problem and drastically boost the  running time.
