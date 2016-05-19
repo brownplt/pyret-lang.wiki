@@ -9,6 +9,7 @@ Updated 5-28-2015 to use `(a;b)` syntax.
 ## Open Questions
 
 Require spaces after semi-colons?
+Change tuple access to not need a dot?
 
 ## Summary
 
