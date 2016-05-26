@@ -2,6 +2,8 @@
 
 Treasure Maps are design documents for (potential) Pyret features.
 
+[TM027 - Tables](wiki/TM027---Tables)
+
 [TM026 - block-shorthand](wiki/TM026-----block-shorthand)
 
 [TM025 - Array Optimization](wiki/TM025---Array-Optimization)
