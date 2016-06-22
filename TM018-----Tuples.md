@@ -1,5 +1,7 @@
 # Tuples
 
+Updated 6-21-2016 to use `{a;b}` syntax
+
 Updated 11-29-2015 to use `{a,b}` syntax.
 
 Updated 5-28-2015 to use `(a;b)` syntax.
@@ -39,7 +41,7 @@ The type syntax for tuples uses the same notation:
 Destructuring can be done by assignment:
 
     check:
-      {a, b, c} = {1, 2, 3}
+      {a; b; c} = {1; 2; 3}
       a is 1
       b is 2
       c is 3
@@ -48,7 +50,7 @@ Destructuring can be done by assignment:
 Or by explicit access:
 
     check:
-      tup = {"a", "b", "c"}
+      tup = {"a"; "b"; "c"}
       tup{0} is "a"
       tup{1} is "b"
       tup{2} is "c"
@@ -62,7 +64,7 @@ That's about it; lots more discussion is below.
 
 This would allow us to change the string-dict constructor to:
 
-    sd = [string-dict: {"a", 5}, {"b", 6}]
+    sd = [string-dict: {"a"; 5}; {"b"; 6}]
 
 
 If we want special-er key-value syntax in constructors, it could desugar to
@@ -72,7 +74,7 @@ tuples, which is still easy to type-check.  So
 
 Could desugar to:
 
-    [string-dict: {"a", 5}, {"b"; 6}]
+    [string-dict: {"a"; 5}; {"b"; 6}]
 
 
 
@@ -80,23 +82,23 @@ Could desugar to:
 
 Destructuring assignment is special syntax just for tuples:
 
-    {a, b, c} = {1, 2, 3}
+    {a; b; c} = {1; 2; 3}
 
 A nice thing about this is that it doesn't require any special integration with
 cases to start, but it can be added later.  So if you have a list of pairs,
 you'd write:
 
 ```
-fun unzip<A, B>(l :: List<{A, B}>) -> {List<A>, List<B>}:
+fun unzip<A; B>(l :: List<{A; B}>) -> {List<A>; List<B>}:
   cases(List<(A; B)>) l:
-    | empty => {empty, empty}
+    | empty => {empty; empty}
     | link(f, r) =>
-      {v1, v2} = f
-      {rest1, rest2} = unzip(r)
-      {link(v1, rest1), link(v2, rest2)}
+      {v1; v2} = f
+      {rest1; rest2} = unzip(r)
+      {link(v1, rest1); link(v2, rest2)}
   end
 where:
-  unzip([list: {1, 2}, {3, 4}]) is {[list: 1, 3], [list: 2, 4]}
+  unzip([list: {1; 2}, {3; 4}]) is {[list: 1; 3], [list: 2; 4]}
 end
 ```
 
@@ -112,18 +114,18 @@ For arbitrary element access, we could also add special syntax that requires a
 number:
 
     check:
-      tup = {1, 2, 3}
-      tup{0} is 1
-      tup{1} is 2
-      tup{2} is 3
-      tup{3} raises "Tried to get element 3 of {1, 2, 3}"
+      tup = {1; 2; 3}
+      tup.{0} is 1
+      tup.{1} is 2
+      tup.{2} is 3
+      tup.{3} raises "Tried to get element 3 of {1; 2; 3}"
     end
 
 It's a little ugly, but not terrible.  Chaining could get odd:
 
     check:
-      tup = {{"skip", {"skip", "skip", {"skip", "skip", "skip", "this one!"}}}}
-      tup{0}{1}{2}{3} is "this one!"
+      tup = {{"skip"; {"skip"; "skip"; {"skip"; "skip"; "skip"; "this one!"}}}}
+      tup.{0}.{1}.{2}.{3} is "this one!"
     end
 
 
@@ -132,14 +134,14 @@ I think we do want (whether we expose concrete syntax for it or not), a
 binding form that does this, so we can express tuple deconstruction as a
 desugaring rather than as its own operation.  That is,
 
-    {a, b, c} = {x, y, z}
+    {a; b; c} = {x; y; z}
 
 means...
 
-    t = {x, y, z}
-    a = t{0}
-    b = t{1}
-    c = t{2}
+    t = {x; y; z}
+    a = t.{0}
+    b = t.{1}
+    c = t.{2}
 
 This avoids tying up the semantics of tuple access with binding forms.
 
@@ -151,10 +153,10 @@ tuples containing the same values as non-identical.
 
 ```
 check:
-  {1, 2, 3} is {1, 2, 3}
-  {1, 2, 3} is%(equal-now) {1, 2, 3}
-  {1, 2, 3} is-not%(identical) {1, 2, 3}
-  t = {1, 2, 3}
+  {1; 2; 3} is {1; 2; 3}
+  {1; 2; 3} is%(equal-now) {1; 2; 3}
+  {1; 2; 3} is-not%(identical) {1; 2; 3}
+  t = {1; 2; 3}
   t is%(identical) t
 end
 ```
@@ -165,7 +167,7 @@ end
 One point of this proposal is to add enough syntax to make type-checking tuples
 as easy as possible:
 
-    {e1, e2, ...} :: {t1, t2, ...}
+    {e1; e2; ...} :: {t1; t2; ...}
 
 Single-element access is easy to type-check by projecting out the correct index
 of the tuple type (and checking for overflow).  By the desugaring above,
@@ -174,7 +176,7 @@ checking destructuring assignment is also simple.
 One thing we could do to aid inference is allow annotations in tuple
 destructuring:
 
-    {a :: Number, b :: String, c :: (Number -> Number)} = {x, y, z}
+    {a :: Number; b :: String; c :: (Number -> Number)} = {x; y; z}
 
 This is similar to how we allow annotations in cases and for bindings.
 
@@ -240,12 +242,12 @@ syntactic choices.
 ### zip/unzip
 
 ```
-fun zip<A, B>(l1 :: List<A>, l2 :: List<B>) -> List<{A, B}>:
+fun zip<A; B>(l1 :: List<A>, l2 :: List<B>) -> List<{A; B}>:
   doc: "Assumes same length for lists"
   cases(List<A>) l1:
     | empty => empty
     | link(f1, r1) =>
-      link({f1, l2.first}, zip(r1, l2.rest))
+      link({f1; l2.first}, zip(r1, l2.rest))
   end
 end
 ```
@@ -253,27 +255,27 @@ end
 With some extensions to `cases`, we could write `zip` as:
 
 ```
-fun zip<A, B>(l1 :: List<A>, l2 :: List<B>) -> List<{A, B}>:
+fun zip<A, B>(l1 :: List<A>, l2 :: List<B>) -> List<{A; B}>:
   doc: "Assumes same length for lists"
   cases({List<A>, List<B>}) (l1; l2):
-    | {empty, empty} => empty
-    | {link(f1, r1), link(f2, r2)} =>
-      link({f1, f2}, zip(r1, r2))
+    | {empty; empty} => empty
+    | {link(f1, r1); link(f2, r2)} =>
+      link({f1; f2}, zip(r1, r2))
   end
 end
 ```
 
 ```
-fun unzip<A, B>(l :: List<(A; B)>) -> {List<A>, List<B>}:
+fun unzip<A, B>(l :: List<{A; B}>) -> {List<A>; List<B>}:
   cases(List<(A; B)>) l:
     | empty => {empty, empty}
     | link(f, r) =>
-      {v1, v2} = f
-      {rest1, rest2} = unzip(r)
-      {link(v1, rest1), link(v2, rest2)}
+      {v1; v2} = f
+      {rest1; rest2} = unzip(r)
+      {link(v1, rest1); link(v2, rest2)}
   end
 where:
-  unzip([list: {1, 2}, {3, 4}]) is {[list: 1, 3], [list: 2, 4]}
+  unzip([list: {1; 2}, {3; 4}]) is {[list: 1, 3]; [list: 2, 4]}
 end
 ```
 
@@ -283,11 +285,11 @@ end
 import string-dict as SD
 
 users = [SD.string-dict
-          {"joe.politz@gmail.com", make-user()},
-          {"shriram@gmail.com", make-user()}]
+          {"joe.politz@gmail.com"; make-user()};
+          {"shriram@gmail.com"; make-user()}]
 
 for each(u from users.items()):
-  {email, user-obj} = u
+  {email; user-obj} = u
   when user-obj.is-new-account():
     send-welcome-email(email)
   end
@@ -300,11 +302,11 @@ This kind of pattern comes up all the time both in our compiler and in CS173
 assignments.
 
 ```
-fun eval-with-stores(exprs :: List<Expr>, store :: Store) -> {List<Val>, Store}:
+fun eval-with-stores(exprs :: List<Expr>, store :: Store) -> {List<Val>; Store}:
   for fold(acc from {empty, store}, expr from exprs):
-    {vals, current-store} = acc
-    {val, new-store} = eval(expr, current-store)
-    {link(val, vals), new-store}
+    {vals; current-store} = acc
+    {val; new-store} = eval(expr, current-store)
+    {link(val, vals); new-store}
   end
 end
 ```
@@ -331,4 +333,5 @@ concise, or writing out long names like `"value"` and `"store"` to be more
 descriptive.  Also note that it would be weird to name the values field in the
 return of `eval-with-stores` just `"v"` rather than `"vs"`, since it needs to
 be descriptive.  With pairs it's more natural to be anonymous.
+
 
