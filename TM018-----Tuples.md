@@ -64,7 +64,7 @@ That's about it; lots more discussion is below.
 
 This would allow us to change the string-dict constructor to:
 
-    sd = [string-dict: {"a"; 5}; {"b"; 6}]
+    sd = [string-dict: {"a"; 5}, {"b"; 6}]
 
 
 If we want special-er key-value syntax in constructors, it could desugar to
@@ -74,7 +74,7 @@ tuples, which is still easy to type-check.  So
 
 Could desugar to:
 
-    [string-dict: {"a"; 5}; {"b"; 6}]
+    [string-dict: {"a"; 5}, {"b"; 6}]
 
 
 
