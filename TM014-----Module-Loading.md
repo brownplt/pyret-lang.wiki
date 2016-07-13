@@ -1,284 +1,52 @@
-*This is an incomplete draft*
+Module System Goals
+===================
 
-Module Compilation and Loading
-==============================
+## Module Locating Control
 
-This is a specification of the internal interfaces used for module loading.  We
-should be able to use this to:
+Instead of being beholden to requirejs's rules for locating modules, which is based on requirejs-specific rules about the filesystem and relative URLs, we can write custom Pyret/JS code to handle different kinds of imports.  This isa ctually how my-gdrive and shared-gdrive have worked for a while—the module design was about halfway committed as of last summer—but now everything is built on this infrastructure (including bootstrapping the compiler, building CPO, etc).
 
-- Plan and implement different kinds of module loading (e.g. shared-gdrive,
-  my-gdrive, files, builtins, future things like import-from-url), and keep
-  semantics consistent
-- Write user-facing docs to help folks understand in what order modules will
-  load and run
-- Figure out when and how to report compilation failures and type errors (with
-  e.g. information about the import path that got us to the module that failed
-  to compile)
-- Have sensible semantics for when it is OK to cache compiled results and avoid
-  recompilation
+It's not implemented yet, but one thing this will let us do is have a uniform import style across web and command line.  For example, this import:
 
+    import path("relative/path/to/lib.arr") as L
 
-## Note on Promises
+can use relative filepaths from the CLI, but use GDrive directory traversal on the web, simply by changing the implementation of a well-specified interface for what it means to be a "path" dependency.
 
-~~All of the return types in this specification are explicitly labelled as
-`Promise<T>`.  This is to emphasize that all of these interfaces need to work
-_asynchronously_, because they are close to the JavaScript core of Pyret, and
-may be run in:~~
 
-1.  ~~A context where information about a module requires going out over the Web~~
-2.  ~~A context where Pyret evaluation will be used in the browser thread being
-    shared with the UI, which needs to be interruptible.~~
+## Pyret (and JS) Modules Outside of pyret-lang
 
-JavaScript implementations should use `safeCall` and `pauseStack` to work asynchronously.  Types are given in terms of the Pyret interface.
+Since we have much better control over locating and identifying modules, it's now much easier to build a standalone JavaScript file in many different contexts.  CPO does this now, and builds a standalone JS file that includes both requirejs-formatted modules for UI behavior, but also some Pyret files and libraries like d3 that really don't belong in pyret-lang (since they only make sense in the browser right now).  This also allows the Pyret standalone for CPO to avoid including things like the command-line "main" program for Pyret that reads directly from the filesystem, which is somewhat nonsensical for CPO to try doing.
 
-## Locators
+There are, of course, a number of design decisions in how we set up the build of pyret-lang vs. CPO, and where modules ought to live.  The point is, we have much more flexibility in how we set that up now, and not everything revolves around standalone blobs from pyret-lang linked magically against other JS at load time.
 
-A main abstraction in the compilation is a Locator, which is a stateful
-interface to an abstract location that holds a Pyret module and can store a
-(serialized) compiled Pyret module.  It can be used to get metadata about the
-module, like its name, dependencies, and exports.
 
-The *identity* of a module is based on the URI that a locator specifies.  In
-the case of multiple aliases for the same module (e.g. symlinks on disk), the
-URI of the locator decides whether the underlying modules should both be
-instatiated or treated identically.
+## Static Module Specification
 
-```
-  LocatedModule :: {
+Compiled (or handwritten JS) modules now specify their static information purely statically (what a novel idea!).  In the past, there was a requirejs instantiation step needed to get at module contents, including static information like the provided identifiers and types of a module.  This caused some annoying dependencies on requirejs instantiation in the middle of, say, trying to type-check things.
 
-    // Could either have needs-provide be implicitly stateful, and cache
-    // the most recent map, or use explicit interface below
-    needs-compile :: Map<Dependency, Provides> -> Promise<Bool>
-
-    get-module :: -> Promise<PyretString>
-    get-dependencies :: -> List<Dependency>
-    get-provides :: -> Provides
+The specification of static information is in pure JSON, which makes it much easier for many different kinds of tools (pure JS or Pyret) to consume module metadata.
 
-    // Need something like one of the following:
-
-    // e.g. create a new CompileContext that is at the base of the directory
-    // this Locator is in.  The CC holds the current working directory
-    update-compile-context :: CompileContext -> CompileContext
-
-    uri :: -> URI
-    name :: -> String
-
-    // Note that CompileResults can contain both errors and successful
-    // compilations
-    set-compiled :: CompileResult -> Undef
-    get-compiled :: -> Option<CompileResult>
+Handwritten JS modules can also specify dependencies on Pyret files statically, which was not possible before.  This allows handwritten JS modules to participate in the topological sort of module dependencies, and generally act more like any other Pyret module.  A main use case for this is writing a Pyret file that contains some data definitions, then writing a JS file that imports them, does some internal magic, and exports functions that use those data definitions (the plot library is a good example).
 
-    // tentative, more explicit interface than caching on needs-compile
-    set-provides :: Map<Dependency, Provides> -> Promise<Undef>
-    get-expected-provides :: -> Promise<Option<Map<Dependency, Provides>>>
-  }
-```
 
-A Provide is as specified in the [REF] specification for module exports.  It
-represents the structure of types and values exported by a module, and it needs
-to be updated if that structure changes on recompilation of the module.
-Provides can be determined simply from the source text of a module -- they
-don't rely on compilation to be generated.
+## Towards Unified Specification of Builtins
 
-A Dependency is an *import* specification; it corresponds to the information in
-between `import` and `as` in an import statement.  For example, a Dependency
-might be:
+The type system has always relied on a file called "type-defaults.arr" to specify types for builtin modules.  Since the builtin modules still don't quite type-check, that will remain for a while.  However, the functions provided by the runtime itself are all in pure JS, and need types specified manually.  This can now be done using the same type specification language used by the all compiled modules, removing a big chunk of type-defaults.  Moving forward, more and more of that type specification in code should turn into static specification in data.
 
-```
-{
-  type: "google-drive-shared",
-  name: "interp-basic-definitions.arr",
-  id: "jf09jfawocvh90q3"
-}
 
-from
+## More First-order Information
 
-import shared-gdrive("interp-basic-definitions.arr",  "jf09jfawocvh90q3") as I
-```
+The main feature the module system provided last year was a simple uilut useful one: enough first-order information about provided types to make "include" work (albeit in somewhat limited circumstances, but enough for it to work for BS:2 on CPO, which was the main thing we wanted).
 
-or
+We have much more first order information across modules now, which allows for some useful optimization, even without full type-checking information.  For example:
 
-```
-{
-  type: "file",
-  path: "./path/to/module.arr"
-}
+Right now every annotation has to check, at creation time, if any of its pieces contain a refinement, and set a flag if they do.  The compiler has to generate code to dynamically check this flag and decide whether to use the stack-saving calling convention or not, since a refinement could blow the stack (A fun test: write an annotation that succeeds or fails based on the result of a game played with big-bang.  Yes, that works).  Now the compiler can statically determine which annotations could contain refinements, and simply not generate the callbacks/stack safe code at all except when absolutely necessary
 
-from
+Right now "cases" compilation is hampered by a lack of shape information about the datatypes it dispatches over.  Since we have the name of the datatype available in the cases expression, and datatype shape information statically provided from modules, we can begin augmenting cases compilation to check variant arities, incomplete matches, and typo'd cases statically, even with the type-checker off.  Performance-wise, we can also turn some dictionary lookups to find the right case branch into arithmetic, since we will know the names of the variants statically.
 
-import file("./path/to/module.arr") as M
-```
+Every time a program uses an annotation like "A.Foo" for a type, or an expression like "A.x" for identifier lookup (where "A" is a module import binding), that compiles to a dictionary lookup with a check for non-object and field-not-found errors.  Now that we have more type information across modules, those can be compiled to check that they exist statically, and be bound once at the top of the program.
 
-Dependencies don't contain the module's URI, and can always be generated just
-by looking at the source text of the program (no CompileContext required).  Generating the URI may require more context (like the current working directory of the module loader), and requires input from `find` (see below).
+## Distinguishing Native and Pyret Modules
 
-Note on the argument to `needs-compile`:   We need to handle this case with
-the Locator interface (B imports A, C imports A):
+Of course, Pyret can't do much without access to the underlying operating system, done through native Node modules at the CLI and the DOM APIs in CPO.  In addition to specifying Pyret-shaped modules, JS-implemented modules can also specify native modules, which are still resolved using requirejs (there needs to be some way to locate and instantiate modules that are in pure JS, and requirejs is a pretty reasonable choice for this).  When building a standalone (see below), the native modules are found via a standard requirejs specification of paths, and included in the generated standalone JavaScript blob.  System-level modules like fs for the filesystem are handled by requirejs, which will find the appropriate builtin module from node.
 
-```
-  A
- / \
-B   C
-```
-
-Consider this sequence:
-
-1.  Compile B (and its dependencies, including A)
-2.  A changes its provide structure
-3.  Compile C (and its dependencies, including A)
-4.  Compile B
-
-B needs to be recompiled.  We need to decide how responsibility is split
-between A and B for remembering which provides B was compiled relative to "last
-time", so it knows whether or not it needs to be recompiled/re-typechecked.
-
-The `needs-compile` interface can do this by taking a representation of the new
-dependency map and return whether or not these dependencies demand a recompile.
-This would be sufficient for caching compiled code as well -- the Locator could
-store the most recent Map<Dependency, Provides> passed in to `needs-compile`,
-and then check new ones against the old when asked -- basically the question is
-"do you need to recompile if you're being compiled against these
-dependencies?".  This also makes it so a module can always report "true" for
-`needs-compile` and never cause anything to get inconsistent.
-
-We may want to include some kind of magic number, hash, mtime, etc. in the
-Provides structure to make this check cheaper.  From the point of view of this
-interface, that's "just" a representation detail for performance, though.
-
-The alternative is to have a more explicit interface where we get and set the
-whole provide map at compilation time.  Either works, just a question of how
-often we'll actually use the ability to get and set the provide map, and how
-much this interface is just for compile consistency.
-
-
-In order to map from programs and their metadata to actual code (whether
-compiled or not), we also need a function that knows what locator to use for
-each import statement within a compilation job.  The CompileContext can hold
-things like the root directory of the project, or the credentials of a user
-logged in to Google Drive, and can be used along with the Dependency (which is
-derived from the import statement), to get an unambiguous LocatedModule.
-The function `find` can do this, and is the main entry point for
-externally configuring the compilation process.
-
-```
-find :: CompileContext x Dependency -> LocatedModule
-```
-
-Depending on the ultimate interface for updating the compile context, more than a `LocatedModule` may be returned -- it may be a `LocatedModule` and an updated `CompileContext`.
-
-
-## Compiling
-
-To compile a single module, we pass in a LocatedModule and a mapping from each
-Dependency to a Provides.  The Provides in the map are trusted by the compiler,
-so no further compilation or checking is done for modules outside the one
-designated by the Locator.
-
-```
-compile-module :: LocatedModule, Map<Dependency, Provides> -> CompileResult
-```
-
-Further, `compile-module` assumes that the module designated by the `Locator`
-actually needs to be compiled, so it doesn't use `needs-compile` directly.
-
-As an implementation note, the dependency map should probably be converted into
-(part of) the `CompileEnv` data structure that already exists in the compiler,
-enriched with type information.
-
-
-
-
-To compile a *program*, which we distinguish from a *module* in that a program
-is a module along with all of its dependencies, we need to check the full
-dependency graph of modules to see if any need recompilation, and recompile
-dependents as necessary.  First, we compute the worklist of things that need to
-be compiled:
-
-```
-ToCompile = { located: LocatedModule, provide-map :: Map<Dependency, Provides>, from :: List<LocatedModule> }
-compile-worklist :: Locator, CompileContext -> List<ToCompile>
-```
-
-This doesn't actually do any compilation.  It simply generates a list of
-modules to (potentially) compile, in order, with their necessary Provides map
-and the path to this module from the root module passed to compile-worklist.
-It also doesn't determine whether each module should be compiled or not; it is
-simply a topological sort of the dependency graph of the user-defined modules
-that make up this program.
-
-The resulting `from` field for each entry contains the path of Locators from
-the root to this module, which is designed to be useful in error reporting.
-
-(Note: Need to handle failure if a module is not syntactically valid, in which
-case it won't be able to get the new provides.)
-
-
-A second function actually does the compilation:
-
-```
-Compiled = { located: LocatedModule, from :: List<LocatedModule>, result :: CompileResult }
-compile-program :: List<ToCompile> -> List<Compiled>
-```
-
-`compile-program` maps over all the modules to (potentially) compile, and can
-use `needs-compile` to check if the module needs to be recompiled according to
-the Locator (e.g. because the file changed on disk since the last time it was
-compiled), and has access to the correct dependency map to pass to
-`needs-compile`.  If `needs-compile` returns `false`, it can use `get-compiled`
-and plug the result in to the `result` field directly; otherwise it can use
-`compile-module`.
-
-NOTE -- not sure if we need to propagate information forward about the success
-or failure of type-checking *statically*, and how to configure whether
-type-checking failure aborts compilation, gets reported at the toplevel, etc.
-I guess we have the list of CompileResults, so the user-facing process can
-decide if it wants to report type errors and provide a "run anyway" button, or
-what.
-
-
-
-
-## Loading and Running
-
-Once modules are compiled, they need to have the compiled code registered with
-the running system.  Compiled modules refer to their dependents by URI, and
-modules are loaded into the runtime by mapping their URI to their compiled
-code.  Very concretely, in JavaScript, this will mean defining modules
-(probably in RequireJS) with strings mapping to JavaScript closures created by
-calling "eval" on compiled JavaScript source.
-
-Registering a module does not cause its body to actually be evaluated (or that
-of its dependents).  It simply makes it available for import, which
-instantiates the module, running its body.
-
-To actually run a main module, a client of the runtime can call
-`instantiate-module` directly with a URI to run, and get back the result of
-evaluating that module's body (including test case results, exports for the
-REPL, etc).
-
-```
-RunResult =
-  | Failure(err)
-  | Success(PyretModuleVal)
-
-PyretModuleVal = {
-  values: ... values ...
-  types: ... types ...
-  answer: ... answer ...
-  check-results: ... check-results ...
-}
-
-register-module :: Runtime x URI x CompileResult -> Promise<Undef>
-# Causes Runtime to link the CompileResult and store it at URI
-
-instantiate-module :: Runtime x URI -> Promise<RunResult>
-```
-
-Questions:
-
-- What is responsible for updating the compile context, if anything?  Where
-  does the act of "going into a subdirectory" happen?
-
-- Can we just implement all of the compile stuff in Pyret, and only have the
-  registration and instantiation be handled by JavaScript? 
-
+This avoids the confusion from before where requirejs define calls mixed Pyret code (which had to be precompiled) with pure JavaScript files, and the ensuing path and instantiation issues.
