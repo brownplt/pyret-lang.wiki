@@ -3,6 +3,11 @@ Syntax Changes
 
 The changes to Pyret released in July 2016 have some syntactic differences and additions, some backwards-incompatible.  This post just details the _syntax_ changes without diving into any new features.
 
+[Explicit Blocks](https://github.com/brownplt/pyret-lang/wiki/Breaking-Syntax-Changes,-July-2016#explicit-blocks)
+[`;` No Longer Means `end`](https://github.com/brownplt/pyret-lang/wiki/Breaking-Syntax-Changes%2C-July-2016/_edit#-is-no-longer-an-alias-for-end)
+[Curly-Brace Functions](https://github.com/brownplt/pyret-lang/wiki/Breaking-Syntax-Changes%2C-July-2016/_edit#curly-brace-function-literals)
+[Explicit `method` Keywords](https://github.com/brownplt/pyret-lang/wiki/Breaking-Syntax-Changes%2C-July-2016/_edit#explicit-method-fields)
+
 ## Explicit Blocks
 
 Pyret encourages writing mostly-functional programs.  This means that most function bodies, if/else bodies, cases branches, and so on are computing a single value with no side effects.  A simple case is when the body is a _single expression_, like in `lam(x): f(g(x)) end`.
