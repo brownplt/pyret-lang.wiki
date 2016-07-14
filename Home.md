@@ -45,7 +45,7 @@ Pyret](wiki/TM021-Complex-Numbers)
 
 [TM005 - More structured module system, to facilitate data, renaming, bringing identifiers into local scope](wiki/TM005---More-structured-module-system,-to-facilitate-data,-renaming,-bringing-identifiers-into-local-scope)
 
-[TM004 - data mixins](wiki/TM004---data-mixins)
+✗ [TM004 - data mixins](wiki/TM004---data-mixins)
 
 ✓ [TM003 - Prefer words over symbols in syntax, and change lambda syntax](wiki/TM003---Prefer-words-over-symbols-in-syntax,-and-change-lambda-syntax)
 
