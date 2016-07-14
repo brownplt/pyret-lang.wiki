@@ -3,6 +3,65 @@ Syntax Changes
 
 The changes to Pyret released in July 2016 have some syntactic differences and additions, some backwards-incompatible.  This post just details the _syntax_ changes without diving into any new features.
 
+## Explicit Blocks
+
+Pyret encourages writing mostly-functional programs.  This means that most function bodies, if/else bodies, cases branches, and so on are computing a single value with no side effects.  A simple case is when the body is a _single expression_, like in `lam(x): f(g(x)) end`.
+
+But they sometimes use several lines, with intermediate declarations of other names:
+
+```
+fun dist(x1, x2, y1, y2):
+  fun s(n): n * n end
+  dx = x2 - x1
+  dy = y2 - y1
+  num-sqrt(s(dx) + s(dy))
+end
+```
+
+However, if there is work done _other_ than new declarations with a single, final expression, it probably means the function is stateful:
+
+```
+var x = 0
+fun get-next-id(name):
+  x := x + 1
+  name + tostring(x)
+end
+```
+
+Or maybe the programmer just made a mistake:
+
+```
+fun move-character(obj, key):
+  ask:
+    | key == "left" then: { x: obj.x - 1, y: obj.y }
+    | key == "right" then: { x: obj.x + 1, y: obj.y }
+  end
+  ask:
+    | key == "up" then: { x: obj.x, y: obj.y + 1 }
+    | key == "down" then: { x: obj.x, y: obj.y - 1 }
+  end
+end
+```
+
+Do you spot the bug?  This program never returns an object with a different value for `x` than in the original!  We've seen this kind of mistake comes up in beginning functional programming, as students internalize the idea of always producing a _single new value_ instead of doing piecemeal updates.
+
+So, we decided to make the program above an error.  Every place where a block of expressions is allowed now is only allowed to have a sequence of declarations followed by a final expression, and it is a well-formedness error to not follow that constraint.
+
+However, we still want to be able to write programs that use multiple expressions in a block; Pyret is _mostly_ functional, but still supports mutable operations and programs that have direct effects like printing.  So, it's useful to have a way to explicitly indicate that we want a block of multiple expressions, rather than just a list of bindings and a single expression.  We do this by adding `block:` after the header for an expression that has a blocky body:
+
+```
+var x = 0
+fun get-next-id(name) block:  # block added here
+  x := x + 1
+  name + tostring(x)
+end
+```
+
+The documentation for the shorthand is [here](https://www.pyret.org/docs/latest/Blocks.html#%28part._s~3ablocky-blocks%29)
+
+
+----
+
 Several of the changes revolve around the addition of tuples, which claim the `;` character for an important purpose, and join objects in using curly braces `{}`.
 
 ## ; is no longer an alias for `end`
