@@ -125,6 +125,12 @@ The new form still has all the same ability to specify annotations, with precise
 
 to fully specify the function's argument and return types.
 
+Similarly, for parametric polymorphism, you can transform `lam<a>(x :: List<a>): x.length() end` to
+
+```
+{<a>(x :: List<a>): x.length()}
+```
+
 ## Explicit `method` fields
 
 Since the beginning, you could write an object with method fields in Pyret as by writing the name of the method before an open parenthesis, as in `dist-from-0` below:
