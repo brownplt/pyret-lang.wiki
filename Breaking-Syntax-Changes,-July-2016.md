@@ -87,8 +87,6 @@ The documentation for the shorthand is [here](https://www.pyret.org/docs/latest/
 
 ----
 
-Several of the changes revolve around the addition of tuples, which claim the `;` character for an important purpose, and join objects in using curly braces `{}`.
-
 ## ; is no longer an alias for `end`
 
 While tuple syntax:
