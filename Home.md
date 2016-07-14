@@ -4,20 +4,20 @@ Treasure Maps are design documents for (potential) Pyret features.
 
 [TM027 - Tables](wiki/TM027---Tables)
 
-[TM026 - block-shorthand](wiki/TM026-----block-shorthand)
+✓ [TM026 - block-shorthand](wiki/TM026-----block-shorthand)
 
 [TM025 - Array Optimization](wiki/TM025---Array-Optimization)
 
-[TM024 - ... template](wiki/TM024---...-template)
+✓ [TM024 - ... template](wiki/TM024---...-template)
 
 [TM023 - CPO Spyret](wiki/TM023-CPO-Spyret)
 
 [TM021 - Proposed complex-number literal syntax for
 Pyret](wiki/TM021-Complex-Numbers)
 
-[TM019 - Roughnums](wiki/TM019-Roughnums)
+✓ [TM019 - Roughnums](wiki/TM019-Roughnums)
 
-[TM018 - Tuples](wiki/TM018-----Tuples)
+✓ [TM018 - Tuples](wiki/TM018-----Tuples)
 
 ✗ [TM017 - Numbers](wiki/TM017-Numbers)
 
