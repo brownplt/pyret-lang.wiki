@@ -1,5 +1,8 @@
 The July release brings with it a complete overhaul of Pyret's error presentation. Nearly all [errors messages](#message-structure) have revised wording and presentation, [testing reports](#test-reports) are more expressive and navigable, and a handful new error types have been introduced to improve the reporting of misuses of Pyret library functions. 
 
+### Challenges
+This overhaul imposes no new runtime penalties, and did not require storing additional debugging information in compiled Pyret programs. As before, the internal error structures contain limited location information. For example, `arity-mismatch` errors _attempt_ to reconstruct the function application location by inspecting the stack. This location information is too coarse to extract the locations of the applicant or the arguments, so that information _might_ be reconstructable by re-parsing the source code at that location. That source location might be a dummy location, leaked from desugaring, or the location of a function implemented in pure javascript. We’ve accounted for all of these cases with various fallbacks, and are still learning about the best way to present errors in all these situations.
+
 ### Message Structure
 Textually, these messages strive to:
  - explain _what_ expectation was violated,
@@ -7,7 +10,7 @@ Textually, these messages strive to:
  - include references to any relevant syntactic elements
 
 References between the error message and the source code are made visually explicit by highlighting their respective spans of text in a common color. For example, the rendering of an `arity-mismatch` error, 
-![alt text][arity-mismatch]
+![arity-mismatch][arity-mismatch]
 considers that the programmer may have:
   - not intended to call a function,
   - called the wrong function,
@@ -30,21 +33,20 @@ Snippets allow small views into the user's code to be embedded in an error messa
 
 ### Stack Traces
 Clicking `Show program execution trace...` at the bottom of an error message displays the stack trace up until the point of failure, rendered as a list of single-line snippets (or, when the source is not available, as a formatted stack location). Hovering over a snippet displays a 'spotlight' visual effect:
-![alt text][spotlight]
+![stack trace spotlight effect][spotlight]
 
 ### Test Reports
 Testing results retain the overall layout of previous Pyret releases, but with many small interface improvements. The summary view, shown below, gives an at-a-glance overview of the overall test results, and a summary of the outcomes of each `check` block. Failures that unexpectedly halt the execution of a `check` block are given special precedence, since they may have halted execution before all tests in that block could be run.  
-![alt text][check-blocks]   
+![check block result overview][check-blocks]   
 The results of individual tests can be viewed by clicking _Show Details_ on that test's block's summary in the report. Clicking on a test result reason activates the highlights for that test. Clicking on the underlined titles of `check` blocks and tests scrolls the location of the block or test into view.
 
 New in this release, all testing failures caused by exceptions include the full-fledged rendering of that exception, including a stack trace.
 
 #### Gutter Markers
 The detailed failure report for any failing test can additionally be accessed by clicking on the yellow-highlighted line number of that test. For example, if we click on line `13`, the detailed failure report for `1 is 2`:
-![alt text][failing-test]
+![failing tests][failing-test]
 
 Errors that halt the execution of a check block are, when possible, also given a clickable gutter marker that indicates the point of failure. When a point of failure cannot be determined, the gutter marker is placed on the same line as the `check` keyword of the errored block.
-
 
 [arity-mismatch]: ./Error-Reporting,-July-2016-Images/pyret-2016_07_13-arity-mismatch.png
 
