@@ -118,7 +118,7 @@ number:
       tup.{0} is 1
       tup.{1} is 2
       tup.{2} is 3
-      tup.{3} raises "Tried to get element 3 of {1; 2; 3}"
+      tup.{3} raises "lookup-large-index"
     end
 
 It's a little ugly, but not terrible.  Chaining could get odd:
