@@ -162,7 +162,7 @@ running-sum :: Reducer<Number, Number> = {
 }
 
 extend world using gdp, pop, area:
-  gdp-per-pop: gdp / pop
+  gdp-per-pop: gdp / pop,
   area-so-far: running-sum of area
 end
 
