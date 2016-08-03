@@ -17,7 +17,7 @@ change drastically before any final launch.
   - [Usage](#usage-1)
 - [Selecting Tables](#selecting-from-tables)
   - [Usage](#usage-2)
-- [Filtering Tables (`sieve`)](#filtering-tables)
+- [Filtering Tables (`sieve`)](#filtering-tables-sieve)
   - [Usage](#usage-3)
 - [Ordering Tables](#ordering-tables)
   - [Usage](#usage-4)
