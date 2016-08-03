@@ -10,7 +10,7 @@ change drastically before any final launch.
 ### Table of Contents
 - [Summary](#summary)
 - [Notation](#notation)
-- [Constructing Tables](#constructing)
+- [Constructing Tables](#constructing-tables)
   - [Usage](#constructing-usage)
   - [Implementation Notes](#constructing-impl)
 - [Extending Tables](#extending)
