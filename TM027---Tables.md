@@ -14,7 +14,7 @@ change drastically before any final launch.
   - [Usage](#constructing-usage)
   - [Implementation Notes](#constructing-impl)
 - [Extending Tables](#extending)
-  - [Usage](#extending-usage)
+  - [Usage](#usage)
 - [Selecting Tables](#selecting)
   - [Usage](#selecting-usage)
 - [Filtering Tables (`sieve`)](#filtering)
