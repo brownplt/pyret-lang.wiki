@@ -1,4 +1,4 @@
-# Pyret + Google Sheets
+# Pyret + Google Sheets (Part 1)
 
 This page serves as a tutorial for creating tables in Pyret
 from data contained in Sheets documents in your Google Drive.  If you are unfamiliar
@@ -13,7 +13,6 @@ is subject to change.
 - [0. Terminology](#terminology)
 - [1. Creating a Sheets Document](#importing)
 - [2. Loading Tables from Sheets Documents](#loading)
-- [3. Sanitizing Data](#sanitizing)
 
 ## <a id="terminology"></a>0. Terminology
 | Terminology | Meaning |
@@ -90,11 +89,3 @@ Congratulations, you've loaded your first table!  Now, if you type `music-sheet`
 
 You can now manipulate this tabular data using the commands outlined [here](https://github.com/brownplt/pyret-lang/wiki/TM027---Tables).
 
-## TODO(Sam): Currently fleshing out this tutorial, creating example sheets of messy data for exercises
-## <a id="sanitizing"></a>3. Sanitizing Data
-
-We've successfully loaded a small, organized example dataset.  Unfortunately, when using real world data sets, it won't always be this easy.
-
-For this next exercise, add a row to your music Sheets document like so:
-
-//Put screenshot 8 here
