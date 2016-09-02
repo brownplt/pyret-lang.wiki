@@ -1,4 +1,4 @@
-# Pyret + Google Sheets (Part 1)
+# Pyret and Google Sheets (Part 1)
 
 This page serves as a tutorial for creating tables in Pyret
 from data contained in Sheets documents in your Google Drive.  If you are unfamiliar
