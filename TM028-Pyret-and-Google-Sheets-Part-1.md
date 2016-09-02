@@ -65,8 +65,6 @@ Next, we'll use this library to access the Sheets document we created.
 
 `msheet = GDS.my-spreadsheet("music")`
 
-TODO(Sam): Create example referencing sheet by Google ID.  What is the method for this?
-
 However, we're not ready to access the data just yet.  Navigate back to the Sheets document we've created.  In the bottom left corner you should see the following:
 
 ![](https://s18.postimg.io/jqqm4ball/image.png)
@@ -81,7 +79,7 @@ end
 
 This code loads our table, and assigning the names **title, artist, album, plays** to the columns of the data.  These names could be anything we want (EX. **{a, b, c, d}**, **{sail, the, high, seas}**, etc.) but we recommend naming columns to inform users about the data contained in these columns.
 
-The source (TODO(Sam): word choice? parameter? argument?) will load the sheet identified by the first argument (for our music data, it's "Sheet1".  The second argument is a [boolean](https://www.pyret.org/docs/latest/A_Tour_of_Pyret.html#%28part._.Booleans%29) representing whether or not to skip the first row during loading.  For our "Sheet1" data, the first row contains column titles, and the rest of the rows contain the actual data.  Since we define the table's column names explicitly, the first row should be skipped.  Real world data sets may not have header rows, so it's important to tell Pyret how the data in the sheet is organized.
+The source parameter will load the sheet identified by the first argument (for our music data, it's "Sheet1".  The second argument is a [boolean](https://www.pyret.org/docs/latest/A_Tour_of_Pyret.html#%28part._.Booleans%29) representing whether or not to skip the first row during loading.  For our "Sheet1" data, the first row contains column titles, and the rest of the rows contain the actual data.  Since we define the table's column names explicitly, the first row should be skipped.  Real world data sets may not have header rows, so it's important to tell Pyret how the data in the sheet is organized.
 
 Congratulations, you've loaded your first table!  Now, if you type `music-sheet` into the interactions window (the editor on the right), you should see the table like so:
 
