@@ -73,7 +73,7 @@ Each Sheets document can have one or multiple sheets in it.  In the case of our 
 
 ```
 music-sheet = load-table: title, artist, album, plays
-  source: music-sheets-doc.sheet-by-name("Sheet1", true)
+  source: msheet.sheet-by-name("Sheet1", true)
 end
 ```
 
