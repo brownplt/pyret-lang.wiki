@@ -29,11 +29,11 @@ is subject to change.
 We've successfully loaded a small, organized example dataset.  Unfortunately, when using real world data sets, it won't always be this easy.
 For this next exercise, add the following row to your music Sheets document:
 
-//Put screenshot 8 here
+![](https://s10.postimg.io/sq0h4c161/image.png)
 
 Now, when you run your program, you should see this error message:
 
-//Put screenshot 9 here
+![](https://s10.postimg.io/z2b10feuh/image.png)
 
 Pyret is smart.  It tries to infer what kind of data is in each column.  When loading the table, Pyret will infer from the first few entries in the _plays_ column that it contains Numbers.  When loading the entry in our new row, Pyret has to throw an error because "--" isn't a Number, it's a String!
 
@@ -58,7 +58,7 @@ end
 
 Now, when running your program, you'll see that all of the entries in the _plays_ column are treated as Strings (they have quotation marks now!)
 
-//Put screenshot 10 here
+![](https://s10.postimg.io/70wzmq9k9/image.png)
 
 Using a string sanitizer allows our code to compile, but there's a problem: plays **should** contain numbers, so that we can extract this column as a list and perform operations on it.  In an ideal situation, we could tell the table loader to turn all instances of "--" into 0s, since it represents a play count of 0.
 Here's where we use one of Pyret's handiest features: we can define our own custom sanitizer as a function!
@@ -107,7 +107,7 @@ end
 
 Now, when you run your code and type `music-sheet` on the side, you should see a new table.  Notice that instead of `--`, we have a `0` for the last table entry.
 
-//Put screenshot 11 here
+![](https://s10.postimg.io/rjrvrsnhl/image.png)
 
 You've now successfully loaded and sanitized a table from Google Drive!  Now it's time to put your knowledge to the test.
 
