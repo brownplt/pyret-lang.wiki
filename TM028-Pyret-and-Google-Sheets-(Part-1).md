@@ -85,7 +85,7 @@ Congratulations, you've loaded your first table!  Now, if you type `music-sheet`
 
 ![](https://s18.postimg.io/tmrp3ygdl/image.png)
 
-You can now manipulate this tabular data using the commands outlined [here](https://github.com/brownplt/pyret-lang/wiki/TM027---Tables).
+You can now manipulate this tabular data using the commands outlined [here](http://www.pyret.org/docs/latest/tables.html).
 
 You're done with Part 1!  Click [here](https://github.com/brownplt/pyret-lang/wiki/TM029-Pyret-and-Google-Sheets-(Part-2)) to move on to Part 2.
 
