@@ -2,6 +2,10 @@
 
 Treasure Maps are design documents for (potential) Pyret features.
 
+[TM029 - Pyret and Google Sheets (Part 2)](wiki/TM029-Pyret-and-Google-Sheets-(Part-2))
+
+[TM028 - Pyret and Google Sheets (Part 1)](wiki/TM028-Pyret-and-Google-Sheets-(Part-1))
+
 [TM027 - Tables](wiki/TM027---Tables)
 
 ✓ [TM026 - block-shorthand](wiki/TM026-----block-shorthand)
