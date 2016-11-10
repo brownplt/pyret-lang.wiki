@@ -29,7 +29,7 @@ is subject to change.
 We've successfully loaded a small, organized example dataset.  Unfortunately, when using real world data sets, it won't always be this easy.
 For this next exercise, add the following row to your music Sheets document:
 
-![](https://drive.google.com/file/d/0BxJ2mGqPUGt0Y3d5LTVNMDhTc2M/view?usp=sharing)
+![](https://googledrive.com/host/0BxJ2mGqPUGt0bjFyekZKUTdXMjQ/part-2-a.png)
 
 Now, when you run your program, you should see this error message:
 
