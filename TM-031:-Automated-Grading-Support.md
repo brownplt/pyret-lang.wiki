@@ -10,8 +10,49 @@ As a result, for each assignment, there's a lot of (a) iterations of Pyret-runni
 
 ## Spec
 
-- Input: directory of submissions, test suite, gold, coals
-- Output: data!
+Suppose student submissions are from Captain Teach, and exporting gives you the following directory structure:
+```
+submissions/
+├── student_alpha@brown.edu/
+│   ├── sweep/
+│   │   └── foo-tests.arr
+│   └── final/
+│       └── foo-code.arr
+|       └── foo-tests.arr
+│
+├── student_beta@brown.edu/
+│   ├── sweep/
+│   │   └── foo-tests.arr
+│   └── final/
+│       └── foo-code.arr
+|       └── foo-tests.arr
+├── ...
+.
+.
+.
+```
+
+Then, the input could/would be:
+- submissions directory: `submissions/ :: DirectoryIdentifier`
+- the sub-directory: `"final" :: String`
+- implementation name: `"foo-code.arr" :: String`
+- test name: `"foo-tests.arr" :: String`
+- the staff test suite: `foo-tests-ta.arr :: FileIdentifier`
+- the staff gold: `foo-gold.arr :: FileIdentifier`
+- the staff coals: `[foo-coal-1.arr, foo-coal-2.arr] :: List<FileIdentifier>`, or `coals/ :: DirectoryIdentifier`
+- timeout: `x-minutes :: Time`
+
+From there, it should:
+- For each `$student_email`, run `foo-tests-ta.arr` where its `import my-gdrive("foo-code.arr")` resolves to `submissions/$student_email/final/foo-code.arr`
+- For each `$student_email`, for each `$staff_impl = [gold.arr, foo-coal-1.arr, foo-coal-2.arr]`, run `submissions/$student_email/final/foo-tests.arr`, where its `import my-gdrive("foo-code.arr")` resolves to `$staff_impl`
+- Any time running Pyret takes longer than `x-minutes`, halt, report `timeout` as an error, and move on.
+- Output [organized data](https://github.com/brownplt/pyret-lang/wiki/TM030:---Check-Results-API)
+- Not require _all_ these arguments. E.g. when grading sweeps, we can skip the first step.
+
+Optionally, it could:
+- Output _summarized_ grade data for each student, based on some specified grading heuristic.
+- Enforce internal consistency: create a "submission" with `foo-gold.arr` and `foo-tests-ta.arr`, make sure that "submission" gets a 100% score.
+- Collect data about external consistency: for each `$student_email`, run `submissions/$student_email/final/foo-tests.arr` where its `import my-gdrive("foo-code.arr")` resolves to `submissions/$student_email/final/foo-code.arr`.
 
 ## Requirements
 - [Checker Result API](https://github.com/brownplt/pyret-lang/wiki/TM030:---Check-Results-API)
@@ -20,5 +61,5 @@ As a result, for each assignment, there's a lot of (a) iterations of Pyret-runni
 
 
 ## Desirable
-- Awareness of and/or integration with Captain Teach.
+- Awareness of and/or integration with Captain Teach, including awareness of and robustness against common hand-in issues.
 - Web interface. There's some work on the `grade` branch of `code.pyret.org`, which was able to get the job done this semester. It wasn't great, but it worked.
