@@ -46,7 +46,7 @@ From there, it should:
 - For each `$student_email`, run `foo-tests-ta.arr` where its `import my-gdrive("foo-code.arr")` resolves to `submissions/$student_email/final/foo-code.arr`
 - For each `$student_email`, for each `$staff_impl = [gold.arr, foo-coal-1.arr, foo-coal-2.arr]`, run `submissions/$student_email/final/foo-tests.arr`, where its `import my-gdrive("foo-code.arr")` resolves to `$staff_impl`
 - Any time running Pyret takes longer than `x-minutes`, halt, report `timeout` as an error, and move on.
-- Output [organized data](https://github.com/brownplt/pyret-lang/wiki/TM030:---Check-Results-API)
+- Output [[organized data|TM030-Check-Results-API]]
 - Not require _all_ these arguments. E.g. when grading sweeps, we can skip the first step.
 
 Optionally, it could:
@@ -55,7 +55,7 @@ Optionally, it could:
 - Collect data about external consistency: for each `$student_email`, run `submissions/$student_email/final/foo-tests.arr` where its `import my-gdrive("foo-code.arr")` resolves to `submissions/$student_email/final/foo-code.arr`.
 
 ## Requirements
-- [Checker Result API](https://github.com/brownplt/pyret-lang/wiki/TM030:---Check-Results-API)
+- [[Check Result API|TM030-Check-Results-API]]
 - Ability to have `import my-gdrive("foo-code.arr")` resolve to a specific, chosen replacement for `foo-code.arr`.
 - Ability to have `shared-gdrive` imports resolve correctly from the command-line.
 
