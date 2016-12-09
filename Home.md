@@ -2,9 +2,9 @@
 
 Treasure Maps are design documents for (potential) Pyret features.
 
-[TM031 Automated Grading Support](https://github.com/brownplt/pyret-lang/wiki/TM-031:-Automated-Grading-Support)
+[[TM031 - Automated Grading Support|TM031-Automated-Grading-Support]]
 
-[TM030 Checker Result API](https://github.com/brownplt/pyret-lang/wiki/TM030:---Check-Results-API)
+[[TM030 - Checker Result API|TM030-Check-Results-API]]
 
 [TM027 - Tables](wiki/TM027---Tables)
 
