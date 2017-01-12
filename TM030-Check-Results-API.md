@@ -1,5 +1,7 @@
 # Check Results API
 
+**See the [#checker-api](https://github.com/brownplt/pyret-lang/tree/checker-api) branch for progress.**
+
 Goal: define and implement a (JavaScript) interface that can be used from both `pyret-lang` and `code.pyret.org` that easily transforms the monolithic, black-boxed "run result" into a relatively-flat plain object/record which gives a detailed account of either errors or all check results.
 
 ## Potential Use Cases
