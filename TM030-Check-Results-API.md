@@ -252,6 +252,33 @@ print-error("print-error statement after error\n")
 	}
 }
 ```
+#### Using `system.exit`
+```pyret
+import system as SYS
+SYS.exit(0)
+```
+
+```javascript
+{
+	"timestamp": 1491070778719,
+	"is-error": true,
+	"message": "The run ended in error",
+	"error": "Exited with code  0\nStack trace:\n  builtin://system: line 9, column 2\n  file:///home/alex/pyret-examples/exit-0.arr: line 2, column 0",
+	"report": {
+		"result": null,
+		"stats": {
+			"bounces": 1,
+			"tos": 1,
+			"time": [
+				0,
+				7030927
+			]
+		},
+		"stdout": "",
+		"stderr": ""
+	}
+}
+```
 
 ### Check-block Error
 ```pyret
