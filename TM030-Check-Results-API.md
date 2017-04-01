@@ -12,7 +12,7 @@ Goal: define and implement a (JavaScript) interface that can be used from both `
 
 ## Examples
 
-These examples were generated right before the pull request of the [#checker-api](https://github.com/brownplt/pyret-lang/tree/checker-api) branch was opened.
+These examples were generated right before the [pull request](https://github.com/brownplt/pyret-lang/pull/997) of the [#checker-api](https://github.com/brownplt/pyret-lang/tree/checker-api) branch was opened.
 
 For each example, I ran 
 ```
