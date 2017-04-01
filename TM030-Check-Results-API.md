@@ -15,6 +15,8 @@ Goal: define and implement a (JavaScript) interface that can be used from both `
 We would like to be able to run the following program:
 
 ```pyret
+print("Invocation of print\n")
+
 check "first block":
   empty.first raises "not-found"
   empty.first raises "foo"
@@ -22,99 +24,140 @@ check "first block":
   [list: 2,4,6,8].first is 1
 end
 
+print-error("Invocation of print-error\n")
+
 check "second block":
   [list: 1].first raises "not-found"
 end
+
+print("Another invocation of print\n")
+
+fun add-one(x :: Number) -> Number:
+  x + 1
+where:
+  add-one(0) is 1
+  add-one(1) is 1
+end
+
+check "third block":
+  add-one(1) is 2
+end
+
+print-error("Another invocation of print-error\n")
 ```
 
-and get data that looks roughly like this:
+and get data that looks something like this:
 
 ```javascript
 {
-    "timestamp": 1481128853291,
-    "stats": {
-            "full": {
-                "bounces":12,
-                "tos":15,
-                "time":3195.9799999999996
-            },
-            "run": {
-                "bounces":4,
-                "tos":4,
-                "time":51.36999999999898
-            }
-        }
-    },
+    "timestamp": 1491068390993,
+    "is-error": false,
+    "message": "",
     "error": null,
-    "checks": {
-        "testsPassed": 2,
-        "testsTotal": 5,
-        "numCheckBlocks": 2,
-        "checkBlocks": [
-            {
-                "name": "Value tests",
-                "error": null,
-                "testsPassedInBlock": 2,
-                "testsRanInBlock": 4,
-                "testsTotalInBlock": 4,
-                "tests": [
-                    {
-                        "passed": true,
-                        "result": "success",
-                        "reason": null,
-                        "loc": {
-                            "source": "definitions://",
-                            "line": 2
+    "report": {
+        "result": {
+            "blocks": [
+                {
+                    "is-error": false,
+                    "reason": "",
+                    "tests": [
+                        {
+                            "passed": true,
+                            "reason": "",
+                            "fancy-reason": "",
+                            "loc": "line 4, column 2"
+                        },
+                        {
+                            "passed": false,
+                            "reason": "Got unexpected exception  Evaluating the field lookup expression at file:///home/alex/pyret-examples/example.arr:5:2-5:13 errored. The left side was an object that did not have a field named `first`: [list: ] when expecting  \"foo\"",
+                            "fancy-reason": "Got unexpected exception  Evaluating the field lookup expression at file:///home/alex/pyret-examples/example.arr:5:2-5:13 errored. The left side was an object that did not have a field named `first`: [list: ] when expecting  \"foo\"",
+                            "loc": "line 5, column 2"
+                        },
+                        {
+                            "passed": true,
+                            "reason": "",
+                            "fancy-reason": "",
+                            "loc": "line 6, column 2"
+                        },
+                        {
+                            "passed": false,
+                            "reason": "Values not equal 2 1",
+                            "fancy-reason": "Values not equal 2 1",
+                            "loc": "line 7, column 2"
                         }
-                    },
-                    {
-                        "passed": false,
-                        "result": "failure-wrong-exn",
-                        "reason": "Got unexpected exception\n\"not-found\"\nwhen expecting\n\"foo\"",
-                        "loc": {
-                            "source": "definitions://",
-                            "line": 3
+                    ],
+                    "failed": 2,
+                    "total": 4,
+                    "passed": 2
+                },
+                {
+                    "is-error": false,
+                    "reason": "",
+                    "tests": [
+                        {
+                            "passed": false,
+                            "reason": "No exception raised, expected \"not-found\"",
+                            "fancy-reason": "No exception raised, expected \"not-found\"",
+                            "loc": "line 13, column 2"
                         }
-                    },
-                    {
-                        "isSuccess": true,
-                        "result": "success",
-                        "reason": null,
-                        "loc": {
-                            "source": "definitions://",
-                            "line": 4
+                    ],
+                    "failed": 1,
+                    "total": 1,
+                    "passed": 0
+                },
+                {
+                    "is-error": false,
+                    "reason": "",
+                    "tests": [
+                        {
+                            "passed": true,
+                            "reason": "",
+                            "fancy-reason": "",
+                            "loc": "line 21, column 2"
+                        },
+                        {
+                            "passed": false,
+                            "reason": "Values not equal 2 1",
+                            "fancy-reason": "Values not equal 2 1",
+                            "loc": "line 22, column 2"
                         }
-                    },
-                    {
-                        "isSuccess": false,
-                        "result": "failure-not-equal",
-                        "reason": "Values not equal:\n2\n1",
-                        "loc": {
-                            "source": "definitions://",
-                            "line": 5
+                    ],
+                    "failed": 1,
+                    "total": 2,
+                    "passed": 1
+                },
+                {
+                    "is-error": false,
+                    "reason": "",
+                    "tests": [
+                        {
+                            "passed": true,
+                            "reason": "",
+                            "fancy-reason": "",
+                            "loc": "line 26, column 2"
                         }
-                    }
-                ]
-            },
-            {
-                "name": "Operator tests",
-                "error": null,
-                "testsPassedInBlock": 0,
-                "testsRanInBlock": 1,
-                "testsTotalInBlock": 1,
-                "tests": [
-                    {
-                        "isSuccess": false,
-                        "result": "failure-no-exn",
-                        "reason": "No exception raised, expected\n\"not-found\"",
-                        "loc": {
-                            "source": "definitions://",
-                            "line": 9
-                        }
-                    },
-                ]
-            }
-        ]
+                    ],
+                    "passed": 1,
+                    "total": 1,
+                    "failed": 0
+                }
+            ],
+            "message": "Passed: 4; Failed: 4; Ended in Error: 0; Total: 8\n",
+            "errored": 0,
+            "passed": 4,
+            "failed": 4,
+            "total": 8
+        },
+        "stats": {
+            "bounces": 16,
+            "tos": 16,
+            "time": [
+                0,
+                15138850
+            ]
+        },
+        "stdout": "Invocation of print\nAnother invocation of print\n",
+        "stderr": "Invocation of print-error\nAnother invocation of print-error\n"
     }
 }
 ```
