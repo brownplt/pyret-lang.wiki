@@ -2,6 +2,32 @@
 
 Goal: define and implement a (JavaScript) interface that can run a set of test suites of an assignment against a set of implementations, exporting data as needed.
 
+(Scroll down to [#Motivation](#motivation) for the original beginning of the document.)
+
+### TODO List as of 16 April 2017
+
+This is a list of all the things that should go into `pyret-lang`. Everything else can, and therefore will, exist outside of Pyret.
+* Finish check results API.
+    * Add tests to the `checker-api` branch (see open pull request: [#997](https://github.com/brownplt/pyret-lang/pull/997)).
+    * I was initially waiting on Joe or Ben to comment on the proposed interface before doing so.
+* Get `shared-gdrive` imports working from the command line.
+    * I believe most of the work is already done on the `httplib` branch.
+* Add command-line option to specify a local directory to serve as the source of `my-gdrive` imports.
+    * Haven't done any work for this, but it should be a relatively straightforward addition.
+
+After all that is done, I envision the usage to look like this:
+
+To evaluate a student implementation, run something like
+
+    $ make foo-tests-ta.jarr
+    $ node foo-tests-ta.jarr --my-gdrive student_alpha@brown.edu/final/ --run-full-report > student_alpha_impl.json
+
+To evaluate a student test, run
+
+    $ make student_alpha@brown.edu/sweep/foo-tests.jarr
+    $ node student_alpha@brown.edu/sweep/foo-tests.jarr --my-gdrive foo-ta-resources/ --run-full-report > student_alpha_test.json
+
+From there, the JSON data can be processed outside of Pyret, and contains all the data one would want in order to assign grades.
 ## Motivation
 
 The pedagogy that Brown's CS019 and CS173 have adopted involves having students hand in two files: `foo-code.arr` and `foo-tests.arr`. The former would be an implementation of some specified functions, and may contain implementation-dependent tests, while the latter would contain implementation-_independent_ tests. Evaluation of the submission involves both checking `foo-code.arr` for correctness, by running the staff's test suite against it, as well as checking `foo-tests.arr` for its ability to classify incorrect implementations, by running it against one known-correct implementation ("gold") and some number of known-buggy implementation ("coals").
