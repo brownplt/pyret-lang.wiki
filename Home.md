@@ -6,7 +6,7 @@ Treasure Maps are design documents for (potential) Pyret features.
 
 [[TM030 - Checker Result API|TM030-Check-Results-API]]
 
-[TM027 - Tables](wiki/TM027---Tables)
+✓ [TM027 - Tables](wiki/TM027---Tables)
 
 ✓ [TM026 - block-shorthand](wiki/TM026-----block-shorthand)
 
@@ -29,9 +29,9 @@ Pyret](wiki/TM021-Complex-Numbers)
 
 ✓ [TM015 - String dictionaries](wiki/TM015-String-Dictionaries)
 
-[TM014 - Module Loading](https://github.com/brownplt/pyret-lang/wiki/TM014-----Module-Loading)
+✓ [TM014 - Module Loading](https://github.com/brownplt/pyret-lang/wiki/TM014-----Module-Loading)
 
-[TM013 - Exporting types from modules](https://github.com/brownplt/pyret-lang/wiki/TM013---Exporting-types-from-modules)
+✓ [TM013 - Exporting types from modules](https://github.com/brownplt/pyret-lang/wiki/TM013---Exporting-types-from-modules)
 
 [TM012 - Do-notation](https://github.com/brownplt/pyret-lang/wiki/TM012---Do-notation)
 
@@ -47,7 +47,7 @@ Pyret](wiki/TM021-Complex-Numbers)
 
 ✓ [TM006 - Binary Operators](wiki/TM006---Binary-Operators)
 
-[TM005 - More structured module system, to facilitate data, renaming, bringing identifiers into local scope](wiki/TM005---More-structured-module-system,-to-facilitate-data,-renaming,-bringing-identifiers-into-local-scope)
+✓ [TM005 - More structured module system, to facilitate data, renaming, bringing identifiers into local scope](wiki/TM005---More-structured-module-system,-to-facilitate-data,-renaming,-bringing-identifiers-into-local-scope)
 
 ✗ [TM004 - data mixins](wiki/TM004---data-mixins)
 
