@@ -1,6 +1,7 @@
 This page aggregates some useful libraries, written by members of the Pyret community, that you can import into code.pyret.org and use. This page shows you the basics of using them and some contact information for their authors if you want to reach out with questions.
 
 
+### Matrix Library
 
 
 
